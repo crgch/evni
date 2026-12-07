@@ -230,6 +230,270 @@ h4 .t,.ph .t{color:inherit}
 .person.solo dl{width:100%;text-align:left;margin-top:3px;padding-top:8px;border-top:.5px solid rgba(90,60,30,.3)}
 .person.solo .say{margin-top:10px}
 
+/* grounds & calendar entries */
+.gi,.ci{position:relative;font-family:var(--ko);font-size:13px;line-height:1.72;color:var(--kink);word-break:keep-all;padding:4px 0 5px 15px;border-bottom:.5px dotted rgba(90,60,30,.32)}
+.gi::before,.ci::before{content:"";position:absolute;left:2px;top:.95em;width:4.5px;height:4.5px;border:.7px solid var(--ink3);transform:rotate(45deg)}
+.gi>b.h,.ci>b.h{font-family:var(--kh);font-weight:400;color:var(--ink);margin-right:7px}
+.gi>b.h::after,.ci>b.h::after{content:"";display:inline-block;width:12px;height:.5px;background:var(--klite);vertical-align:middle;margin-left:7px}
+.gi>b.h .t,.ci>b.h .t{font-family:inherit}
+p.en.gl{margin-bottom:4px}
+.calkey{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:10px 0 4px}
+.calkey div{border:.5px solid rgba(90,60,30,.35);padding:6px 8px;font-family:var(--ko);font-size:12px;color:var(--kink);text-align:center;background:rgba(255,248,230,.25)}
+.calkey b{display:block;font-family:var(--kh);font-weight:400;font-size:14px;color:var(--ink)}
+.tabs button.tcy{text-combine-upright:all;-webkit-text-combine:horizontal;font-size:11px}
+/* place slip */
+.slip .d ul{list-style:none;margin:8px 0 0;padding:0}
+.slip .d li{position:relative;padding:2px 0 2px 13px;font-size:13px;line-height:1.65}
+.slip .d li::before{content:"";position:absolute;left:1px;top:.8em;width:4px;height:4px;border:.7px solid var(--ink3);transform:rotate(45deg)}
+.slip .more{display:inline-block;margin-top:9px;font-family:var(--kh);font-size:13px;color:var(--rubric);border:0;border-bottom:.5px solid currentColor;background:none;padding:0;cursor:pointer}
+
+/* faculty placement test */
+.exam{position:fixed;inset:0;z-index:1100;display:flex;align-items:center;justify-content:center;background:rgba(10,5,3,.6);opacity:0;pointer-events:none;transition:opacity .3s}
+.exam.on{opacity:1;pointer-events:auto}
+.exam-card{position:relative;width:min(92vw,440px);max-height:min(88svh,760px);overflow:auto;padding:22px 20px 18px;background-color:#f5ead0;background-image:var(--noise);
+  box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 0 34px rgba(140,95,35,.25);outline:.5px solid rgba(90,60,30,.5);outline-offset:-8px;transform:translateY(14px);transition:transform .35s}
+.exam.on .exam-card{transform:none}
+.exam-x{position:absolute;z-index:5;right:12px;top:10px;border:0;background:none;font-size:20px;color:var(--ink3);cursor:pointer;padding:4px 8px}
+.exam-hd{text-align:center;font-family:var(--en);font-size:16px;color:var(--ink3)}
+.exam-hd b{display:block;font-family:var(--kh);font-weight:400;font-size:12px;letter-spacing:.3em;color:var(--klite);margin-top:2px}
+.exam-prog{display:flex;justify-content:center;gap:6px;margin:12px 0 4px}
+.exam-prog i{width:6px;height:6px;border:.7px solid var(--ink3);transform:rotate(45deg)}
+.exam-prog i.on{background:var(--rubric);border-color:var(--rubric)}
+.exam-no{text-align:center;font-family:var(--en);font-size:15px;color:var(--ink3);margin-top:6px}
+.exam-q{font-family:var(--kh);font-size:17px;line-height:1.55;color:var(--ink);text-align:center;word-break:keep-all;margin:6px 4px 2px}
+.exam-qe{font-family:var(--en);font-size:15.5px;color:var(--ink3);text-align:center;margin-bottom:12px}
+.exam-op{display:block;width:100%;text-align:left;margin:7px 0;padding:10px 12px 10px 30px;position:relative;border:.5px solid rgba(90,60,30,.45);background:rgba(255,250,236,.35);
+  font-family:var(--ko);font-size:13.5px;line-height:1.55;color:var(--kink);word-break:keep-all;cursor:pointer;transition:background .2s,border-color .2s}
+.exam-op::before{content:"";position:absolute;left:12px;top:1.15em;width:6px;height:6px;border:.7px solid var(--ink3);transform:rotate(45deg)}
+.exam-op:hover{background:rgba(255,250,236,.7)}
+.exam-op.pick{background:rgba(122,36,24,.1);border-color:var(--rubric);color:var(--ink)}
+.exam-op.pick::before{background:var(--rubric);border-color:var(--rubric)}
+.exam-intro{font-family:var(--ko);font-size:13.5px;line-height:1.8;color:var(--kink);text-align:center;word-break:keep-all;margin:14px 0}
+.exam-intro .en{display:block;font-family:var(--en);font-size:16px;line-height:1.5;color:var(--ink2);margin-bottom:8px}
+.exam-btn{display:block;margin:14px auto 0;padding:9px 22px;border:.5px solid var(--rubric);background:none;font-family:var(--kh);font-size:14px;letter-spacing:.1em;color:var(--rubric);cursor:pointer}
+.exam-btn.sub{border-color:rgba(90,60,30,.5);color:var(--ink3);font-size:12.5px;margin-top:8px}
+.exam-prev{text-align:center;font-family:var(--ko);font-size:12px;color:var(--klite);margin-top:6px}
+.exam-res{text-align:center}
+.exam-seal{width:74px;height:74px;margin:6px auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 38% 34%,#a33a2a,#6e1a10 62%,#4d100a);box-shadow:0 2px 6px rgba(60,10,5,.45),inset 0 0 0 4px rgba(255,220,200,.08),inset 0 0 0 6px rgba(60,10,5,.35);
+  font-family:var(--sc);font-size:38px;color:rgba(255,226,206,.85);transform:rotate(-8deg) scale(.4);opacity:0;transition:transform .5s cubic-bezier(.2,1.4,.4,1),opacity .3s}
+.exam-res.in .exam-seal{transform:rotate(-8deg) scale(1);opacity:1}
+.exam-res .lead{font-family:var(--ko);font-size:12.5px;color:var(--klite);letter-spacing:.2em}
+.exam-res h3{font-family:var(--kh);font-weight:400;font-size:28px;color:var(--rubric);margin:4px 0 0;letter-spacing:.12em}
+.exam-res .fen{font-family:var(--sc);font-size:24px;color:var(--ink2);line-height:1.3}
+.exam-res .mot{margin:12px 6px 10px;padding:10px 0;border-top:.5px solid rgba(90,60,30,.3);border-bottom:.5px solid rgba(90,60,30,.3)}
+.exam-res .mot .en{display:block;font-family:var(--en);font-size:17px;color:var(--ink);line-height:1.45}
+.exam-res .mot .ko{display:block;font-family:var(--ko);font-size:12.5px;color:var(--klite);margin-top:3px}
+.exam-res .desc{font-family:var(--ko);font-size:13.5px;line-height:1.8;color:var(--kink);word-break:keep-all;text-align:left}
+.exam-res .faces{margin-top:10px;font-family:var(--ko);font-size:12.5px;line-height:1.7;color:var(--kink)}
+.exam-res .faces b{display:block;font-family:var(--kh);font-weight:400;font-size:12px;letter-spacing:.2em;color:var(--klite);margin-bottom:2px}
+.exam-res .next{margin-top:10px;font-family:var(--ko);font-size:12px;color:var(--klite)}
+
+.exam-card.fade>*:not(.exam-x){animation:exIn .35s ease both}
+@keyframes exIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.exam-narr{text-align:center;font-family:var(--ko);font-size:13.5px;line-height:1.8;color:var(--kink);word-break:keep-all;margin:14px 2px 6px}
+.exam-narr b{display:block;font-family:var(--kh);font-weight:400;font-size:18px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
+.exam-who{display:flex;gap:12px;align-items:flex-start;margin:10px 0 8px;padding:10px 11px;background:rgba(255,250,236,.45);border:.5px solid rgba(90,60,30,.35);position:relative}
+.exam-who .ph{flex:none;width:54px;height:65px;border-radius:50%;overflow:hidden;background:#e9dcbc;box-shadow:0 0 0 2px var(--paper),0 0 0 3px rgba(90,60,30,.4)}
+.exam-who .ph img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.1)}
+.exam-who .tx{min-width:0;flex:1}
+.exam-who .nm{font-family:var(--kh);font-size:14px;color:var(--ink);line-height:1.3}
+.exam-who .nm small{font-family:var(--ko);font-size:10.5px;color:var(--klite);margin-left:6px;letter-spacing:.02em}
+.exam-who .ln{font-family:var(--ko);font-size:13px;line-height:1.6;color:var(--kink);margin-top:4px;word-break:keep-all}
+.exam-who .ln::before{content:"“"}.exam-who .ln::after{content:"”"}
+.exam-who .le{font-family:var(--en);font-size:14px;color:var(--ink3);line-height:1.35;margin-top:3px}
+.exam-op.go{text-align:center;padding-left:12px;border-color:var(--rubric);color:var(--rubric);font-family:var(--kh);letter-spacing:.06em}
+.exam-op.go::before{display:none}
+.exam-res .faces .fr{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;margin-top:6px}
+.exam-res .faces span{display:flex;flex-direction:column;align-items:center;font-size:11.5px;gap:3px}
+.exam-res .faces i{width:34px;height:41px;border-radius:50%;background:#e9dcbc center/cover;box-shadow:0 0 0 1.5px var(--paper),0 0 0 2.5px rgba(90,60,30,.35)}
+.exam-res .exam-who{text-align:left}
+
+.slip .cta{display:block;width:100%;margin:2px 0 12px;padding:11px 10px 10px;background:linear-gradient(#8a2a1c,#6e1a10);color:#f6ecd2;border:0;cursor:pointer;
+  font-family:var(--kh);font-size:17px;letter-spacing:.14em;box-shadow:0 2px 0 #4d100a,inset 0 0 0 1px rgba(255,220,190,.22),0 4px 10px rgba(80,20,10,.25);text-align:center}
+.slip .cta small{display:block;font-family:var(--ko);font-size:11px;letter-spacing:.06em;color:rgba(246,236,210,.75);margin-top:3px}
+.slip .cta:active{transform:translateY(1px);box-shadow:0 1px 0 #4d100a}
+.exam-sit{font-family:var(--ko);font-size:13px;line-height:1.75;color:var(--ink2);word-break:keep-all;text-align:center;margin:6px 6px 0;padding:0 4px;font-style:normal}
+.exam-sit::before,.exam-sit::after{content:"";display:block;width:26px;height:.5px;background:var(--klite);margin:6px auto}
+.exam-ask{text-align:center;font-family:var(--kh);font-size:12px;letter-spacing:.24em;color:var(--klite);margin:12px 0 4px}
+/* blood draw */
+.bd-stage{text-align:center;padding:4px 0 2px}
+.bd-title{font-family:var(--kh);font-size:20px;color:var(--ink);letter-spacing:.06em;margin:10px 0 4px}
+.bd-rig{position:relative;width:150px;height:208px;margin:6px auto 4px}
+.bd-needle{position:absolute;left:68px;top:0;width:14px;height:30px;border:1px solid rgba(46,30,18,.8);border-radius:2px;background:#ece3cc}
+.bd-needle::after{content:"";position:absolute;left:5.5px;top:100%;width:1.2px;height:12px;background:rgba(46,30,18,.85)}
+.bd-tube{position:absolute;left:74px;top:42px;width:2.4px;height:30px;background:rgba(46,30,18,.25);overflow:hidden}
+.bd-tube i{position:absolute;left:0;top:0;width:100%;height:0;background:#7a1610;transition:height .5s ease}
+.bd-stage.run .bd-tube i{height:100%}
+.bd-drop{position:absolute;left:72px;top:70px;width:6px;height:8px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#8a1a12;opacity:0}
+.bd-stage.run .bd-drop{animation:bdDrop .7s .5s ease-in 3}
+.bd-stage.run .bd-drop.d2{animation-delay:.85s}
+@keyframes bdDrop{0%{opacity:0;transform:translateY(0)}15%{opacity:1}85%{opacity:1;transform:translateY(34px)}100%{opacity:0;transform:translateY(38px)}}
+.bd-vial{position:absolute;left:51px;top:80px;width:48px;height:124px;border:1.4px solid rgba(46,30,18,.85);border-top:0;border-radius:0 0 22px 22px;background:rgba(255,255,255,.35);overflow:hidden;box-shadow:inset 6px 0 8px rgba(255,255,255,.6),inset -4px 0 8px rgba(120,90,50,.15)}
+.bd-cap{position:absolute;left:-1px;right:-1px;top:0;height:14px;background:#6e1a10;border-bottom:1px solid rgba(46,30,18,.8)}
+.bd-blood{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(90deg,#5c0d09,#8e1d14 45%,#6a110b);transition:height 2.4s cubic-bezier(.45,.05,.35,1) .45s}
+.bd-stage.run .bd-blood{height:74%}
+.bd-wave{position:absolute;left:-30%;right:-30%;top:-5px;height:10px;border-radius:50%;background:#a8291d;opacity:.7;animation:bdWave 1.2s ease-in-out infinite}
+@keyframes bdWave{50%{transform:translateX(10%) scaleY(.6)}}
+.bd-ticks{position:absolute;right:6px;top:22px;bottom:16px;width:8px;background:repeating-linear-gradient(transparent 0 9px,rgba(46,30,18,.55) 9px 10px)}
+.bd-label{position:absolute;left:4px;right:4px;top:52px;padding:3px 0;background:#f4ecd6;border:.5px solid rgba(46,30,18,.6);font-family:var(--en);font-size:12px;color:var(--ink);transform:rotate(-90deg) translateX(-10px);white-space:nowrap;opacity:.95}
+.bd-reels{display:grid;grid-template-columns:1fr .7fr 1.5fr;gap:6px;margin:10px 2px 4px}
+.bd-reel{border:.5px solid rgba(90,60,30,.4);padding:5px 4px;background:rgba(255,250,236,.4)}
+.bd-reel b{display:block;font-family:var(--kh);font-weight:400;font-size:10.5px;letter-spacing:.2em;color:var(--klite)}
+.bd-reel span{display:block;font-family:var(--kh);font-size:14px;color:var(--ink2);min-height:1.5em;line-height:1.5;word-break:keep-all}
+.bd-reel span.spin{color:var(--klite);filter:blur(.4px)}
+.bd-reel span.hit{color:var(--rubric);animation:bdHit .4s ease}
+@keyframes bdHit{0%{transform:scale(1.25)}100%{transform:none}}
+.bd-status{font-family:var(--ko);font-size:12px;color:var(--klite);letter-spacing:.2em;margin-top:6px}
+.bd-status::after{content:"…";animation:bdDots 1s steps(3) infinite}
+@keyframes bdDots{0%{content:"."}33%{content:".."}66%{content:"…"}}
+.bd-res .lead{margin-top:10px}
+.bd-sheet{position:relative;margin:10px 0 12px;padding:10px 12px;border:.5px solid rgba(90,60,30,.5);outline:.5px solid rgba(90,60,30,.3);outline-offset:3px;background:rgba(255,250,236,.4);text-align:left}
+.bd-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:.5px dotted rgba(90,60,30,.35)}
+.bd-row:last-of-type{border-bottom:0}
+.bd-row b{font-family:var(--kh);font-weight:400;font-size:12px;letter-spacing:.18em;color:var(--klite);flex:none}
+.bd-row span{font-family:var(--kh);font-size:16px;color:var(--ink);text-align:right;word-break:keep-all}
+.bd-row span i{display:block;font-style:normal;font-family:var(--en);font-size:14px;color:var(--ink3)}
+.bd-grade{display:inline-flex!important;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;font-family:var(--sc)!important;font-size:28px!important;color:rgba(255,226,206,.92)!important;
+  background:radial-gradient(circle at 38% 34%,#a33a2a,#6e1a10 62%,#4d100a);box-shadow:0 2px 5px rgba(60,10,5,.4),inset 0 0 0 3px rgba(60,10,5,.3);transform:rotate(-8deg)}
+.bd-grade.gS{background:radial-gradient(circle at 38% 34%,#d9b25a,#9a7426 62%,#6e5016);color:#fff6dc!important}
+.bd-stamp{position:absolute;right:10px;bottom:-12px;padding:3px 8px;border:1.5px solid rgba(138,36,24,.8);color:rgba(138,36,24,.85);font-family:var(--kh);font-size:12px;letter-spacing:.12em;transform:rotate(-6deg);background:rgba(245,234,208,.9)}
+.bd-res .desc p{margin:0 0 6px}
+
+/* ===== visual-novel overlay (dormitory · lounge) ===== */
+.vn{position:fixed;inset:0;z-index:1100;opacity:0;pointer-events:none;transition:opacity .35s;color:#eadfcc;
+  background:radial-gradient(120% 70% at 50% 0%,rgba(150,30,30,.3),transparent 60%),radial-gradient(140% 100% at 50% 100%,rgba(0,0,0,.65),transparent 60%),#0f0809;
+  --ink:#f0e5d1;--ink2:#dccbb0;--ink3:#a8937a;--kink:#d9ccb7;--klite:#8f7b66;--rubric:#d4503f}
+.vn.on{opacity:1;pointer-events:auto}
+.vn-x{position:absolute;right:12px;top:max(10px,env(safe-area-inset-top));z-index:5;border:0;background:none;color:#cdb9a0;font-size:26px;padding:4px 10px;cursor:pointer}
+.vn-body{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(20px,env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center}
+.vn-body>*{flex-shrink:0}
+.vn-body.fade>*{animation:exIn .45s ease both}
+.vn-body.fade>*:nth-child(2){animation-delay:.08s}.vn-body.fade>*:nth-child(3){animation-delay:.16s}.vn-body.fade>*:nth-child(4){animation-delay:.24s}
+.vn-hd{text-align:center;font-family:var(--en);font-size:17px;color:#b29d82;margin-top:6px}
+.vn-hd b{display:block;font-family:var(--kh);font-weight:400;font-size:13px;letter-spacing:.3em;color:#e0604e;margin-top:3px}
+.vn-narr{max-width:430px;text-align:center;font-family:var(--ko);font-size:13.5px;line-height:1.85;color:#c9b89e;word-break:keep-all;margin:14px 4px 16px}
+.vn-narr b{display:block;margin-top:10px;font-family:var(--kh);font-weight:400;color:#f0e5d1;font-size:15px;letter-spacing:.12em}
+.vn-narr.sm{font-size:12.8px;margin:12px 4px 4px;color:#b8a68c}
+.vn-foot{font-family:var(--ko);font-size:11.5px;color:#7f6c58;margin-top:16px;letter-spacing:.12em}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 14px;width:min(100%,390px);margin-top:4px}
+.door{position:relative;height:132px;border:0;padding:0;cursor:pointer;background:linear-gradient(#24120d,#170b08);border-radius:2px;
+  box-shadow:inset 0 0 0 1px #0a0504,inset 0 0 0 3px rgba(201,150,90,.14),0 6px 14px rgba(0,0,0,.6)}
+.door .slab{position:absolute;left:8px;right:8px;top:8px;bottom:0;background:linear-gradient(90deg,#3b1e16,#55301f 48%,#3b1e16);box-shadow:inset 0 0 0 1px rgba(0,0,0,.55),inset 2px 0 0 rgba(255,210,160,.06)}
+.door .slab::before,.door .slab::after{content:"";position:absolute;left:9px;right:9px;border:1px solid rgba(0,0,0,.45);box-shadow:inset 0 0 0 1px rgba(201,150,90,.1),1px 1px 0 rgba(255,210,160,.06)}
+.door .slab::before{top:9px;height:38%}.door .slab::after{bottom:10px;height:30%}
+.nplate{position:absolute;left:50%;top:21%;transform:translateX(-50%);z-index:2;display:inline-block;width:auto;padding:1px 6px 2px;background:linear-gradient(#e6c47c,#a97f36);color:#26130a;
+  font-family:var(--kh);font-size:11.5px;letter-spacing:.04em;line-height:1.35;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,240,200,.35);border-radius:1px}
+.door .knob{position:absolute;right:9px;top:56%;z-index:2;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f4d896,#8a6224);box-shadow:0 1px 2px rgba(0,0,0,.7)}
+.door .dglow{position:absolute;left:10px;right:10px;bottom:-2px;height:2px;background:linear-gradient(90deg,rgba(255,186,104,0),rgba(255,186,104,.8),rgba(255,186,104,0));box-shadow:0 0 6px rgba(255,170,90,.5)}
+.door:nth-child(4n+2) .dglow{opacity:.35}.door:nth-child(5n+3) .dglow{opacity:.65}
+.door.knocking{animation:knockShake .15s ease-in-out 2,knockShake .15s .3s ease-in-out 2}
+@keyframes knockShake{50%{transform:translateX(1.5px) rotate(.5deg)}}
+.tok{position:absolute;left:50%;top:-4px;transform:translate(-50%,-100%);font-family:var(--kh);font-size:14px;color:#f3d9a6;white-space:nowrap;animation:tokUp 1.1s ease forwards;pointer-events:none;z-index:3}
+@keyframes tokUp{from{opacity:0;transform:translate(-50%,-60%)}30%{opacity:1}to{opacity:0;transform:translate(-50%,-160%)}}
+.vn-stage{width:min(100%,420px);display:flex;justify-content:center;margin-top:30px}
+.vn-pic{height:min(38svh,310px);aspect-ratio:5/6;border-radius:50% 50% 10px 10px/38% 38% 10px 10px;overflow:hidden;background:#2a1410;
+  box-shadow:0 0 0 2px #2a1410,0 0 0 3px rgba(212,80,63,.5),0 16px 36px rgba(0,0,0,.65);animation:picIn .55s cubic-bezier(.2,.9,.3,1.1) both}
+.vn-pic img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes picIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.vn-doorbig{position:relative;height:min(34svh,280px);aspect-ratio:3/5;border-radius:999px 999px 3px 3px/60% 60% 3px 3px;
+  background:linear-gradient(90deg,#341a14,#4b271d 50%,#341a14);box-shadow:inset 0 0 0 3px #22100c,inset 0 0 0 6px rgba(201,150,90,.16),0 16px 36px rgba(0,0,0,.65);animation:picIn .55s ease both}
+.vn-doorbig::before{content:"";position:absolute;left:14%;right:14%;top:18%;bottom:8%;border:1px solid rgba(0,0,0,.4);border-radius:999px 999px 2px 2px/45% 45% 2px 2px}
+.vn-doorbig .nplate{top:32%;font-size:14px;padding:2px 9px 3px}
+.vn-doorbig .knob{position:absolute;right:16%;top:58%;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f4d896,#8a6224)}
+.vn-doorbig::after{content:"";position:absolute;left:6%;right:6%;bottom:-2px;height:3px;background:linear-gradient(90deg,rgba(255,186,104,0),rgba(255,186,104,.85),rgba(255,186,104,0));box-shadow:0 0 8px rgba(255,170,90,.55)}
+.vn-box{position:relative;width:min(100%,420px);margin-top:20px;padding:16px 15px 13px;background:rgba(22,11,11,.9);border:1px solid rgba(212,80,63,.5);box-shadow:inset 0 0 0 3px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.45)}
+.vn-name{position:absolute;top:-13px;left:12px;background:linear-gradient(#8a2a1c,#6e1a10);color:#f6ecd2;font-family:var(--kh);font-size:13.5px;padding:3px 11px;letter-spacing:.05em;box-shadow:0 2px 0 #3d0c07}
+.vn-name small{font-family:var(--ko);font-size:10.5px;color:rgba(246,236,210,.7);margin-left:7px;letter-spacing:.02em}
+.vn-say{font-family:var(--ko);font-size:14.5px;line-height:1.78;color:#f0e5d1;min-height:3.5em;word-break:keep-all;cursor:pointer}
+.vn-say span::after{content:"";display:inline-block;width:6px;height:6px;margin-left:5px;background:#d4503f;transform:rotate(45deg);animation:caret 1s steps(2) infinite;vertical-align:middle}
+@keyframes caret{50%{opacity:0}}
+.vn-en{font-family:var(--en);font-size:15px;color:#9c8770;margin-top:5px;line-height:1.38}
+.vn-box.note{background:#efe2bf;border-color:#b89a62;transform:rotate(-1.4deg);box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.vn-box.note .vn-say{color:#3a2616}.vn-box.note .vn-en{color:#7a6248}.vn-box.note .vn-say span::after{background:#7a2418}
+.vn-acts{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:16px}
+.vn-btn{min-width:210px;padding:11px 18px;background:linear-gradient(#8a2a1c,#6e1a10);border:0;color:#f6ecd2;font-family:var(--kh);font-size:14.5px;letter-spacing:.1em;cursor:pointer;box-shadow:0 2px 0 #3d0c07}
+.vn-btn.sub{background:none;border:.5px solid rgba(212,80,63,.5);color:#cdb9a0;box-shadow:none;font-size:12.5px;padding:9px 16px}
+.vn-q{font-family:var(--kh);font-size:12px;letter-spacing:.26em;color:#8f7b66;margin:18px 0 8px}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(100%,420px)}
+.chip{padding:8px 2px;background:rgba(255,240,220,.05);border:.5px solid rgba(212,80,63,.35);color:#dccbb0;font-family:var(--kh);font-size:12px;cursor:pointer;word-break:keep-all;line-height:1.3}
+.chip:hover{background:rgba(255,240,220,.1)}
+.chip.on{background:#7a1e14;color:#f6ecd2;border-color:#7a1e14}
+.seats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 10px;width:min(100%,400px);margin-top:6px}
+.seat{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;color:inherit;padding:0}
+.seat i{width:78px;height:94px;border-radius:50%;background:#2a1410 center/cover;box-shadow:0 0 0 2px #1a0c0b,0 0 0 3px rgba(212,80,63,.5),0 8px 18px rgba(0,0,0,.6);transition:transform .25s}
+.seat:hover i,.seat:active i{transform:translateY(-3px)}
+.seat .nm{font-family:var(--kh);font-size:14.5px;color:#f0e5d1}
+.seat .sp{font-family:var(--ko);font-size:11px;color:#8f7b66}
+
+/* ===== the island turns black & red ===== */
+#sAcad{--ink:#f0e5d1;--ink2:#dccbb0;--ink3:#b29d82;--kink:#d9ccb7;--klite:#8f7b66}
+#sAcad.parch{background-color:#0e0809;background-image:radial-gradient(110% 70% at 50% 28%,rgba(150,30,26,.28),transparent 62%),radial-gradient(150% 120% at 50% 50%,transparent 48%,rgba(0,0,0,.75)),var(--noise)}
+#sAcad .sheet{border-color:rgba(190,50,40,.45)}#sAcad .sheet::after{border-color:rgba(190,50,40,.22)}
+#sAcad .sback{background:rgba(20,10,10,.6);border-color:rgba(190,50,40,.5);color:#dccbb0}
+#sAcad .acad-head .t0{color:#b29d82}#sAcad .acad-head .t1{color:#e0604e}
+#sAcad .dlab{background:rgba(16,8,8,.88);color:#eadfcc;border-color:rgba(190,50,40,.55)}
+#sAcad .dlab.lib{color:#f08a7a}#sAcad .dlab::after{background:rgba(220,200,170,.55)}
+#sAcad .dlab.sel{background:#8a2418;color:#f6ecd2}
+#sAcad .menu button{background:rgba(255,240,220,.05);border-color:rgba(190,50,40,.35);color:#f0e5d1}
+#sAcad .menu button small{color:#b29d82}#sAcad .menu .lib{color:#f08a7a;border-color:rgba(190,50,40,.6)}
+body[data-zone=isle] .musf{background:rgba(20,10,10,.6);border-color:rgba(190,50,40,.5);color:#dccbb0}
+body[data-zone=isle] .slip,body[data-zone=isle] .exam-card{--ink:#f0e5d1;--ink2:#dccbb0;--ink3:#a8937a;--kink:#d9ccb7;--klite:#8f7b66;--rubric:#e0604e;--paper:#1a0f10}
+body[data-zone=isle] .slip{background-color:#1a0f10;box-shadow:0 14px 34px rgba(0,0,0,.7),inset 0 0 30px rgba(150,30,26,.25)}
+body[data-zone=isle] .exam-card{background-color:#1a0f10;outline-color:rgba(190,50,40,.4);box-shadow:0 18px 40px rgba(0,0,0,.75),inset 0 0 34px rgba(150,30,26,.22)}
+body[data-zone=isle] .exam-who,body[data-zone=isle] .bd-reel,body[data-zone=isle] .bd-sheet{background:rgba(255,240,220,.05);border-color:rgba(190,50,40,.35)}
+body[data-zone=isle] .bd-sheet{outline-color:rgba(190,50,40,.2)}
+body[data-zone=isle] .exam-op{background:rgba(255,240,220,.04);border-color:rgba(190,50,40,.35)}
+body[data-zone=isle] .exam-op:hover{background:rgba(255,240,220,.09)}
+body[data-zone=isle] .exam-op.pick{background:rgba(190,50,40,.25)}
+body[data-zone=isle] .exam-res .mot,body[data-zone=isle] .bd-row{border-color:rgba(190,50,40,.3)}
+body[data-zone=isle] .exam-btn.sub{border-color:rgba(190,50,40,.45)}
+body[data-zone=isle] .bd-vial{background:rgba(255,255,255,.08);border-color:rgba(230,210,180,.7);box-shadow:inset 6px 0 8px rgba(255,255,255,.12)}
+body[data-zone=isle] .bd-needle{background:#3a2a24;border-color:rgba(230,210,180,.7)}
+body[data-zone=isle] .bd-needle::after{background:rgba(230,210,180,.8)}
+body[data-zone=isle] .bd-ticks{background:repeating-linear-gradient(transparent 0 9px,rgba(230,210,180,.5) 9px 10px)}
+body[data-zone=isle] .bd-stamp{background:rgba(26,15,16,.9);color:#f08a7a;border-color:rgba(240,138,122,.8)}
+body[data-zone=isle] .exam-who .ph,body[data-zone=isle] .exam-res .faces i{box-shadow:0 0 0 2px #1a0f10,0 0 0 3px rgba(212,80,63,.5)}
+
+/* sparring */
+.vn-stage.sm{margin-top:10px}.vn-stage.sm .vn-pic{height:min(28svh,230px)}
+.spar-bar{display:flex;align-items:center;justify-content:space-between;width:min(100%,420px);margin-top:36px;font-family:var(--kh);font-size:12px;color:#cdb9a0}
+.spar-bar>div{display:flex;align-items:center;gap:4px}.spar-bar b{font-weight:400;margin-right:4px;letter-spacing:.08em}
+.spar-bar .rd{font-family:var(--en);font-size:15px;color:#e0604e}
+.hp{display:inline-block;width:11px;height:11px;transform:rotate(45deg);background:#c4321f;box-shadow:0 0 6px rgba(220,60,40,.55)}
+.hp.off{background:none;border:1px solid rgba(196,50,31,.5);box-shadow:none}
+.spar-res{width:min(100%,420px);margin-top:10px;font-family:var(--ko);font-size:13px;line-height:1.7;color:#c9b89e;text-align:center;word-break:keep-all}
+.spar-res b.ok{color:#f0c27a;font-weight:400;font-family:var(--kh)}.spar-res b.ng{color:#f0705e;font-weight:400;font-family:var(--kh)}.spar-res em{font-style:normal;color:#dccbb0}
+.spar-acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:min(100%,420px);margin-top:14px;transition:opacity .3s}
+.spar-acts.wait{opacity:.45}
+.spar-op{padding:9px 8px;background:rgba(255,240,220,.05);border:.5px solid rgba(212,80,63,.45);color:#f0e5d1;font-family:var(--kh);font-size:13.5px;letter-spacing:.04em;cursor:pointer;line-height:1.3}
+.spar-op small{display:block;font-family:var(--ko);font-size:10.5px;color:#8f7b66;margin-top:2px;letter-spacing:0}
+.spar-op.fun{border-style:dashed;color:#cdb9a0}
+.spar-rule{font-family:var(--ko);font-size:10.5px;color:#6f5e4c;margin-top:8px;letter-spacing:.12em}
+.spar-end{font-family:var(--kh);font-size:30px;letter-spacing:.3em;padding-left:.3em;margin-top:18px;text-align:center}
+.spar-end small{display:block;font-family:var(--sc);font-size:22px;letter-spacing:0;color:#b29d82}
+.spar-end.won{color:#f0c27a;text-shadow:0 0 18px rgba(240,180,90,.4)}.spar-end.lost{color:#e0604e}
+.chalk{width:min(100%,360px);margin-top:20px;padding:12px 16px;background:#1d2420;border:6px solid #3a2216;box-shadow:inset 0 0 20px rgba(0,0,0,.5),0 6px 14px rgba(0,0,0,.5);font-family:var(--kh);color:rgba(240,236,224,.85)}
+.chalk .ct{text-align:center;font-size:13px;letter-spacing:.3em;margin-bottom:6px;color:rgba(240,236,224,.7)}
+.chalk .cr{display:flex;justify-content:space-between;font-size:13.5px;padding:3px 0;border-bottom:1px dashed rgba(240,236,224,.15)}
+.vn.hit-ng{animation:hitNg .35s}.vn.hit-ok{animation:hitOk .35s}
+@keyframes hitNg{0%{box-shadow:inset 0 0 0 0 rgba(200,30,20,0)}30%{box-shadow:inset 0 0 120px 20px rgba(200,30,20,.55);transform:translateX(-4px)}60%{transform:translateX(3px)}100%{box-shadow:inset 0 0 0 0 rgba(200,30,20,0);transform:none}}
+@keyframes hitOk{30%{box-shadow:inset 0 0 120px 10px rgba(240,180,90,.35)}100%{box-shadow:none}}
+
+.hpb{display:inline-block;width:76px;height:7px;background:rgba(255,240,220,.08);border:.5px solid rgba(212,80,63,.45);position:relative;overflow:hidden;vertical-align:middle}
+.hpb i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#8a1e14,#d4503f);transition:width .5s ease}
+.hpb.me i{background:linear-gradient(90deg,#a87a2c,#f0c27a)}
+.spar-bar em{font-style:normal;font-family:var(--en);font-size:15px;color:#f0e5d1;margin-left:5px;min-width:16px}
+.spar-bar .foe{flex-direction:row-reverse}.spar-bar .foe b{margin:0 0 0 4px}.spar-bar .foe em{margin:0 5px 0 0}
+.spar-phase{margin-top:12px;font-family:var(--kh);font-size:12px;letter-spacing:.12em;padding:4px 12px;border:.5px solid rgba(212,80,63,.45);color:#dccbb0;text-align:center}
+.spar-phase.mine{color:#f0c27a;border-color:rgba(240,194,122,.5)}.spar-phase.theirs{color:#f0705e}
+.spar-mv{margin-top:8px;font-family:var(--kh);font-size:14px;letter-spacing:.08em;color:#f0705e}
+.spar-op i{font-style:normal;font-family:var(--ko);font-size:10.5px;color:#a8937a;margin-left:4px}
+.spar-op.main{grid-column:1/-1;background:linear-gradient(#8a2a1c,#6e1a10);border-color:#6e1a10}
+.spar-op.main small,.spar-op.main i{color:rgba(246,236,210,.75)}
+.spar-op[data-a=go],.spar-op[data-a=next]{grid-column:1/-1;background:linear-gradient(#8a2a1c,#6e1a10);border-color:#6e1a10}
+.spar-res b.cr{color:#ffd27a;font-family:var(--kh);font-weight:400}
+
 /* index */
 .irow{display:flex;align-items:baseline;gap:6px;padding:3px 0}
 .irow b{font-weight:400;font-family:var(--kh);font-size:14px;white-space:nowrap;color:var(--ink)}
@@ -711,17 +975,6 @@ body.inbook .musf{display:none}
   <p class="ko">모두가 아는 얼굴과 혼자 품은 비밀은 좀처럼 같지 않다. 우정과 연애, 경쟁은 누가 지켜보든 말든 학생들 사이에서 저절로 피어난다.</p>
   <p class="en">A term may bring a welcome party or a ball, a contest between faculties, gatherings in the halls, joint assignments and the long nights of examinations, an arts festival, the school paper, a day out in town — and, come the holidays, the journey home.</p>
   <p class="ko">한 학기 동안에는 개강 파티나 무도회, 학부 대항전, 기숙사 모임, 공동 과제와 시험 기간의 긴 밤, 예술제와 교내 신문, 상업가로의 외출—그리고 방학이면 귀향길이 찾아오기도 한다.</p>
-  <h4>교정 안내<small>The Grounds</small></h4>
-  <div class="places">
-    <div><b>중앙본관<small>Main Hall</small></b>강의실·학생회실·행정실. 공식적인 교내 권력이 교차하는 곳.</div>
-    <div><b>대도서관<small>Grand Library</small></b>고문헌과 전쟁 기록. 여러 학부 학생이 오가는 학술 공간.</div>
-    <div><b>사교라운지<small>Social Lounge</small></b>명문가의 사교, 파벌 간 교섭, 비공식 정보가 오가는 자리.</div>
-    <div><b>의료동<small>Medical Wing</small></b>정기 채혈과 종족별 생리 관리. 써스트·블리스 증상도 여기서.</div>
-    <div><b>훈련장<small>Training Grounds</small></b>허가된 환경에서의 기프트·에코 실습과 전술 교육.</div>
-    <div><b>온실정원<small>Conservatory</small></b>수업과 사교를 벗어나 쉬어 가는 조용한 정원.</div>
-    <div><b>기숙사<small>Dormitory</small></b>종족 혼합 배정. 일상과 사적인 관계가 겹치는 곳.</div>
-    <div><b>상업가<small>Commercial District</small></b>교외의 카페·식당·상점. 섬 안의 외출은 자유롭다.</div>
-  </div>
 </section>
 
 <section class="page plate-page" data-src="p4" data-head="Plate Four" data-headko="교정의 학생들">
@@ -729,6 +982,103 @@ body.inbook .musf{display:none}
     <figure class="plate" data-img="plate04_students" data-spec="4:5 세로 · 잉크 선화(흰 배경)"><div class="pf"></div>
       <figcaption><div class="pn">Plate Four</div><div class="pk">흑색 블레이저의 계절</div><div class="pe">Scholars of Evernight</div></figcaption></figure>
   </div></div></div><div class="face back"></div>
+</section>
+
+<section class="flow" id="f-grounds" data-head="Chapter" data-headko="교정 안내" data-toc="교정 안내" data-tocno="제0장">
+  <div class="chap"><div class="chap-no">Chapter · 장</div><h2>교정 안내</h2><div class="chap-en">The Grounds</div><svg class="orn"><use href="#orn"/></svg></div>
+  <p class="en dc">The school stands upon the island’s high ground: a Gothic hall at its heart, the library and the halls of residence on either hand, and the strait glittering beyond every wall.</p>
+  <p class="ko">학교는 섬의 높은 땅 위에 서 있다. 한가운데에 고딕 본관이, 양옆으로 대도서관과 기숙사가 있고, 어느 담장 너머로든 해협이 반짝인다.</p>
+  <h4 data-place="main">중앙본관<small>Main Hall</small></h4>
+  <p class="en gl">A four-storey Gothic hall of black stone, where lectures, the council and the daily traffic of the school all meet.</p>
+  <div class="gi"><b class="h">외관</b>검은 석조 4층 고딕 건물. 뾰족 첨탑과 스테인드글라스, 정문 위에는 양국 문장이 높이까지 똑같이 나란히 새겨져 있다</div>
+  <div class="gi"><b class="h">1층 대회랑</b>아치 기둥이 줄지은 긴 복도와 흑백 대리석 바닥. 게시판이자 행사장이며 무도회장으로도 쓴다</div>
+  <div class="gi"><b class="h">1층 학생 식당</b>긴 나무 식탁, 인간 식단과 혈액팩 코너가 따로 있다</div>
+  <div class="gi"><b class="h">2~3층 강의실</b>계단식 강의실과 세미나실. 오전·오후 강의실은 자동 차광 블라인드, 저녁 강의실은 촛불형 조명</div>
+  <div class="gi"><b class="h">4층</b>학생회실(벽난로·원탁·서류 캐비닛, 창밖으로 항구가 보인다)과 교수 연구실(면담 예약제)</div>
+  <div class="gi"><b class="h">지하</b>기록 보관실과 분실물 센터</div>
+  <div class="gi"><b class="h">옥상 종탑</b>수업 종이 울린다. 출입 금지지만 몰래 오르는 학생이 있다</div>
+  <div class="gi">복도마다 초상화 대신 양국 <b class="t" data-k="armistice">휴전</b> 서명 장면을 그린 그림</div>
+  <div class="gi">정문 앞 넓은 돌계단은 약속 장소. 해가 지면 가스등이 켜진다</div>
+  <div class="gi">계단 난간은 반질반질 닳아 있다</div>
+  <h4 data-place="library">대도서관<small>Grand Library</small></h4>
+  <p class="en gl">Ivy-clad stone beneath a glass dome — three storeys of shelves in the round, and the restricted stacks below.</p>
+  <div class="gi"><b class="h">외관</b>담쟁이 덮인 석조 건물, 유리 돔 천창, 정문 양옆의 돌 그리핀 석상</div>
+  <div class="gi"><b class="h">중앙 열람실</b>3층 높이 원형 서가, 나선 계단과 바퀴 달린 사다리, 초록 갓 스탠드가 놓인 긴 참나무 책상</div>
+  <div class="gi">천창 아래 해시계 모양 바닥 문양. 정오엔 햇빛 기둥이 떨어진다</div>
+  <div class="gi"><b class="h">서고</b>좁고 어두운 통로, 종이·먼지·밀랍 냄새. 뒤편 비상계단은 기숙사 지름길이라 밤엔 발소리가 크게 울린다</div>
+  <div class="gi"><b class="h">제한 서고</b><b class="t" data-k="crimson">크림슨 워</b> 기록, <b class="t" data-k="echo">에코</b> 설계 문헌, 명문가 족보. 교수 허가와 사서 동행이 필요하다</div>
+  <div class="gi">2층 개인 열람실(유리문·예약제), 창가 소파 자리는 늘 쟁탈전</div>
+  <div class="gi"><b class="h">지하 고문서실</b>서늘하고 건조하며, 장갑을 껴야만 열람할 수 있다</div>
+  <div class="gi">평일 21시 폐관, 시험 기간엔 연장. 정숙을 어기면 퇴실</div>
+  <div class="gi">야간 열람 시간엔 뱀파이어 학생 비율이 높아지고 램프 불빛만 남는다</div>
+  <div class="gi">반납이 연체되면 사서가 이름을 게시한다</div>
+  <h4 data-place="lounge">사교라운지<small>Social Lounge</small></h4>
+  <p class="en gl">A three-storey annex beside the Main Hall, all chandeliers and velvet — and the source of half the rumours on the island.</p>
+  <div class="gi"><b class="h">외관</b>중앙본관 옆 3층 별관, 흰 대리석 계단과 청동 난간</div>
+  <div class="gi"><b class="h">1층 대살롱</b>크리스털 샹들리에, 버건디 벨벳 소파, 대리석 벽난로, 그랜드 피아노, 높은 아치 창</div>
+  <div class="gi">오후엔 홍차와 스콘, 저녁엔 혈액 와인과 카나페. 카드·체스 테이블</div>
+  <div class="gi">창가는 명문가 뱀파이어, 벽쪽은 인간 실리파 — 진영별 자리가 암묵적으로 나뉜다. <b class="t" data-k="redpin">레드핀</b>은 초대받아야 편하다</div>
+  <div class="gi">2층 개인 살롱(예약제)은 밀담·혼담·후원 계약의 자리, 3층 테라스에선 항구 야경이 보인다</div>
+  <div class="gi">행사 때는 연회장으로 개방되며 드레스코드가 있다. 입구의 문지기가 초대장과 드레스코드를 확인한다</div>
+  <div class="gi">오후엔 비교적 개방적이라 인간 학생도 차를 마시러 오지만, 시선이 꽂힌다</div>
+  <div class="gi">벽난로 위에는 양국 <b class="t" data-k="armistice">휴전</b> 기념 은쟁반</div>
+  <div class="gi">소문의 발원지라, '라운지에서 들었다'면 대개 반쯤은 사실</div>
+  <div class="gi">피아노는 누구나 칠 수 있지만, 실력 평가가 따라붙는다</div>
+  <h4 data-place="medical">의료동<small>Medical Wing</small></h4>
+  <p class="en gl">White stone and a sunlit glass lobby: the blood rounds, the dispensary, and the cold room behind an iron door.</p>
+  <div class="gi"><b class="h">외관</b>하얀 석조 2층 건물, 햇빛 잘 드는 유리 로비(뱀파이어들은 눈부시다고 투덜댄다)</div>
+  <div class="gi"><b class="h">1층</b>접수, 채혈실(커튼 칸막이 침대가 줄지어 있고 팔걸이 의자·주스·초콜릿 비치), 처치실, 약제실(<b class="t" data-k="suppressant">억제제</b>·<b class="t" data-k="blocker">블로커</b>)</div>
+  <div class="gi"><b class="h">2층</b>입원실과 격리실, 담당의 사무실(사탕 바구니, 쌓인 서류, 창가 화분)</div>
+  <div class="gi"><b class="h">지하</b>혈액 보관고(냉장 창고·출입 기록). 채혈 기록과 <b class="t" data-k="grade">등급</b> 검사 결과는 본인과 담당의만 열람할 수 있다</div>
+  <div class="gi">혈액 보관고 앞에는 무거운 철문, 카드키가 필수</div>
+  <div class="gi">소독약과 유칼립투스 향, 늘 조용한 기계음</div>
+  <div class="gi">응급 24시간 운영, 검체 흡혈 금지 규정</div>
+  <div class="gi">채혈 후 30분 휴식 의무. 침대 옆 커튼 사이로 대화가 새어 나온다</div>
+  <div class="gi">정기 채혈일엔 아침부터 <b class="t" data-k="redpin">레드핀</b> 대기줄</div>
+  <div class="gi">입원실 창밖으로 온실정원의 유리 돔이 보인다</div>
+  <div class="gi">복도 끝 휴게실 자판기, 늘 품절인 딸기우유</div>
+  <h4 data-place="training">훈련장<small>Training Grounds</small></h4>
+  <p class="en gl">A round stone hall like a small arena, and a sanded yard walled against the wind off the strait.</p>
+  <div class="gi"><b class="h">외관</b>원형 경기장을 닮은 석조 건물과 야외 훈련장(모래 바닥·표적·장애물·담장)</div>
+  <div class="gi"><b class="h">실내 도장</b>높은 천장과 <b class="t" data-k="gift">기프트</b> 충격을 흡수하는 강화 벽. 벽면엔 목검과 훈련용 무기 거치대, 바닥엔 그을린 자국</div>
+  <div class="gi">기프트 훈련은 허가 구역에서만, <b class="t" data-k="echo">에코</b>는 등록품만 쓰고 사용 기록부를 작성한다</div>
+  <div class="gi">전술 교수의 허가 없는 대련은 금지</div>
+  <div class="gi"><b class="h">2층 관람석</b>대련과 내기 구경꾼이 몰린다</div>
+  <div class="gi">입구 옆 대련 기록판에 이름과 승패를 분필로 적는다</div>
+  <div class="gi">탈의실·샤워실, 의료동 직통 호출 장치, 구급 상자 상비. 경상은 도장 구급 상자로, 그 이상은 근처 의료동으로</div>
+  <div class="gi">야간 조명이 있어 저녁엔 뱀파이어 훈련이 활발하고, 낮엔 인간 학생 위주</div>
+  <div class="gi">비 오는 날엔 실내 도장만 운영한다. 땀·흙·쇠 냄새</div>
+  <div class="gi">담장 너머 해협이 보이는 야외장, 바닷바람에 모래가 날린다</div>
+  <div class="gi">훈련이 끝나면 샤워실 앞에 줄이 선다</div>
+  <h4 data-place="garden">온실정원<small>Conservatory</small></h4>
+  <p class="en gl">A Victorian dome of white iron and glass between the halls and the library — and the island’s favourite place for a secret.</p>
+  <div class="gi"><b class="h">외관</b>기숙사와 대도서관 사이, 빅토리아풍 흰 철골 유리 돔</div>
+  <div class="gi"><b class="h">안</b>장미 아치 길, 작은 분수, 철제 벤치. 약초 구역(<b class="t" data-k="suppressant">억제제</b> 원료)과 출입이 제한된 희귀 식물 구역(자물쇠)</div>
+  <div class="gi">돔 중앙에는 오래된 올리브 나무 — <b class="t" data-k="armistice">휴전</b> 기념 식수</div>
+  <div class="gi">분수 바닥엔 동전과 연인 이름을 새긴 조약돌</div>
+  <div class="gi">낮엔 유리로 햇빛이 쏟아져 뱀파이어가 기피하고, 밤엔 유리에 달빛과 물방울. 관리인 순찰은 드물다</div>
+  <div class="gi">밀회와 고백의 명소로 소문나 있다. 분수 옆 덩굴 그늘 벤치는 밖에서 잘 안 보이는 자리</div>
+  <div class="gi">겨울엔 난방이 돌아 유리에 김이 서리고, 비 오는 날엔 빗소리가 크게 울린다</div>
+  <div class="gi">입구 쪽 작은 정원사 오두막(삽·화분·장갑)</div>
+  <div class="gi">돔 꼭대기 환기창으로 바람이 들면 장미 향이 기숙사까지 퍼진다</div>
+  <div class="gi">밤엔 유리 너머로 기숙사 창 불빛이 보인다</div>
+  <h4 data-place="dorm">기숙사<small>Dormitory</small></h4>
+  <p class="en gl">Three red-brick halls on the hill, joined by a courtyard fountain; every room a single, though not every room the same.</p>
+  <div class="gi"><b class="h">외관</b>섬 언덕 위 붉은 벽돌 3층 건물 세 동. 안뜰 정원과 분수로 이어지며, 종족을 섞어 배정한다</div>
+  <div class="gi">전원 1인 1실에 개인 화장실·샤워실, 침대·책상·옷장·창가 의자가 기본</div>
+  <div class="gi"><b class="h"><b class="t" data-k="redpin">레드핀</b>실</b>혈액 공급 학생 보호를 명목으로 넓은 방과 욕조, 의료동 직통 호출 장치, 영양 식단</div>
+  <div class="gi"><b class="h">뱀파이어실</b>명문가 기부금으로 들인 고급 가구, 차광 커튼, 혈액팩 냉장고, 방음</div>
+  <div class="gi"><b class="h">일반 인간실</b>깔끔하지만 작다. 방음은 뱀파이어실만 확실해서 옆방 소리가 들린다</div>
+  <div class="gi">창문은 고급실이 바다 쪽, 일반실이 숲 쪽</div>
+  <div class="gi">층별 공용 라운지(벽난로·소파), 작은 주방, 세탁실</div>
+  <div class="gi"><b class="h">1층 로비</b>우편함, 사감실, 공지 게시판. 택배와 편지를 받는 곳</div>
+  <div class="gi"><b class="h">통금 00</b>00, 위반하면 사감이 기록한다(레드핀은 품행 심사에 반영). 외부인 출입 금지</div>
+  <div class="gi">안뜰 분수 벤치는 밤 산책과 통금 직전 작별의 장소</div>
+  <h4 data-place="market">상업가<small>Commercial District</small></h4>
+  <p class="en gl">Cafés, a dressmaker and little shops just inside the gate; on the island, one may come and go freely.</p>
+  <div class="gi">교문 근처의 카페·식당·상점가. 섬 안의 외출은 자유롭다</div>
+  <div class="gi">무도회 철엔 양장점이 드레스와 가면 대여로 붐비고, 연말엔 선물을 고르는 학생들로 북적인다</div>
+  <div class="gi">주말엔 섬 항구 시장까지 발길이 이어진다</div>
 </section>
 
 <section class="flow" id="f-6" data-head="Chapter Six" data-headko="레드핀" data-toc="붉은 핀의 장학생" data-tocno="제6장">
@@ -978,6 +1328,207 @@ body.inbook .musf{display:none}
   </div></div></div><div class="face back"></div>
 </section>
 
+<section class="flow" id="f-calpref" data-head="Preface" data-headko="서" data-toc="서(序)" data-tocno="">
+  <div class="chap"><div class="chap-no">Preface · 서</div><h2>섬의 한 해</h2><div class="chap-en">A Year upon the Isle</div><svg class="orn"><use href="#orn"/></svg></div>
+  <p class="en dc">The academic year at Evernight opens in March and closes with the frozen strait of February: two terms, a summer and a winter between them, and a calendar kept, as everything here is kept, for two peoples at once.</p>
+  <p class="ko">에버나이트의 학년은 3월에 열려 해협이 얼어붙는 2월에 닫힌다. 두 학기와 그 사이의 여름과 겨울. 이곳의 모든 것이 그렇듯, 달력 또한 두 종족을 위해 한꺼번에 쓰인다.</p>
+  <p class="en">Mornings belong to humans, afternoons are shared, and evenings to vampires; the blood rounds are kept in term and out of it; and every feast of one people falls, sooner or later, upon the other’s quiet day.</p>
+  <p class="ko">오전은 인간의 것, 오후는 함께, 저녁은 뱀파이어의 것이다. 정기 채혈은 학기 중에도 방학에도 이어지고, 한 종족의 잔칫날은 언젠가 다른 종족의 조용한 날과 겹치기 마련이다.</p>
+  <div class="calkey"><div><b>1학기</b>3월 – 6월</div><div><b>여름방학</b>7월 – 8월</div><div><b>2학기</b>9월 – 12월</div><div><b>겨울방학</b>1월 – 2월</div></div>
+</section>
+
+<section class="flow" id="f-m3" data-head="March" data-headko="3월" data-toc="3월 · 학년의 시작" data-tocno="" data-tab="3">
+  <div class="chap"><div class="chap-no">The First Month · 첫째 달</div><h2>3월</h2><div class="chap-en">March</div><svg class="orn"><use href="#orn"/></svg></div>
+  <p class="en dc">The year opens to a sea wind still sharp with winter; every face is new, and everyone is measuring everyone else.</p>
+  <p class="ko">아직 겨울기가 남은 바닷바람 속에 학년이 열린다. 모두가 처음 보는 얼굴이고, 모두가 서로를 가늠한다.</p>
+  <div class="ci"><b class="h">학년 시작 · 2일 입학식</b>두 나라 국가를 번갈아 연주하고, 의전팀이 양측 박수 크기까지 맞춘다. 식 직후 <b class="t" data-k="redpin">레드핀</b> 신입의 첫 채혈</div>
+  <div class="ci"><b class="h">첫 주 오리엔테이션</b>캠퍼스 투어, <b class="t" data-k="gift">기프트</b> 사용 규정 서약, <b class="t" data-k="echo">에코</b> 등록 안내</div>
+  <div class="ci"><b class="h">진영·동아리 모집 주간</b>대회랑에 부스가 늘어서고, 사교모임 초대장이 돌기 시작한다</div>
+  <div class="ci">학생증·식권 발급 줄, 교복 타이 색 고르기, 기숙사 짐 정리 중 분실물 소동</div>
+  <div class="ci">신입끼리 <b class="t" data-k="note">노트</b>와 <b class="t" data-k="grade">등급</b>을 탐색하며 서열을 가늠한다. 신입 레드핀에게 시비와 후원 제안이 몰린다</div>
+  <div class="ci">꽃샘추위와 해협의 강풍. 벚꽃 대신 하얀 해당화가 핀다</div>
+  <div class="ci"><b class="h">수강신청 전쟁</b>인기 강의 마감, 오전 인간 전용·저녁 뱀파이어 전용 시간표를 짜다 혼란</div>
+  <div class="ci">첫 사감 점호와 통금 안내. 첫날 밤 몰래 나간 학생이 적발된다</div>
+  <div class="ci">대회랑 앞 신입 환영 버스킹과 밴드 공연</div>
+  <div class="ci">첫 정기 채혈 일정표 배부</div>
+</section>
+
+<section class="flow" id="f-m4" data-head="April" data-headko="4월" data-toc="4월 · 봄비와 첫 실습" data-tocno="" data-tab="4">
+  <div class="chap"><div class="chap-no">The Second Month · 둘째 달</div><h2>4월</h2><div class="chap-en">April</div><svg class="orn"><use href="#orn"/></svg></div>
+  <p class="en dc">Spring rain, the first joint practicals, and the great houses beginning in earnest to compete for patronage.</p>
+  <p class="ko">봄비가 잦고, 첫 합동 실습이 열리며, 명문가의 후원 경쟁이 본격화된다.</p>
+  <div class="ci"><b class="h">정기 채혈 주기 정착</b>의료동 대기줄에서 <b class="t" data-k="redpin">레드핀</b>끼리 안면을 튼다</div>
+  <div class="ci"><b class="h">학생회 신입 환영 다과회(사교라운지)</b>명문가 후원 경쟁 본격화</div>
+  <div class="ci"><b class="h">온실정원 봄꽃 개방의 밤</b>촛불을 들고 꽃구경 산책</div>
+  <div class="ci"><b class="h">첫 학부 합동 실습</b>종족을 섞은 조 편성, 역할 분담 신경전</div>
+  <div class="ci">기숙사 층별 친목회, 몰래 들여온 술과 혈액 와인</div>
+  <div class="ci"><b class="h">교내 신문 첫 호</b>신입생 인기투표와 익명 가십 칼럼</div>
+  <div class="ci">잦은 봄비, 우산을 바꿔 들고 가는 소동</div>
+  <div class="ci">월말 중간고사 범위 공지. 레드핀은 학업 기준에 신경 쓴다</div>
+  <div class="ci">학생회 산하 위원회 신입 면접</div>
+  <div class="ci"><b class="h">의료동 <b class="t" data-k="suppressant">억제제</b>·<b class="t" data-k="blocker">블로커</b> 처방 설명회</b>첫 주기를 맞은 신입 뱀파이어가 당황한다</div>
+  <div class="ci">섬 등대 언덕 소풍 시즌, 주말 피크닉</div>
+  <div class="ci"><b class="h">사진 동아리 봄 출사</b>몰래 찍힌 사진으로 게시판 소동</div>
+  <div class="ci">첫 <b class="t" data-k="gift">기프트</b> 실기 평가 공지</div>
+</section>
+
+<section class="flow" id="f-m5" data-head="May" data-headko="5월" data-toc="5월 · 개교기념일과 중간고사" data-tocno="" data-tab="5">
+  <div class="chap"><div class="chap-no">The Third Month · 셋째 달</div><h2>5월</h2><div class="chap-en">May</div><svg class="orn"><use href="#orn"/></svg></div>
+  <p class="en dc">The founding is remembered with speeches and a dinner; then the library lamps burn late for examinations.</p>
+  <p class="ko">강연과 만찬으로 개교를 기념하고 나면, 시험을 앞둔 대도서관의 등불이 늦게까지 꺼지지 않는다.</p>
+  <div class="ci"><b class="h">중순 개교기념일</b>1주년 강연, 양국 후원 인사 방문, 정장 차림의 기념 만찬</div>
+  <div class="ci"><b class="h">중간고사 주간</b>대도서관 야간 연장, 좌석 쟁탈, 스터디 그룹과 밤샘 커피</div>
+  <div class="ci">성적 발표 후 <b class="t" data-k="redpin">레드핀</b> 학업 경고와 심사 통보</div>
+  <div class="ci">학부 대항 체육대회와 <b class="t" data-k="gift">기프트</b> 시범 경기(훈련장), 내기가 성행한다</div>
+  <div class="ci">해가 길어져 뱀파이어의 낮 수업 결석이 늘고, 강의실 차광 블라인드를 두고 다툰다</div>
+  <div class="ci">섬 항구 시장 봄 개장, 주말 외출이 늘어난다</div>
+  <div class="ci"><b class="h">괴담 유행</b>밤마다 서고 뒤편 계단에서 발소리가 따라온다</div>
+  <div class="ci">교수 진로 면담 주간</div>
+  <div class="ci">첫 주말 외박 허가 시행, 섬 밖에 나갔다 늦게 돌아오는 학생</div>
+  <div class="ci">신입 뱀파이어의 첫 <b class="t" data-k="thirst">써스트</b>·<b class="t" data-k="bliss">블리스</b>가 겹쳐 결석이 늘어난다</div>
+  <div class="ci">온실정원 장미 첫 개화, 밤 정원 연주회</div>
+  <div class="ci">인간 측 어버이날 무렵, 레드핀과 유족 학생들이 조용해진다</div>
+  <div class="ci">기숙사 빨래 실종 사건</div>
+</section>
+
+<section class="flow" id="f-m6" data-head="June" data-headko="6월" data-toc="6월 · 휴전 기념일" data-tocno="" data-tab="6">
+  <div class="chap"><div class="chap-no">The Fourth Month · 넷째 달</div><h2>6월</h2><div class="chap-en">June</div><svg class="orn"><use href="#orn"/></svg></div>
+  <p class="en dc">Delegations arrive for Armistice Day; guards double at the gates, and the smallest incident becomes a diplomatic matter.</p>
+  <p class="ko">휴전 기념일을 맞아 양국 대표단이 섬에 온다. 교문의 경비는 두 배가 되고, 아주 작은 사건도 외교 문제로 번진다.</p>
+  <div class="ci"><b class="h"><b class="t" data-k="armistice">휴전</b> 기념일</b>양국 대표단 방문과 기념식, 교내 경비·검문 강화, 섬 밖 시위 소식</div>
+  <div class="ci">의전에 명문가 후계자와 학생회가 동원되고, 환영 연설 자리를 두고 경쟁한다</div>
+  <div class="ci">강경파 전단과 <b class="t" data-k="pureblood">순혈주의</b> 낙서 발견. 작은 사건도 외교 문제로 번진다</div>
+  <div class="ci">전쟁 희생자 추모 묵념, 참전 교수들이 예민해진다</div>
+  <div class="ci">장마와 습기, 고문서실 보존 비상</div>
+  <div class="ci">학기말 과제와 발표, 팀플 갈등 폭발</div>
+  <div class="ci">월말 기말고사, 방학 귀향 허가 신청 마감</div>
+  <div class="ci"><b class="h">해가 가장 긴 주간</b>뱀파이어의 수면 부족과 예민함</div>
+  <div class="ci">기말 전 교수 특강과 족보 거래</div>
+  <div class="ci">대표단 수행원 하나가 교내에서 사라졌다는 소문</div>
+  <div class="ci">학생회 기념 사진 촬영, 누가 어디 서는지로 신경전</div>
+  <div class="ci">기념식 날 <b class="t" data-k="redpin">레드핀</b> 채혈 일정이 앞당겨져 불만</div>
+  <div class="ci">장마 속 정전, 촛불 수업</div>
+  <div class="ci">기말 전날 대도서관 24시간 개방, 엎드려 자는 학생들</div>
+</section>
+
+<section class="flow" id="f-m7" data-head="Summer Vacation" data-headko="여름방학" data-toc="여름방학 · 텅 빈 여름 섬" data-tocno="" data-tab="夏">
+  <div class="chap"><div class="chap-no">July & August · 7·8월</div><h2>여름방학</h2><div class="chap-en">Summer Vacation</div><svg class="orn"><use href="#orn"/></svg></div>
+  <p class="en dc">Most go home across the border; those who stay have the island, the night sea and one another.</p>
+  <p class="ko">대부분은 국경을 넘어 집으로 돌아간다. 남은 이들에게는 섬과 밤바다, 그리고 서로가 있다.</p>
+  <div class="ci">대부분 본국으로 귀향(국경 허가), 섬과 캠퍼스가 한산해진다</div>
+  <div class="ci"><b class="h">갈 곳 없는 학생은 기숙사 잔류</b>식당 메뉴는 단출하고 같은 얼굴만 마주친다</div>
+  <div class="ci">계절학기·연구실·훈련장 자율 훈련만 운영, 의료동 채혈은 유지</div>
+  <div class="ci"><b class="h">교내 아르바이트</b>도서관 서고 정리, 의료동 보조, 행사 준비</div>
+  <div class="ci">폭염과 강한 햇빛에 뱀파이어는 낮 외출을 꺼리고 밤에 움직인다</div>
+  <div class="ci">8월 중순 섬 해변 야시장과 불꽃놀이, 잔류자끼리 나들이</div>
+  <div class="ci">태풍이 오면 배편이 끊기고 정전, 촛불 켠 기숙사</div>
+  <div class="ci">개학 전 기숙사 재배정·방 교체 신청</div>
+  <div class="ci"><b class="h">계절학기 합숙 실습</b>훈련장 야영과 야간 전술 훈련</div>
+  <div class="ci">섬 바다 수영, 뱀파이어는 밤바다</div>
+  <div class="ci">잔류 <b class="t" data-k="redpin">레드핀</b>의 채혈 일정은 그대로, 빈 대기실</div>
+  <div class="ci">한밤 정전에 기숙사 복도 촛불 괴담 놀이</div>
+  <div class="ci">귀향한 명문가 후계자의 혼담 소식이 뒤늦게 섬에 퍼진다</div>
+</section>
+
+<section class="flow" id="f-m9" data-head="September" data-headko="9월" data-toc="9월 · 2학기 개강" data-tocno="" data-tab="9">
+  <div class="chap"><div class="chap-no">The Fifth Month · 다섯째 달</div><h2>9월</h2><div class="chap-en">September</div><svg class="orn"><use href="#orn"/></svg></div>
+  <p class="en dc">The second term begins, and everything that happened over the summer is common knowledge by nightfall.</p>
+  <p class="ko">2학기가 열리고, 방학 동안 생긴 일은 해가 지기도 전에 모두가 알게 된다.</p>
+  <div class="ci"><b class="h">2학기 개강</b>방학 중 생긴 소문과 관계 변화가 하루 만에 퍼진다</div>
+  <div class="ci">편입생 소수 입학, 새로운 <b class="t" data-k="note">노트</b>에 술렁인다</div>
+  <div class="ci"><b class="h">학부 현장실습</b>섬 연구소, 항구 조선소, <b class="t" data-k="nod">노드</b> 대사관 견학</div>
+  <div class="ci">가을 축제·무도회 준비위원회 모집, 사교모임이 바빠진다</div>
+  <div class="ci"><b class="h">동아리 공연 오디션</b>밴드·연극·합창</div>
+  <div class="ci">인간 측 추수 축제 연휴, 짧은 귀향과 섬 마을 장터</div>
+  <div class="ci"><b class="t" data-k="redpin">레드핀</b> 2학기 건강검진</div>
+  <div class="ci">선선해져 뱀파이어의 낮 활동이 늘고 야외 수업 재개</div>
+  <div class="ci"><b class="h">교수 공개 강연(<b class="t" data-k="crimson">크림슨 워</b> 회고)</b>질의응답에서 종족 논쟁</div>
+  <div class="ci">기숙사 층별 대항 퀴즈 대회</div>
+  <div class="ci">동아리 2차 모집과 가을 소풍</div>
+  <div class="ci">교내 신문 '방학 동안 생긴 커플' 특집</div>
+  <div class="ci">섬 가을 와인·혈액 와인 시음회(성인 대학이라 허용)</div>
+  <div class="ci">첫 가을비, 우산 대신 망토를 쓰는 뱀파이어들</div>
+  <div class="ci">빈 강의실 피아노 소리 괴담</div>
+</section>
+
+<section class="flow" id="f-m10" data-head="October" data-headko="10월" data-toc="10월 · 축제와 가면무도회" data-tocno="" data-tab="10">
+  <div class="chap"><div class="chap-no">The Sixth Month · 여섯째 달</div><h2>10월</h2><div class="chap-en">October</div><svg class="orn"><use href="#orn"/></svg></div>
+  <p class="en dc">Festival week, and on the last night a masked ball — where, for once, no one need admit what they are.</p>
+  <p class="ko">축제 주간, 그리고 마지막 밤의 가면무도회. 이날만큼은 누구도 자신이 무엇인지 밝히지 않아도 된다.</p>
+  <div class="ci"><b class="h">학교 축제 주간</b>학부별 부스, 동아리 공연, 밴드 무대, 인기투표</div>
+  <div class="ci"><b class="h">말일 가면무도회(중앙본관 대회랑)</b>파트너 신청과 드레스코드 소동. 가면 덕에 종족과 신분을 모르는 척할 수 있다</div>
+  <div class="ci">무도회 밤엔 <b class="t" data-k="unauth">무단흡혈</b>·밀회·실종 소문이 잦다</div>
+  <div class="ci">명문가 혼담 탐색과 후원 재협상 자리</div>
+  <div class="ci">인간 학생 사이에 가짜 피·송곳니 분장 장난이 유행하고, 일부 뱀파이어는 불쾌해한다</div>
+  <div class="ci">단풍과 쌀쌀한 밤, 온실정원 국화 전시</div>
+  <div class="ci">월말 중간고사 예고</div>
+  <div class="ci">무도회 전 상업가 양장점에서 드레스·가면 대여 경쟁</div>
+  <div class="ci">'첫 무도회 파트너와 이어진다'는 징크스</div>
+  <div class="ci">축제 마지막 날 종탑 개방과 불꽃</div>
+  <div class="ci">무도회 당일 <b class="t" data-k="redpin">레드핀</b>은 채혈 금지(안전 규정), 명문가 일부는 불만</div>
+  <div class="ci">온실정원에서 가면 쓴 밀회 목격담</div>
+  <div class="ci">가을 학기 중간 <b class="t" data-k="gift">기프트</b> 실기 평가</div>
+</section>
+
+<section class="flow" id="f-m11" data-head="November" data-headko="11월" data-toc="11월 · 첫서리" data-tocno="" data-tab="11">
+  <div class="chap"><div class="chap-no">The Seventh Month · 일곱째 달</div><h2>11월</h2><div class="chap-en">November</div><svg class="orn"><use href="#orn"/></svg></div>
+  <p class="en dc">The evenings lengthen in the vampires’ favour, the season opens in Nod, and the first frost settles on the glass.</p>
+  <p class="ko">저녁이 길어져 뱀파이어의 수업이 활기를 띠고, 노드의 사교 시즌이 열리며, 유리 위에 첫서리가 앉는다.</p>
+  <div class="ci">중간고사, <b class="t" data-k="redpin">레드핀</b> 학업 심사 2차</div>
+  <div class="ci">해가 짧아져 저녁 뱀파이어 수업에 활기, 인간 학생은 어두운 귀갓길을 경계한다</div>
+  <div class="ci">학생회 예산 심의와 연말 행사 예산 다툼, 회장 불신임 소문</div>
+  <div class="ci"><b class="h"><b class="t" data-k="nod">노드</b> 사교 시즌 개막</b>명문가 후계자들이 주말마다 본국 연회를 오간다</div>
+  <div class="ci">환절기 감기와 <b class="t" data-k="essence">혈원</b> 부족 환자로 의료동이 붐빈다</div>
+  <div class="ci">첫서리, 온실정원 난방 시작, 벽난로 앞 야간 독서회</div>
+  <div class="ci">교내 신문 연애 가십 특집호</div>
+  <div class="ci"><b class="h">학부 연구 발표회·포스터 세션</b>교수 앞에서 망신 혹은 칭찬</div>
+  <div class="ci">겨울 교복(망토·목도리) 지급, 사이즈가 바뀌어 소동</div>
+  <div class="ci">기숙사 난방 고장 한밤 소동</div>
+  <div class="ci">첫눈이 언제 오나 내기</div>
+  <div class="ci"><b class="t" data-k="armistice">휴전</b> 이전 전몰자 위령일(인간 측), <b class="t" data-k="eden">에덴</b> 출신 학생들의 검은 리본</div>
+  <div class="ci">노드 귀족 연회에 다녀온 학생들 사이에 도는 혼담 소문</div>
+  <div class="ci">레드핀 장학 서류 갱신 마감, 의료동 확인서 줄</div>
+</section>
+
+<section class="flow" id="f-m12" data-head="December" data-headko="12월" data-toc="12월 · 긴 밤" data-tocno="" data-tab="12">
+  <div class="chap"><div class="chap-no">The Eighth Month · 여덟째 달</div><h2>12월</h2><div class="chap-en">December</div><svg class="orn"><use href="#orn"/></svg></div>
+  <p class="en dc">On the longest night of the year, both peoples keep vigil together until dawn.</p>
+  <p class="ko">한 해 가장 긴 밤, 두 종족은 새벽이 올 때까지 함께 깨어 있다.</p>
+  <div class="ci"><b class="h">동지 '긴 밤' 연회</b>한 해 가장 긴 밤을 기리는 뱀파이어 전통. 양 종족이 밤새 만찬과 음악, 촛불 행렬을 함께한다</div>
+  <div class="ci">연회 전후로 고백·결속·후원 재계약 이야기가 오간다</div>
+  <div class="ci">학생회 주관 익명 편지·선물 교환</div>
+  <div class="ci">인간 측 겨울 축제 장식, 중앙본관 대회랑에 큰 상록수</div>
+  <div class="ci">기말고사와 과제 마감</div>
+  <div class="ci">첫눈, 해협에 눈보라</div>
+  <div class="ci">연말 귀향 허가 신청이 몰리고, 잔류 신청자 명단이 게시된다</div>
+  <div class="ci">학부 송년회와 교수진 초청 만찬</div>
+  <div class="ci">연회 전날 학생회가 촛불 준비로 밤을 새운다</div>
+  <div class="ci">'긴 밤 새벽까지 깨어 있으면 소원이 이뤄진다'는 전설</div>
+  <div class="ci">선물 고르러 상업가 외출이 붐빈다</div>
+  <div class="ci">눈 덮인 온실정원 야간 개방</div>
+  <div class="ci">귀향 전 마지막 주 기숙사 파티, 사감이 눈감아 준다</div>
+  <div class="ci">기말 성적 발표 전, <b class="t" data-k="redpin">레드핀</b> 심사 대상의 긴장</div>
+  <div class="ci">섬 성당 자정 종소리, 인간 학생들의 소원 쪽지</div>
+</section>
+
+<section class="flow" id="f-m1" data-head="Winter Vacation" data-headko="겨울방학" data-toc="겨울방학 · 얼어붙은 해협" data-tocno="" data-tab="冬">
+  <div class="chap"><div class="chap-no">January & February · 1·2월</div><h2>겨울방학</h2><div class="chap-en">Winter Vacation</div><svg class="orn"><use href="#orn"/></svg></div>
+  <p class="en dc">The strait freezes, the ferries thin out, and the island feels, for a while, entirely alone.</p>
+  <p class="ko">해협이 얼고 배편이 줄어, 한동안 섬은 세상과 동떨어진 듯하다.</p>
+  <div class="ci">귀향 학생이 많아 캠퍼스가 한산하고, 잔류자는 기숙사 난방 라운지에 모인다</div>
+  <div class="ci"><b class="h">새해</b>인간 측 해돋이와 뱀파이어 측 신년 만찬, 문화 차이로 다툼과 웃음</div>
+  <div class="ci">혹한과 해협 결빙, 배편이 줄어 섬이 고립된 느낌</div>
+  <div class="ci">다음 학년 <b class="t" data-k="redpin">레드핀</b> 선발·재심사, 후원계약 갱신 협상</div>
+  <div class="ci"><b class="h">2월 연인의 날</b>인간 측 초콜릿과 뱀파이어 측 피 한 방울 봉인 편지 풍습이 엇갈린다</div>
+  <div class="ci">2월 말 개교 첫 졸업식(개교 때 편입한 4학년)과 송별회, 차기 학생회 선거 소문</div>
+  <div class="ci">잔류자를 위한 학교 신년 만찬, 교직원 동석</div>
+  <div class="ci">겨울 계절학기와 연구실 상주</div>
+  <div class="ci">눈싸움, 얼어붙은 연못에서 스케이트</div>
+  <div class="ci">정전과 한파에 기숙사 벽난로 라운지에서 밤샘 수다</div>
+  <div class="ci">신입생 선발 면접 보조 아르바이트, 지원자 중 아는 얼굴</div>
+  <div class="ci">얼어붙은 해협 위 별 보기</div>
+</section>
+
 <section class="flow" id="f-cast" data-head="Appendix One" data-headko="인명록" data-toc="인명록" data-tocno="부록 I">
   <div class="chap"><div class="chap-no">Appendix One · 부록 I</div><h2>인명록</h2><div class="chap-en">Dramatis Personae</div></div>
   <div class="intro-note"><span class="en">Ages are given as true / apparent.</span><span class="ko">나이는 실제 / 외형 순. 하나만 적힌 이는 둘이 같다.</span></div>
@@ -1143,6 +1694,8 @@ body.inbook .musf{display:none}
 </nav>
 <div class="veil" id="veil"></div>
 <figure class="lb" id="lb"><img id="lbImg" alt=""><figcaption><span class="n" id="lbN"></span><span class="e" id="lbE"></span></figcaption></figure>
+<div class="vn" id="vn" role="dialog"><button class="vn-x" aria-label="닫기">×</button><div class="vn-body" id="vnBody"></div></div>
+<div class="exam" id="exam" role="dialog" aria-label="학부 배정 시험"><div class="exam-card" id="examCard"></div></div>
 <div class="slip" id="slip"><span class="k" id="slipK"></span><span class="e" id="slipE"></span><div class="d" id="slipD"></div><div class="w" id="slipW"></div></div>
 
 <script>
@@ -1283,7 +1836,7 @@ function frame(pg){ // running head, folio, overflow hint
 function makePage(flow,first){
   const p=document.createElement('section');p.className='page gen gone';
   p.dataset.head=flow.dataset.head;p.dataset.headko=flow.dataset.headko;p.dataset.src=flow.id;
-  if(first&&flow.dataset.toc!==undefined){p.dataset.toc=flow.dataset.toc;p.dataset.tocno=flow.dataset.tocno||'';}
+  if(first&&flow.dataset.toc!==undefined){p.dataset.toc=flow.dataset.toc;p.dataset.tocno=flow.dataset.tocno||'';if(flow.dataset.tab)p.dataset.tab=flow.dataset.tab;}
   p.innerHTML='<div class="face front"><div class="inner"><div class="scroll"><ol class="fns"></ol></div></div></div><div class="face back"></div>';
   book.insertBefore(p,flow);frame(p);return p;
 }
@@ -1344,8 +1897,8 @@ function buildToc(){const toc=document.getElementById('toc');if(!toc)return;toc.
   li.querySelectorAll('.no,.nm').forEach(el=>{el.classList.add('lk');el.onclick=e=>{e.stopPropagation();goTo(i)}});toc.append(li);});}
 function buildTabs(){tabsEl.innerHTML='';tabStarts=[];pages.forEach((pg,i)=>{if(pg.dataset.toc===undefined)return;
   const no=pg.dataset.tocno||'';let lb;
-  if(/^제(\d+)장$/.test(no))lb=RN[+no.match(/\d+/)[0]];else if(/^부록/.test(no))lb='附';else if(pg.dataset.toc==='판권')lb='終';else if(pg.dataset.toc==='서(序)')lb='序';else lb=pg.dataset.toc==='인명록'?'名':pg.dataset.toc.charAt(0);
-  const b=document.createElement('button');b.textContent=lb;b.setAttribute('aria-label',(no?no+' ':'')+pg.dataset.toc);
+  if(pg.dataset.tab)lb=pg.dataset.tab;else if(/^제(\d+)장$/.test(no))lb=RN[+no.match(/\d+/)[0]];else if(/^부록/.test(no))lb='附';else if(pg.dataset.toc==='판권')lb='終';else if(pg.dataset.toc==='서(序)')lb='序';else lb=pg.dataset.toc==='인명록'?'名':pg.dataset.toc.charAt(0);
+  const b=document.createElement('button');b.textContent=lb;if(/^\d\d$/.test(lb))b.className='tcy';b.setAttribute('aria-label',(no?no+' ':'')+pg.dataset.toc);
   b.onclick=e=>{e.stopPropagation();goTo(i)};tabsEl.append(b);tabStarts.push(i);});}
 function updateTabs(){let a=-1;tabStarts.forEach((st,k)=>{if(cur>=st)a=k});[...tabsEl.children].forEach((b,k)=>{b.classList.toggle('on',k===a);b.classList.toggle('read',k<a)});}
 
@@ -1472,8 +2025,9 @@ veil.onclick=closeSlip;slip.onclick=closeSlip;
 const BOOKS={
   history:{ko:'해협의 연대기',en:'Chronicle of the Strait',color:'#3a0d13',items:['cover','title','toc','f-pref','f-1','f-2','p2','f-3','p3','f-4','f-idx','colo','backcover']},
   blood:  {ko:'피의 기원',en:'The Origin of Blood',color:'#24080b',items:['cover','title','toc','f-7','p6','f-8','f-9','p7','f-10','p8','f-idx','colo','backcover']},
-  academy:{ko:'에버나이트 아카데미',spine:'아카데미',en:'Evernight Academy',color:'#0e2030',items:['cover','front','title','toc','f-5','p4','f-6','p5','f-11','p9','f-idx','colo','backcover']},
-  personae:{ko:'인명록',en:'Dramatis Personae',color:'#2a2014',items:['cover','title','toc','f-cast','colo','backcover']}
+  academy:{ko:'에버나이트 아카데미',spine:'아카데미',en:'Evernight Academy',color:'#0e2030',items:['cover','front','title','toc','f-5','p4','f-grounds','f-6','p5','f-11','p9','f-idx','colo','backcover']},
+  personae:{ko:'인명록',en:'Dramatis Personae',color:'#2a2014',items:['cover','title','toc','f-cast','colo','backcover']},
+  calendar:{ko:'학사일정표',en:'The Academic Calendar',color:'#1d2a1c',items:['cover','title','toc','f-calpref','f-m3','f-m4','f-m5','f-m6','f-m7','f-m9','f-m10','f-m11','f-m12','f-m1','f-idx','colo','backcover']}
 };
 const WORDS=['','One','Two','Three','Four','Five','Six','Seven','Eight'];
 
@@ -1540,7 +2094,7 @@ document.getElementById('landKo').textContent=LAND_KO;document.getElementById('l
 
 const SC={map:document.getElementById('sMap'),acad:document.getElementById('sAcad'),lib:document.getElementById('sLib')};
 let scene='map';
-function showScene(n){Object.entries(SC).forEach(([k,el])=>el.classList.toggle('on',k===n));scene=n;
+function showScene(n){Object.entries(SC).forEach(([k,el])=>el.classList.toggle('on',k===n));scene=n;document.body.dataset.zone=(n==='acad')?'isle':'';
   document.body.classList.toggle('inbook',!n);const mf=document.getElementById('musF');if(mf)mf.classList.toggle('dark',n==='lib');
   if(n==='map')startGlobe();else stopGlobe();
   if(n==='acad'&&window.DIO)DIO.intro();
@@ -1673,6 +2227,7 @@ const PLACES=[
   ['기숙사','Dormitory','종족을 섞어 배정한다. 일상과 사적인 관계가 겹치는 곳.'],
   ['상업가','Commercial District','교문 너머의 카페·식당·상점. 섬 안의 외출은 자유롭다.']];
 
+const PLACE_NOTE={"중앙본관": {"id": "main", "li": ["검은 석조 4층 고딕 건물, 정문 위 양국 문장이 높이까지 똑같이 나란히", "1층 대회랑 — 게시판·행사장·무도회장", "4층 학생회실, 옥상엔 출입 금지 종탑", "정문 앞 돌계단은 약속 장소, 해 지면 가스등"]}, "대도서관": {"id": "library", "li": []}, "사교라운지": {"id": "lounge", "li": ["중앙본관 옆 3층 별관, 흰 대리석 계단", "창가는 명문가 뱀파이어, 벽쪽은 인간 실리파", "2층 개인 살롱은 밀담·혼담·후원 계약", "라운지에서 들었다면 대개 반쯤 사실"]}, "의료동": {"id": "medical", "li": ["하얀 석조 2층, 햇빛 드는 유리 로비", "1층 채혈실·약제실(억제제·블로커)", "지하 혈액 보관고, 철문과 카드키", "늘 품절인 딸기우유 자판기"]}, "훈련장": {"id": "training", "li": ["원형 경기장 닮은 석조 건물과 모래 야외장", "기프트는 허가 구역, 에코는 등록품만", "2층 관람석엔 대련 구경꾼과 내기", "담장 너머로 해협이 보인다"]}, "온실정원": {"id": "garden", "li": ["기숙사와 대도서관 사이, 흰 철골 유리 돔", "중앙엔 휴전 기념 올리브 나무", "분수 바닥엔 연인 이름 새긴 조약돌", "밀회·고백의 명소"]}, "기숙사": {"id": "dorm", "li": ["언덕 위 붉은 벽돌 3층 세 동, 안뜰 분수", "전원 1인 1실, 레드핀실·뱀파이어실은 따로 갖춤", "통금 00:00, 사감이 기록", "분수 벤치는 통금 직전 작별 장소"]}, "상업가": {"id": "market", "li": ["교문 근처 카페·식당·상점", "무도회 철엔 양장점 대여 경쟁", "주말엔 항구 시장까지"]}};
 /* fallback list when 3D isn't available */
 {const menu=document.getElementById('acadMenu');
  PLACES.forEach(p=>{const b=document.createElement('button');
@@ -1680,16 +2235,251 @@ const PLACES=[
   else{b.innerHTML=`${p[0]}<small>${p[1]}</small>`;b.onclick=()=>showInfo(p[0],p[1],p[2]);}
   menu.append(b);});}
 function showInfo(k,e,d){document.getElementById('slipK').textContent=k;document.getElementById('slipE').textContent=e;
-  document.getElementById('slipD').textContent=d;document.getElementById('slipW').textContent='Evernight Academy';
+  const sd=document.getElementById('slipD'),n=PLACE_NOTE[k];sd.textContent=d;
+  if(n){if(n.li.length){const ul=document.createElement('ul');n.li.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.append(li);});sd.append(ul);}
+    const CTA={main:['학부 배정 시험 보기','어울리는 학부를 정해 드립니다',()=>openExam()],medical:['채혈하기','종족 · 혈액 등급 · 혈향 감정',()=>openBlood()],dorm:['노크해 보기','복도의 방문을 하나씩 두드려 본다',()=>openDorm()],lounge:['말 걸어 보기','라운지 단골에게 소문을 묻는다',()=>openLounge()],training:['대련 신청하기','훈련장의 강자들과 겨뤄 본다',()=>openSpar()]}[n.id];
+    if(CTA){const xb=document.createElement('button');xb.className='cta';xb.innerHTML=`${CTA[0]}<small>${CTA[1]}</small>`;xb.onclick=ev=>{ev.stopPropagation();CTA[2]();};sd.prepend(xb);}
+    const mb=document.createElement('button');mb.className='more';mb.textContent='교정 안내에서 자세히 보기 →';mb.onclick=ev=>{ev.stopPropagation();openPlace(n.id);};sd.append(document.createElement('br'),mb);}
+  document.getElementById('slipW').textContent='Evernight Academy';
   lb.classList.remove('on');slip.classList.add('on');veil.classList.add('on');}
+
+function openPlace(id){closeSlip();buildBook('academy');showScene(null);
+  setTimeout(()=>{const i=pages.findIndex(pg=>pg.querySelector(`[data-place="${id}"]`));if(i>0)goTo(i);},500);}
+
+
+/* ---------- 중앙본관 · faculty placement test ---------- */
+const EXAM_Q=[{"who": "ian", "name": "이안 베르너", "tag": "정치학부 2학년 · 부회장", "ko": "수험표가 없으시다고요? 괜찮습니다. 대신 하나만 여쭙죠. 이 식장에서 가장 먼저 눈에 들어온 게 뭡니까?", "en": "No ticket? Never mind. Just tell me one thing instead — what caught your eye first in this hall?", "ops": [["A", "스테인드글라스에 비친 빛과 연주자의 손끝"], ["P", "누가 누구 옆에 앉았는지, 그 자리 배치에 숨은 뜻"], ["X", "출입구와 경비의 위치, 가장 빨리 빠져나갈 길"], ["S", "이안 부회장의 흰 장갑. 저거 대체 몇 켤레야?"], ["T", "연설이 언제 끝나는지 알려 주는 장치가 아직도 발명되지 않았다는 사실"]], "sit": "입학식 날, 두 나라의 국가가 번갈아 울리는 대회랑. 수험표를 확인하던 백금발의 부회장이 흰 장갑 낀 손으로 당신을 멈춰 세운다."}, {"who": "eli", "name": "엘리 로웬", "tag": "과학학부 1학년", "ko": "…뭘 봐. 하룻밤만 여기를 열어 준다고 치자. 넌 뭘 꺼낼 건데? 순서는 흐트러뜨리지 말고.", "en": "…What? Say they opened this place to you for one night. What would you take down? Without wrecking the order.", "ops": [["P", "휴전 협상의 초안과 명문가 족보"], ["S", "혈액과 기프트 발현에 관한 미공개 연구 기록"], ["X", "해협 전투의 작전 지도와 전황 보고서"], ["A", "세드릭 선배가 서가 뒤에 몰래 숨겨 둔 통속소설 전집"], ["T", "뒤편 비상계단. 기숙사 지름길이라는 소문이 진짜인지 확인한다"]], "sit": "대도서관 제한 서고 앞. 사서가 자리를 비운 사이, 흐트러진 책을 다시 꽂던 흑백 머리의 학생과 눈이 마주쳤다."}, {"who": "rosaline", "name": "로잘린 벨", "tag": "예술학부 1학년", "ko": "우리 조 분위기 완전 최악이야! 너라면 어떻게 할래? 아, 빠지는 건 안 돼. 너 있다고 벌써 다 말해 놨거든.", "en": "Our group's an absolute disaster! What would you do? Oh — you can't leave. I've already told them you're in.", "ops": [["P", "각자의 이해관계를 들어 보고 타협안을 내놓는다"], ["S", "누가 왜 반대하는지, 원인부터 파고든다"], ["X", "역할과 일정, 책임을 정해 끝까지 밀어붙인다"], ["A", "일단 회식부터. 장소는 로잘린이 이미 예약해 뒀다"], ["T", "조원 전원의 일정을 맞춰 주는 기계부터 만든다. 과제는 그다음 문제다"]], "sit": "첫 학부 합동 실습. 종족이 섞인 조가 첫날부터 삐걱대는 가운데, 코랄 리본을 단 조원이 당신 팔을 끌어당긴다."}, {"who": "cain", "name": "카인 발레리우스", "tag": "예술학부 2학년 · 명문가 후계자", "ko": "그 가면 뭐야? …됐어. 그래서, 오늘 밤 넌 어디에 있을 건데? 설마 그 꼴로 춤추려고?", "en": "What on earth is that mask? …Never mind. So where will you be tonight? Not dancing in that, surely.", "ops": [["A", "무대 위. 연주든 춤이든, 시선이 모이는 자리"], ["P", "홀 가장자리에서, 누가 누구와 춤추는지 기억하는 중"], ["X", "테라스에서, 무도회 밤마다 돈다는 실종 소문의 진상을 살피는 중"], ["S", "뷔페 테이블. 향만으로 혈액 와인과 그냥 와인을 구분하는 실험 중"], ["T", "카인의 가면 품평을 피해 조명 장치 뒤에 숨어 있다"]], "sit": "10월 말일, 중앙본관 대회랑의 가면무도회. 버건디 머리의 남자가 당신의 가면을 위아래로 훑더니 혀를 찬다."}, {"who": "rain", "name": "레인 휘트모어", "tag": "기술학부 1학년", "ko": "음. 그 의자 고장 났어. …그건 그렇고. 딱 하나만 가질 수 있으면, 뭐 가질래?", "en": "Mm. That chair's broken. …Anyway. If you could have just one thing — what would it be?", "ops": [["A", "듣는 이의 마음을 움직이는 목소리"], ["P", "상대가 진짜 원하는 것을 꿰뚫어 보는 눈"], ["T", "무엇이든 설계해 만들어 내는 손"], ["S", "의료동 자판기의 딸기우유가 늘 품절인 이유를 밝혀낼 끈기"], ["X", "통금 00:00이 지나도 사감에게 들키지 않는 발소리"]], "sit": "기술학부 실습실. 공구 더미에 파묻혀 있던 학생이 고개를 들더니, 당신이 앉은 의자를 빤히 바라본다."}, {"who": "dean", "name": "딘 헤일", "tag": "전술학부 3학년 · 에이스", "ko": "대련 상대가 없어. …너. 할래?", "en": "No one to spar with. …You. Fancy it?", "ops": [["X", "받는다. 지더라도 배울 게 있다"], ["P", "조건부터 정한다. 진 쪽이 한 달 치 식권을 내는 걸로"], ["S", "그의 기프트가 어떤 원리로 작동하는지부터 묻는다"], ["A", "리온이 카메라를 들고 서 있다. 일단 잘 나오는 각도부터 찾는다"], ["T", "\"잠깐, 화장실 좀.\" 그리고 돌아오지 않는다"]], "sit": "해 질 녘의 훈련장. 모래 바닥에서 혼자 몸을 풀던 에이스가 말없이 목검 하나를 당신에게 던진다."}, {"who": "luca", "name": "루카 에델하르트", "tag": "정치학부 2학년 · 학생회장", "ko": "난 사람 보는 눈이 잘 안 틀려. 그러니 솔직하게 말해. 네가 나라면, 제일 먼저 뭘 하겠어?", "en": "I'm rarely wrong about people, so be honest. In my place — what would you do first?", "ops": [["P", "외교 문제로 번지기 전에 양측 대표부터 만난다"], ["S", "잉크와 필적을 분석해 쓴 사람을 좁혀 간다"], ["X", "범인의 동선을 추적하고 경비를 다시 배치한다"], ["A", "철자가 틀렸다. 빨간 펜으로 고쳐 준다"], ["T", "스스로 지워지는 페인트를 개발해 벽 전체에 칠한다"]], "sit": "휴전 기념일 아침. 교내 벽에서 순혈주의 낙서가 발견되고, 학생회장이 당신을 학생회실로 부른다. 벽난로 앞, 그가 펜을 내려놓는다."}, {"who": "helena", "name": "헬레나 볼프", "tag": "전술학부 교수", "ko": "마지막이다. 졸업하고 먼 훗날, 네 이름은 어디에 남아 있지? 이번엔 내가 진지해질 이유를 줘 봐.", "en": "Last one. Long after you leave — where does your name remain? Give me a reason to take you seriously.", "ops": [["A", "극장의 포스터, 혹은 미술관의 명판"], ["P", "다음 평화 조약의 서명란"], ["S", "교과서에 실린 하나의 발견"], ["T", "모두가 쓰는 발명품의 특허"], ["X", "전쟁을 막아 낸 작전의 기록"], ["", "대도서관 연체자 명단. 영구 게시"]], "sit": "시험장 맨 앞. 내내 팔짱을 끼고 지켜보던 전술학부 교수가 마지막 카드를 뒤집는다."}];
+const FACULTY={"A": {"ko": "예술학부", "en": "Faculty of Arts", "me": "Beauty is the one tongue both peoples speak.", "mk": "아름다움은 두 종족이 함께 쓰는 유일한 언어다.", "d": "음악과 미술, 연극과 문학. 축제와 무도회의 무대를 꾸미고, 감각이 다른 두 종족이 같은 것을 아름답다고 느끼는 순간을 만든다.", "faces": [["cain", "카인"], ["rosaline", "로잘린"], ["rion", "리온"], ["maya", "마야 교수"]], "r": {"who": "maya", "name": "마야 로웰", "tag": "예술학부 교수", "ko": "축하해, 예술학부. …근데 과제는 내일까지야.", "en": "Congratulations, Arts. Your essay's still due tomorrow, mind."}}, "P": {"ko": "정치학부", "en": "Faculty of Politics", "me": "Every peace is first a conversation.", "mk": "모든 평화는 먼저 하나의 대화다.", "d": "정치와 외교. 학생회와 명문가 후계자들이 모이는 미래 협상가들의 학부. 복도의 말다툼이 정부의 회의실까지 메아리친다는 걸 가장 먼저 배운다.", "faces": [["luca", "루카"], ["ian", "이안"], ["cedric", "세드릭"], ["viola", "비올라"]], "r": {"who": "viola", "name": "비올라 에델하르트", "tag": "정치학부 2학년", "ko": "어서 오세요. 환영 선물은 미소 정도면 될까요? 그 이상은… 흥정하셔야 해요.", "en": "Welcome. Will a smile do for a gift? Anything more, I'm afraid, we'll have to negotiate."}}, "S": {"ko": "과학학부", "en": "Faculty of Science", "me": "What the blood remembers, we may learn.", "mk": "피가 기억하는 것을, 우리는 배울 수 있다.", "d": "과학과 생명 연구. 혈액과 기프트, 종족의 생리를 다루며 의료동과 섬 연구소를 오가는 일이 잦다.", "faces": [["eli", "엘리"], ["jamie", "제이미"]], "r": {"who": "eli", "name": "엘리 로웬", "tag": "과학학부 1학년", "ko": "…우리 학부라고? 실험실에서 대충은 금지야. 모르면 물어. 가르쳐 줄 테니까.", "en": "…Ours, are you? No slapdash in my lab. Ask if you don't know — I'll show you."}}, "T": {"ko": "기술학부", "en": "Faculty of Technology", "me": "Hands that build need no border.", "mk": "만드는 손에는 국경이 필요 없다.", "d": "공학과 에코. 기프트를 담아내는 도구를 설계하고, 차광 블라인드부터 항구 조선소까지 섬을 움직이는 기계를 만진다.", "faces": [["felix", "펠릭스"], ["rain", "레인"]], "r": {"who": "felix", "name": "펠릭스 쇼", "tag": "기술학부 3학년", "ko": "기술학부에 온 걸 환영해요. 축하 한턱은 제가 크게 낼게요. 대신 이번 주에 레인이 고장 낸 것 좀 같이 고쳐 주고요.", "en": "Welcome to Technology. Drinks are on me — provided you help fix whatever Rain's broken this week."}}, "X": {"ko": "전술학부", "en": "Faculty of Tactics", "me": "We study war, that it need not be fought.", "mk": "싸우지 않기 위해 전쟁을 배운다.", "d": "기프트·에코의 운용과 전술. 훈련장이 곧 강의실이며, 크림슨 워를 치른 교수들에게서 직접 배운다.", "faces": [["dean", "딘"], ["helena", "헬레나 교수"], ["adrian", "아드리안 교수"]], "r": {"who": "adrian", "name": "아드리안 리드", "tag": "전술학부 교수", "ko": "전술학부다. 자존심은 살아서 부려. 내일 아침 여섯 시, 훈련장.", "en": "Tactics. Save your pride for when you're breathing. Six o'clock tomorrow, the training ground."}}};
+const EXAM_HOST={"who": "maya", "name": "마야 로웰", "tag": "시험 감독 · 예술학부 교수", "ko": "어, 왔어? 아무 데나 앉아. 문제는 여덟 개, 틀린 답은 없어. …지각은 감점이고.", "en": "Oh, you made it. Sit anywhere. Eight questions, no wrong answers. Being late, however, does cost you."},EXAM_ESC={"who": "maya", "name": "마야 로웰", "tag": "시험 감독 · 예술학부 교수", "ko": "뒷문 잠겼어. 앉아.", "en": "Back door's locked. Sit."};
+const examEl=document.getElementById('exam'),examCard=document.getElementById('examCard');
+const RNM=['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ','Ⅶ','Ⅷ','Ⅸ','Ⅹ'];
+let exAns=[];
+examEl.addEventListener('click',e=>{e.stopPropagation();if(e.target===examEl)closeExam();});
+function closeExam(){examEl.classList.remove('on');}
+function exHead(){return `<button class="exam-x" aria-label="닫기">×</button><div class="exam-hd">Faculty Placement<b>학부 배정 시험</b></div>`;}
+function exBind(){examCard.querySelector('.exam-x').onclick=closeExam;}
+function exWho(c){const u=IMAGES['bust_'+c.who]||'';return `<div class="exam-who"><div class="ph">${u?`<img src="${u}" alt="">`:''}</div>
+  <div class="tx"><div class="nm">${c.name}<small>${c.tag}</small></div><div class="ln">${c.ko}</div><div class="le">${c.en}</div></div></div>`;}
+function exShow(html){examCard.innerHTML=exHead()+html;exBind();examCard.scrollTop=0;examCard.classList.remove('fade');void examCard.offsetWidth;examCard.classList.add('fade');}
+function openExam(){closeSlip();exIntro(false);examEl.classList.add('on');}
+function exIntro(escaped){let prev=null;try{prev=localStorage.getItem('evn-faculty');}catch(e){}
+  exShow(`<div class="exam-narr"><b>당신은 배정 시험장으로 들어갔다.</b>중앙본관 1층, 대회랑 끝의 오래된 강의실. 문을 열자 분필 가루와 커피 향, 그리고 낯선 얼굴들의 시선이 한꺼번에 쏟아진다.</div>
+    ${exWho(escaped?EXAM_ESC:EXAM_HOST)}
+    ${prev&&FACULTY[prev]?`<div class="exam-prev">지난 배정 · ${FACULTY[prev].ko}</div>`:''}
+    <button class="exam-op go" id="exGo">자리에 앉는다</button>${escaped?'':'<button class="exam-op" id="exRun">슬그머니 뒷문으로 나간다</button>'}`);
+  examCard.querySelector('#exGo').onclick=()=>{exAns=[];exQ(0);};const r=examCard.querySelector('#exRun');if(r)r.onclick=()=>exIntro(true);}
+function exQ(i){const Qd=EXAM_Q[i],ops=Qd.ops.slice();const tail=ops.filter(o=>!o[0]);const body=ops.filter(o=>o[0]).sort(()=>Math.random()-.5);
+  exShow(`<div class="exam-prog">${EXAM_Q.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>
+    <div class="exam-no">Question ${RNM[i]}</div><div class="exam-sit">${Qd.sit}</div>${exWho(Qd)}<div class="exam-ask">당신의 대답은?</div>`+body.concat(tail).map(o=>`<button class="exam-op" data-k="${o[0]}">${o[1]}</button>`).join(''));
+  examCard.querySelectorAll('.exam-op').forEach(b=>b.onclick=()=>{if(examCard.dataset.busy)return;examCard.dataset.busy=1;b.classList.add('pick');exAns[i]=b.dataset.k;
+    setTimeout(()=>{delete examCard.dataset.busy;i+1<EXAM_Q.length?exQ(i+1):exResult();},420);});}
+function exResult(){const sc={A:0,P:0,S:0,T:0,X:0};exAns.forEach(k=>{if(k)sc[k]++;});const last=[...exAns].reverse().find(k=>k);
+  const order=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]||(b===last)-(a===last));
+  const k=order[0],f=FACULTY[k],nx=FACULTY[order[1]];try{localStorage.setItem('evn-faculty',k);}catch(e){}
+  const late=!exAns[exAns.length-1];
+  exShow(`<div class="exam-res"><div class="exam-seal">E</div><div class="lead">귀하의 학부는</div><h3>${f.ko}</h3><div class="fen">${f.en}</div>
+    <div class="mot"><span class="en">“${f.me}”</span><span class="ko">${f.mk}</span></div><div class="desc">${f.d}</div>
+    ${exWho(f.r)}
+    <div class="faces"><b>이 학부의 얼굴들</b><div class="fr">${f.faces.map(([w,n])=>`<span><i style="background-image:url('${IMAGES['bust_'+w]||''}')"></i>${n}</span>`).join('')}</div></div>
+    ${late?'<div class="next">비고 · 대도서관 연체자 명단에 이름이 먼저 올라갈 예정</div>':''}
+    ${sc[order[1]]?`<div class="next">다음으로 어울리는 학부 · ${nx.ko}</div>`:''}
+    <button class="exam-btn" id="exAgain">다시 응시하기</button><button class="exam-btn sub" id="exBack">교정으로 돌아가기</button></div>`);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>examCard.querySelector('.exam-res').classList.add('in')));
+  examCard.querySelector('#exAgain').onclick=()=>{exAns=[];exQ(0);};examCard.querySelector('#exBack').onclick=closeExam;}
+
+/* ---------- 의료동 · random blood draw ---------- */
+const RACES=[
+ {k:'human',ko:'인간',en:'Human',w:38,d:'에덴의 사람들. 노트를 지녔지만 스스로 발산하거나 다스리지는 못한다.'},
+ {k:'prime',ko:'프라임',en:'Prime',w:34,d:G.prime[2]},
+ {k:'pure',ko:'퓨어',en:'Pure',w:8,d:G.pure[2]},
+ {k:'alterB',ko:'선천 알터',en:'Alter · born',w:10,d:'인간과 뱀파이어 사이에서 태어난 혼혈. 두 종족의 경계에 선 불완전한 혈원 순환체.'},
+ {k:'alterM',ko:'후천 알터',en:'Alter · made',w:10,d:'퓨어의 피를 오래 마셨거나 혈원 순환이 손상되어 경계에 선 이. 알터로 남으려면 퓨어의 피가 반드시 필요하다.'}];
+const GRADES=[['S',5,'희귀한 고농도 혈원. 흡수 효율과 풍미 모두 최상.'],['A',18,'혈원 농도가 높고 풍미가 뚜렷하다.'],['B',37,'안정적이고 균형 잡힌, 가장 흔한 등급.'],['C',28,'혈원 농도는 낮지만 건강에는 아무 지장이 없다.'],['D',12,'혈원이 옅다. 그 덕에 누구의 표적도 되지 않는다.']];
+const NOTE_TOP=['백장미','은방울꽃','라일락','재스민','오렌지꽃','무화과','석류','블랙베리','자두','복숭아','딸기','체리','베르가못','레몬 껍질','꿀','바닐라','시나몬','정향','민트','유칼립투스','홍차','커피','카카오','따뜻한 우유','아몬드','첫눈','비 내린 흙','바다 소금','솔잎','서리'];
+const NOTE_BASE=['잉크','오래된 종이','가죽','삼나무','백단향','이끼','장작 연기','탄 나무','차가운 쇠','밀랍','리넨','비누','머스크','앰버','흑후추','담뱃잎','촛농','적포도주','젖은 돌','화이트 머스크'];
+const SILAS={who:'silas',name:'실라스 모건',tag:'의료동 담당의',ko:'오, 새 얼굴이네! 자, 소매 걷고 주먹 꽉. 따끔— 한 건 순전히 기분 탓이야.',en:"Oh, a new face! Sleeve up, make a fist. If it stings — that's purely in your head."};
+const SILAS_R={S:['…잠깐. 이거 S야? 이 피 얘기는 아무한테도 하지 마. 진심으로.','…Hold on. Is this an S? Tell no one about this blood. I mean it.'],
+ A:['오, 좋은데? 명문가 후원 제안서가 곧 우편함에 쌓이겠어.','Oh, rather good! Expect patronage letters in your pigeonhole any day.'],
+ B:['건강하고 무난하고 성실한 피야. 의사로서 제일 좋아하는 타입이지.','Healthy, steady, dependable blood. My favourite kind, professionally speaking.'],
+ C:['C면 어때. 등급은 사람 값이 아니야. 주스 하나 더 줄게.','C is perfectly fine — a grade is not a person\'s worth. Have another juice.'],
+ D:['D라고 시무룩하지 마. 아무도 네 피 노리고 쫓아오진 않을 테니까. 장점이지?','Don\'t sulk over a D. Nobody will be chasing you for your blood — that\'s a perk, surely?']};
+const pickW=(arr,wf)=>{let t=arr.reduce((a,x)=>a+wf(x),0),r=Math.random()*t;for(const x of arr){r-=wf(x);if(r<=0)return x;}return arr[arr.length-1];};
+const pick=a=>a[Math.random()*a.length|0];
+function bdHead(){return `<button class="exam-x" aria-label="닫기">×</button><div class="exam-hd">Blood Appraisal<b>의료동 · 혈액 감정</b></div>`;}
+function bdShow(html){examCard.innerHTML=bdHead()+html;exBind();examCard.scrollTop=0;examCard.classList.remove('fade');void examCard.offsetWidth;examCard.classList.add('fade');}
+function openBlood(){closeSlip();bdIntro();examEl.classList.add('on');}
+function bdIntro(){bdShow(`<div class="exam-narr"><b>의료동 1층, 채혈실.</b>커튼 칸막이 침대가 줄지은 하얀 방. 소독약과 유칼립투스 향, 늘 조용한 기계음. 팔걸이 의자 옆 바구니에는 주스와 초콜릿이 쌓여 있다.</div>
+  ${exWho(SILAS)}<button class="exam-op go" id="bdGo">소매를 걷는다</button><button class="exam-op" id="bdNo">…혹시 바늘 말고 다른 방법은 없나요?</button>`);
+  examCard.querySelector('#bdGo').onclick=bdDraw;
+  examCard.querySelector('#bdNo').onclick=()=>{bdShow(exWho({...SILAS,ko:'있지. 내가 물어보는 거. …농담이야. 바늘이 훨씬 덜 아파.',en:"There is — I could bite. …Joking. The needle hurts far less."})+'<button class="exam-op go" id="bdGo">…소매를 걷는다</button>');examCard.querySelector('#bdGo').onclick=bdDraw;};}
+function bdDraw(){const R=pickW(RACES,x=>x.w),Gd=pickW(GRADES,x=>x[1]),N=[pick(NOTE_TOP),pick(NOTE_BASE)];
+  bdShow(`<div class="bd-stage"><div class="bd-title">채혈을 시작합니다.</div>
+    <div class="bd-rig"><div class="bd-needle"></div><div class="bd-tube"><i></i></div><div class="bd-drop"></div><div class="bd-drop d2"></div>
+      <div class="bd-vial"><div class="bd-cap"></div><div class="bd-blood"><div class="bd-wave"></div></div><div class="bd-ticks"></div><div class="bd-label" id="bdLabel">EVN · ${String(Math.random()*9000+1000|0)}</div></div></div>
+    <div class="bd-reels"><div class="bd-reel"><b>종족</b><span id="rR">—</span></div><div class="bd-reel"><b>등급</b><span id="rG">—</span></div><div class="bd-reel"><b>혈향</b><span id="rN">—</span></div></div>
+    <div class="bd-status" id="bdSt">혈액 채취 중</div></div>`);
+  const st=examCard.querySelector('.bd-stage');requestAnimationFrame(()=>requestAnimationFrame(()=>st.classList.add('run')));
+  const spin=(id,pool,ms,final,done)=>{const el=examCard.querySelector('#'+id);let t0=performance.now();(function f(){if(!el.isConnected)return;
+      if(performance.now()-t0<ms){el.textContent=pick(pool);el.classList.add('spin');setTimeout(f,70);}else{el.textContent=final;el.classList.remove('spin');el.classList.add('hit');done&&done();}})();};
+  const S=examCard.querySelector('#bdSt');
+  setTimeout(()=>{if(!S.isConnected)return;S.textContent='혈원 분석 중';
+    spin('rR',RACES.map(r=>r.ko),900,R.ko,()=>spin('rG',GRADES.map(g=>g[0]),900,Gd[0],()=>spin('rN',NOTE_TOP.concat(NOTE_BASE),900,N.join(' · '),()=>{S.textContent='감정 완료';setTimeout(()=>bdResult(R,Gd,N),900);})));},2600);}
+function bdResult(R,Gd,N){const g=Gd[0],red=R.k==='human'&&(g==='S'||g==='A'),sr=SILAS_R[g];
+  bdShow(`<div class="exam-res bd-res"><div class="lead">혈액 감정서 · Certificate of Blood</div>
+    <div class="bd-sheet"><div class="bd-row"><b>종족</b><span>${R.ko}<i>${R.en}</i></span></div>
+      <div class="bd-row"><b>혈액 등급</b><span class="bd-grade g${g}">${g}</span></div>
+      <div class="bd-row"><b>혈향 · 노트</b><span>${N.join(' · ')}</span></div>
+      ${red?'<div class="bd-stamp">레드핀 장학 대상</div>':''}</div>
+    <div class="desc"><p>${R.d}</p><p>${Gd[2]}</p></div>
+    ${exWho({...SILAS,ko:sr[0],en:sr[1]})}
+    <div class="next">채혈 후 30분 휴식 의무 — 주스와 초콜릿을 받았다.${red?' 장학 서류는 2층 담당의 사무실로.':''}</div>
+    <button class="exam-btn" id="bdAgain">한 번 더 채혈하기</button><button class="exam-btn sub" id="bdBack">의료동 나가기</button></div>`);
+  examCard.querySelector('#bdAgain').onclick=()=>{bdShow(exWho({...SILAS,ko:'또? …오늘 이미 한 번 뽑았잖아. 좋아, 이번만이야. 주스 두 개 마셔.',en:"Again? …You've already given today. Fine, just this once. Two juices for you."})+'<button class="exam-op go" id="bdGo">소매를 걷는다</button>');examCard.querySelector('#bdGo').onclick=bdDraw;};
+  examCard.querySelector('#bdBack').onclick=closeExam;}
+
+/* ---------- visual-novel overlay: dormitory knock & lounge gossip ---------- */
+const VN_NAMES={"luca": "루카", "ian": "이안", "cain": "카인", "cedric": "세드릭", "viola": "비올라", "rosaline": "로잘린", "eli": "엘리", "rion": "리온", "felix": "펠릭스", "rain": "레인", "jamie": "제이미", "dean": "딘", "helena": "헬레나 교수", "maya": "마야 교수", "adrian": "아드리안 교수", "silas": "실라스 선생"},VN_FULL={"luca": ["루카 에델하르트", "정치학부 2학년 · 학생회장"], "ian": ["이안 베르너", "정치학부 2학년 · 부회장"], "cain": ["카인 발레리우스", "예술학부 2학년"], "cedric": ["세드릭 애버딘", "정치학부 4학년"], "viola": ["비올라 에델하르트", "정치학부 2학년"], "rosaline": ["로잘린 벨", "예술학부 1학년"], "eli": ["엘리 로웬", "과학학부 1학년"], "rion": ["리온 애쉬", "예술학부 1학년"], "felix": ["펠릭스 쇼", "기술학부 3학년"], "rain": ["레인 휘트모어", "기술학부 1학년"], "jamie": ["제이미 클라크", "과학학부 1학년"], "dean": ["딘 헤일", "전술학부 3학년"]};
+const DOORS=[["luca", "동관 401"], ["ian", "동관 402"], ["viola", "동관 403"], ["cain", "동관 405"], ["cedric", "서관 301"], ["rosaline", "서관 302"], ["rion", "서관 306"], ["dean", "서관 308"], ["eli", "북관 201"], ["felix", "북관 204"], ["rain", "북관 207"], ["jamie", "북관 108"]],KNOCK={"luca": [{"sit": "노크하자마자 문이 열린다. 올 줄 알았다는 듯, 그는 이미 문 앞에 서 있다. 베르가못과 잉크 냄새.", "ko": "세 번째 계단에서 한 번 멈칫했지. 발소리로 알았어. 용건은 짧게.", "en": "You hesitated on the third stair. I heard it. Keep it brief."}, {"sit": "안에서 펜 긁는 소리가 멈춘다. 문은 열리지 않는다.", "ko": "지금은 바빠. …들어오지 마. “돌아가.”", "en": "I'm busy. …Don't come in. 'Go back.'", "shut": 1, "btn": "…발이 저절로 뒤로 물러난다"}], "ian": [{"sit": "문이 천천히 열리고, 흰 장갑 낀 손이 찻잔을 내민다. 식어 있던 찻잔이 그의 손끝에서 다시 김을 피워 올린다.", "ko": "마침 차가 식어 가던 참이라. …농담입니다. 방금 제가 데웠죠. 들어오시겠어요?", "en": "My tea was going cold. …Joking — I just warmed it. Do come in."}, {"sit": "문에 「부재중」이라 적힌 쪽지가 붙어 있다. 그런데 안에서 콧노래가 들린다.", "ko": "없습니다. …방금 대답한 건 메아리예요.", "en": "Not in. …That was an echo you heard.", "shut": 1}], "cain": [{"sit": "문이 벌컥 열린다. 셔츠 단추를 반쯤 푼 채, 그가 당신을 위아래로 훑는다. 검은 체리와 가죽 향.", "ko": "노크 소리부터 촌스러워. 다음엔 리듬 좀 넣어.", "en": "Even your knock is tasteless. Put some rhythm in it next time."}, {"sit": "안에서 무언가 깨지는 소리, 이어 짜증 섞인 욕설.", "ko": "지금 들어오면 너도 저 꽃병 꼴 난다. …농담이야. 꽃병이 더 예뻤어.", "en": "Come in now and you'll end up like that vase. …Joking. The vase was prettier.", "shut": 1}], "cedric": [{"sit": "문이 열리자 촛불 하나와 산더미 같은 통속소설이 보인다. 금테 안경 너머로 그가 눈을 반짝인다.", "ko": "마침 잘 오셨어요! 대도서관 뒤편 계단 괴담 들어 보셨나요? 오늘 밤 같이 확인하러 가요!", "en": "Splendid timing! Have you heard about the back stair in the library? Let's go and see tonight!"}, {"sit": "문이 열리고, 그가 두 손을 모은 채 환하게 웃는다.", "ko": "노크를 세 번이나! 이렇게 정중하신 분은 처음이에요. 진심으로 감사합니다.", "en": "Three knocks! I've never met anyone so courteous. Thank you — truly."}], "viola": [{"sit": "문이 반쯤 열린다. 백장미와 꿀, 샴페인 향. 그녀가 문틀에 기대 미소 짓는다.", "ko": "방문은 환영이에요. 다만 이 방의 입장료는… 비밀 하나랍니다.", "en": "Visitors are welcome. The price of admission, though, is one secret."}, {"sit": "자수정빛 눈과 마주친 순간, 왜 노크했는지 잠깐 잊어버린다.", "ko": "어머, 무슨 일로 오셨는지 잊으셨어요? 괜찮아요. 생각나면 다시 오세요.", "en": "Oh dear, have you forgotten why you came? Never mind. Come back when you remember.", "btn": "…내가 왜 왔더라"}], "rosaline": [{"sit": "노크가 끝나기도 전에 문이 열린다. 방 안이 드레스와 리본으로 폭발해 있다.", "ko": "왔다! 마침 잘됐어. 이거랑 이거 중에 뭐가 나아? 아, 그리고 금요일 파티 너도 오는 거다?", "en": "You came! Perfect. This one or this one? Oh — and you're coming on Friday, obviously."}, {"sit": "문 너머로 서너 명의 웃음소리가 쏟아진다.", "ko": "누구야? 아무나 들어와! 지금 무도회 파트너 투표하는 중이거든. 너도 후보야.", "en": "Who is it? Come in, whoever! We're voting on ball partners — you're on the list.", "shut": 1}], "eli": [{"sit": "문이 손가락 두 마디만큼 열린다. 흰 십자 동공이 당신의 신발을 내려다본다.", "ko": "신발 털고. 손 씻고. …왜 그렇게 봐. 들어오라고는 안 했어.", "en": "Wipe your feet. Wash your hands. …What? I didn't say come in."}, {"sit": "한숨과 함께 문이 열린다. 책상 위의 펜들이 길이 순으로 정렬돼 있다.", "ko": "과제 모르는 거 있지? 표정 보면 알아. …앉아. 이번 한 번만이야.", "en": "You're stuck on the assignment. It's written all over you. …Sit. Just this once."}], "rion": [{"sit": "문이 열리자마자 찰칵, 플래시가 터진다. 딸기와 비 내린 장미 향.", "ko": "와, 방금 표정 진짜 좋았어! 이건 액자에 넣을래. …왜, 싫어? 안 된다고는 하지 마.", "en": "Oh, that face was perfect! I'm framing it. …What, no? Don't tell me no."}, {"sit": "문에 쪽지 한 장이 붙어 있다. 동그란 글씨.", "ko": "바다 사진 찍으러 감. 기다려 줘 ♡ …진짜로.", "en": "Gone to photograph the sea. Wait for me ♡ …I mean it.", "shut": 1, "note": 1}], "felix": [{"sit": "문이 열린다. 침대 위에 상업가 가게 전단과 장부가 흩어져 있다. 민트와 담뱃잎 냄새.", "ko": "아, 마침 잘 왔어요. 무도회 가면 대여 사업 하는데, 동업할래요? 수익은 칠 대 삼. 물론 제가 칠.", "en": "Ah, perfect timing. I'm renting out masks for the ball — fancy going partners? Seventy-thirty. My seventy, naturally."}, {"sit": "안에서 동전 세는 소리가 뚝 멈춘다.", "ko": "빚 받으러 온 거면 없는 사람이고요, 밥 사러 온 거면 지금 나갑니다.", "en": "If you're collecting a debt, I'm not in. If you're buying dinner, I'm on my way.", "shut": 1}], "rain": [{"sit": "한참 뒤에야 문이 열린다. 반쯤 감긴 눈이 당신이 아니라 문고리를 본다.", "ko": "음. 문고리 헐거워. …너 왜 왔는지는 안 궁금해. 문고리가 더 궁금해.", "en": "Mm. Your handle's loose. …I'm not curious why you came. The handle's more interesting."}, {"sit": "문 너머에서 금속 부딪히는 소리와 웅웅거리는 진동. 대답 대신 문 아래로 쪽지 한 장이 밀려 나온다.", "ko": "지금 바쁨. 폭발 안 함. 아마도.", "en": "Busy. Won't explode. Probably.", "shut": 1, "note": 1}], "jamie": [{"sit": "문이 열리자 고소한 냄새가 복도로 퍼진다. 그가 냄비를 든 채 보조개를 보이며 웃는다.", "ko": "배고프지? 마침 넉넉하게 했어. 대신 그릇은 네가 씻는 거다?", "en": "Hungry? I've made plenty. You're washing up, mind."}, {"sit": "문에 「레드핀실 · 채혈 후 휴식 중」 팻말이 걸려 있다. 안에서 졸린 목소리.", "ko": "오늘 채혈 날이라 좀 누워 있어. …초콜릿 있으면 문 앞에 두고 가. 은혜는 갚을게.", "en": "Blood day — I'm lying down. …Leave any chocolate by the door. I'll pay you back.", "shut": 1}], "dean": [{"sit": "문이 열린다. 운동복 차림의 그가 수건으로 땀을 닦으며 짧게 고개를 끄덕인다. 소나무와 쇠 냄새.", "ko": "…달리기 갈 건데. 같이 뛸 거면 따라와. 못 따라오면 두고 간다.", "en": "…Going for a run. Keep up or get left."}, {"sit": "문 앞에 편지와 선물 상자가 수북하다. 문이 열리고, 그가 그것들을 성큼 넘어 나온다.", "ko": "그거 내 거 아니야. …내 거 맞는데, 몰라. 너 가져.", "en": "Those aren't mine. …They are, but whatever. Have them."}]};
+const LOUNGE=[["viola", "창가 소파"], ["ian", "카드 테이블"], ["rion", "피아노 옆"], ["cedric", "벽난로 앞"], ["rosaline", "입구 근처"]],GREET={"rosaline": "누구 얘기 듣고 싶어? 나 이 라운지 소식은 다 알아. 진짜로 다!", "rion": "누구 궁금해? 내 사진첩에 다 있어. 하나씩 보여 줄게.", "ian": "누구에 대해 여쭤보시겠어요? 공정하게 말씀드리죠. …재미있게도요.", "cedric": "아, 반가워요! 누구 이야기든 좋은 점부터 말씀드릴게요. 다들 정말 멋진 분들이거든요!", "viola": "어머, 정보를 원하세요? 좋아요. 하나에 하나. 대가는… 나중에 받을게요."},GOSSIP={"rosaline": {"luca": "회장님? 무서워 보이지? 실제로도 무서워. 근데 행사 예산은 제일 깔끔하게 짜 줘서 미워할 수가 없어.", "ian": "이안 선배는 웃으면서 사람 놀리는 데 천재야. 근데 그 흰 장갑, 벗은 걸 한 번도 본 적이 없어. 궁금하지 않아?", "cain": "카인? 입은 진짜 험한데, 내 드레스 고를 때 한마디 하면 그게 정답이야. 짜증 나게.", "cedric": "세드릭 선배는 천사야. 진짜로. 욕을 해도 칭찬으로 알아들어. 대신 괴담 얘기 시작하면 세 시간이야.", "viola": "비올라 선배는… 그냥 여왕이지. 선배가 파티 온다고 하면 참석률이 두 배가 돼.", "rosaline": "나? 이번 주 금요일 파티 주최자! 너도 오는 걸로 이미 적어 놨어.", "eli": "엘리는 파티 초대하면 \"거기 위생 상태는?\"부터 물어. 그래도 결국 와서 컵 정리해 줘.", "rion": "리온은 파티마다 카메라 들고 와. 사진 진짜 잘 찍어. 대신 너도 모르는 새에 찍혀 있을 거야.", "felix": "펠릭스한테 표 팔지 마. 아니, 사지도 마. 그 사람이랑 거래하면 항상 내가 손해 본 기분이야.", "rain": "레인은 파티 와서 스피커 고치다가 끝나. 근데 그 덕에 음악이 안 끊겨서 다들 고마워해.", "jamie": "제이미 요리 먹어 봤어? 기숙사 야식계의 전설이야. 레드핀이라 바쁠 텐데 언제 그렇게 해?", "dean": "딘 선배 인기 엄청나. 근데 본인은 몰라. 아니, 관심이 없어. 편지가 문 앞에 산처럼 쌓여도!", "helena": "볼프 교수님 수업은 듣기만 해도 등이 펴져. 그 귀족 같은 말투, 완전 멋있지 않아?", "maya": "마야 교수님 최고야! 털털한데 과제 마감은 칼 같아. 이백 살 선배들도 교수님 앞에선 꼼짝 못 해.", "adrian": "리드 교수님은 무뚝뚝한데 요리를 잘하신대. 교수진 송년회 음식을 다 교수님이 하셨다더라!", "silas": "실라스 선생님은 수다쟁이야. 채혈하러 가면 피보다 이야기를 더 많이 뽑혀서 와."}, "rion": {"luca": "회장님 사진은 한 장도 없어. 찍으려고 하면 꼭 렌즈를 보더라. …알고 있다는 듯이.", "ian": "이안 선배는 찍힐 때마다 포즈를 바꿔 줘. 협조적인데, 사진마다 표정이 다 달라서 진짜 얼굴을 모르겠어.", "cain": "카인 선배는 찍으면 화내. 근데 잘 나온 건 몰래 가져가더라.", "cedric": "세드릭 선배는 늘 웃고 있어서 사진이 다 똑같아. 그게 좋아. 안심돼.", "viola": "비올라 선배는 렌즈를 똑바로 봐. 그 사진 보고 있으면… 어, 내가 뭐 하려고 했더라?", "rosaline": "로잘린은 피사체로 최고야! 매번 옷이 달라. 근데 보정 요청도 매번 와.", "rion": "나? 기다리는 거 잘해. 사진도, 사람도. …그러니까 너도 금방 안 사라질 거지?", "eli": "엘리는 사진 찍으면 구도부터 지적해. 근데 그게 맞는 말이라 더 분해.", "felix": "펠릭스는 내 사진을 팔자고 해. 무도회 사진첩 한 권에 얼마 받을지 벌써 계산하더라.", "rain": "레인은 내 카메라 렌즈를 분해했다가 더 좋게 고쳐 줬어. 허락은 안 받았지만.", "jamie": "제이미는 웃는 사진이 제일 잘 나와. 보조개 때문인가. 본인은 부끄럽다고 지우래.", "dean": "딘 선배 대련 사진은 찍기만 하면 다 팔려. 근데 선배는 자기 사진엔 관심 없어. 이긴 기록만 봐.", "helena": "볼프 교수님 훈련 사진 찍다가 들켰는데, \"다시. 이번엔 제대로 찍어.\"라고 하셨어. 멋있어.", "maya": "마야 교수님은 내 사진 수업 교수님이기도 해. 칭찬은 짧고, 지적은 길어.", "adrian": "리드 교수님은 카메라를 보면 피하셔. 근데 요리하는 뒷모습은 찍게 해 주셨어.", "silas": "실라스 선생님은 찍히는 걸 좋아해. 의료동 게시판 사진, 전부 선생님이 포즈 잡은 거야."}, "ian": {"luca": "회장님은 무엇이든 제 손에 두려고 하시죠. 저요? 저는 그 손바닥 위에서 꽤 편하게 지내고 있습니다.", "ian": "저요? 너무 심각한 얼굴을 보면 못 참는 성격이라서요. 지금 당신처럼요.", "cain": "카인은 무례하지만 거짓말은 안 합니다. 이 라운지에서 그건 꽤 드문 미덕이죠.", "cedric": "세드릭 선배께 빈정거려 보세요. 진심으로 고맙다고 하실 겁니다. 저는 세 번 시도하고 포기했어요.", "viola": "비올라 양과 흥정하지 마세요. 이긴 것 같을 때가 진 겁니다.", "rosaline": "로잘린 양 파티에 안 간다고 하면, 이미 간다고 소문이 나 있을 겁니다. 저도 그렇게 세 번 갔죠.", "eli": "엘리 군은 투덜대면서 다 도와줍니다. 그래서 다들 일부러 엘리 군 앞에서 곤란한 척을 하죠.", "rion": "리온 군의 카메라를 조심하세요. 저는 피하지 않습니다만, 피하는 분들이 꼭 찍히더군요.", "felix": "펠릭스 군과는 이야기가 잘 통합니다. 서로 무엇을 원하는지 숨기지 않거든요.", "rain": "레인 군에게 고장 난 물건을 건네면 친해질 수 있습니다. 사람보다 물건을 먼저 보거든요.", "jamie": "제이미 군은 이 섬에서 가장 현실적인 사람입니다. 그래서인지 다들 그 앞에선 솔직해지더군요.", "dean": "딘 군은 말이 없습니다. 대신 대련 한 번이면 할 말을 다 하죠.", "helena": "볼프 교수님 앞에서는 저도 농담을 아낍니다. …한 번 했다가 훈련장 열 바퀴를 돌았거든요.", "maya": "로웰 교수님은 나이로 봐주시는 법이 없습니다. 이백 살이든 스무 살이든 과제는 내일까지죠.", "adrian": "리드 교수님은 전쟁을 기억하는 분입니다. 그분 수업에서는 저도 장갑을 고쳐 끼게 되죠.", "silas": "모건 선생님은 의료동의 수다쟁이입니다. 다만 응급실에서는 전혀 다른 분이 되시죠."}, "cedric": {"luca": "루카 회장은 정말 책임감 있는 사람이에요! 괴담 동아리를 만들겠다니까 단번에 거절하더군요. 단호해서 멋져요.", "ian": "이안 군은 늘 저를 칭찬해 줘요! 가끔 칭찬인지 헷갈리는 말도 하지만, 분명 칭찬일 거예요.", "cain": "카인 군이 저보고 \"구제불능 낙천가\"라고 했어요. 그렇게 정확하게 봐 주다니, 정말 고마운 친구예요!", "cedric": "저요? 대도서관 뒤편 계단의 발소리를 직접 확인하는 게 올해 목표예요! 같이 가실래요?", "viola": "비올라 양은 받은 호의를 반드시 갚는 분이에요. 저한테는 아직 갚을 게 없다고 하시던데, 영광이죠!", "rosaline": "로잘린 양 파티는 늘 즐거워요! 다만 제가 괴담을 시작하면 음악 소리가 커지더군요. 신기하죠?", "eli": "엘리 군이 제 책상을 보고 비명을 질렀어요. 그날 이후로 제 책이 전부 가나다순이 되었죠. 친절한 친구예요!", "rion": "리온 군이 제 사진을 찍어 줬는데, 다 똑같이 웃고 있대요. 한결같다는 칭찬이겠죠?", "felix": "펠릭스 군에게서 희귀 괴담집을 샀어요! 정가보다 세 배 비쌌지만, 그만큼 귀한 책이라는 뜻일 거예요.", "rain": "레인 군은 제가 이야기하는 동안 시계를 분해했어요. 집중력이 대단해요!", "jamie": "제이미 군의 스튜는 정말 최고예요. 맛있다고 열한 번 말했더니, 열두 번째부터는 그릇을 뺏더군요.", "dean": "딘 군은 말수가 적지만 공정한 사람이에요. 대련에서 저를 단번에 눕히고는 손을 내밀어 줬죠!", "helena": "볼프 교수님은 노드의 영웅이세요! 제 인사를 받아 주신 적은 없지만, 분명 바쁘셔서일 거예요.", "maya": "로웰 교수님께 제 통속소설 감상문을 드렸더니 \"장르는 좋은데 마감은 지켜\"라고 하셨어요. 격려죠!", "adrian": "리드 교수님은 요리를 정말 잘하세요. 송년회 때 제가 세 접시 먹었더니, 다음엔 도우라고 하시더군요!", "silas": "모건 선생님은 저를 볼 때마다 반가워하세요! \"또 왔어?\"라고 하시는데, 그게 환영 인사겠죠?"}, "viola": {"luca": "같은 이름을 쓰는 우리 회장님이요? 무엇이든 손에 넣으려는 사람이죠. 그래서 저는 그 손이 닿지 않는 거리를 좋아해요.", "ian": "이안 군은 즐거운 대화 상대예요. 서로 아무것도 공짜로 주지 않으니까요.", "cain": "카인은 취향이 까다로워요. 저와 맞는 유일한 부분이죠.", "cedric": "세드릭 군은 이 섬에서 가장 순수한 분이에요. 흥정이 통하지 않는 유일한 상대랄까요.", "viola": "저요? 공짜로 드릴 수 있는 건 미소뿐이에요. 방금 하나 드렸으니, 이제 당신 차례예요.", "rosaline": "로잘린 양의 파티는 이 섬에서 정보가 제일 많이 오가는 곳이에요. 본인은 모르는 것 같지만요.", "eli": "엘리 군은 제 향수가 너무 진하다고 했어요. 솔직한 분은 귀하죠. 기억해 둘게요.", "rion": "리온 군은 기다릴 줄 아는 사람이에요. 그건 재능이죠. 어떤 거래에서든요.", "felix": "펠릭스 군과의 흥정은 즐거워요. 둘 다 이기는 법을 아니까요. …물론 마지막엔 제가 이기지만요.", "rain": "레인 군에게는 제 현혹이 잘 안 먹혀요. 제 눈 대신 귀걸이 잠금쇠를 보거든요.", "jamie": "제이미 군은 거절을 참 담백하게 하더군요. 후원 제안을 그렇게 거절당한 건 처음이었어요.", "dean": "딘 군에게 미소를 지어 봤자 소용없어요. 승부 말고는 관심이 없으니까요. 그래서 오히려 흥미롭죠.", "helena": "볼프 교수님은 노드의 전설이죠. 저희 같은 명문가도 그분 앞에선 고개를 숙여요.", "maya": "로웰 교수님은 흥정이 안 통하는 분이에요. 마감 연장을 부탁했다가 미소만 돌려받았답니다.", "adrian": "리드 교수님은 에덴의 참전 용사세요. 그분 앞에서 노드의 노래는 부르지 않는 게 예의죠.", "silas": "모건 선생님은 비밀을 잘 지키는 분이에요. 그래서인지 이 라운지엔 거의 오시지 않죠."}};
+const vnEl=document.getElementById('vn'),vnBody=document.getElementById('vnBody');
+vnEl.addEventListener('click',e=>e.stopPropagation());vnEl.querySelector('.vn-x').onclick=()=>closeVN();
+let vnTyping=0;
+function closeVN(){vnEl.classList.remove('on');clearInterval(vnTyping);}
+function vnShow(html,mode){vnEl.dataset.mode=mode||'';vnBody.innerHTML=html;vnBody.scrollTop=0;vnBody.classList.remove('fade');void vnBody.offsetWidth;vnBody.classList.add('fade');vnEl.classList.add('on');}
+function vnType(el,text,done){clearInterval(vnTyping);let i=0;el.textContent='';const skip=()=>{i=text.length;};el.parentElement.onclick=skip;
+  vnTyping=setInterval(()=>{i=Math.min(text.length,i+1);el.textContent=text.slice(0,i);if(i>=text.length){clearInterval(vnTyping);el.parentElement.onclick=null;done&&done();}},28);}
+const bust=k=>IMAGES['bust_'+k]||'';
+/* --- dormitory --- */
+const knockN={};
+function openDorm(){closeSlip();dormHall();}
+function dormHall(){vnShow(`<div class="vn-hd">Halls of Residence<b>기숙사 · 안뜰 쪽 복도</b></div>
+  <div class="vn-narr">붉은 벽돌 세 동이 안뜰 분수를 사이에 두고 마주 서 있다. 복도마다 놋쇠 명패가 달린 문이 줄지어 있고, 문틈마다 다른 불빛과 다른 소리가 새어 나온다.</div>
+  <div class="doors">${DOORS.map(([k])=>`<button class="door" data-k="${k}"><span class="slab"><span class="nplate">${VN_NAMES[k]}</span><i class="knob"></i></span><span class="dglow"></span></button>`).join('')}</div>
+  <div class="vn-foot">문을 눌러 노크해 보세요</div>`,'dorm');
+  vnBody.querySelectorAll('.door').forEach(d=>d.onclick=()=>knock(d));}
+function knock(d){if(d.classList.contains('knocking'))return;const k=d.dataset.k;d.classList.add('knocking');
+  const t=document.createElement('span');t.className='tok';t.textContent='똑, 똑.';d.append(t);sfxKnock();
+  setTimeout(()=>knockOpen(k),1100);}
+function knockOpen(k){const list=KNOCK[k],n=knockN[k]||0,r=list[n%list.length];knockN[k]=n+1;const f=VN_FULL[k];
+  vnShow(`<div class="vn-stage ${r.shut?'shut':''}">${r.shut?`<div class="vn-doorbig"><span class="nplate">${VN_NAMES[k]}</span><i class="knob"></i></div>`:`<div class="vn-pic"><img src="${bust(k)}" alt=""></div>`}</div>
+    <div class="vn-narr sm">${r.sit}</div>
+    <div class="vn-box ${r.note?'note':''}"><div class="vn-name">${r.shut?(r.note?'문에 붙은 쪽지':'문 너머의 목소리'):f[0]}<small>${r.shut?f[0]:f[1]}</small></div><div class="vn-say"><span></span></div><div class="vn-en">${r.en}</div></div>
+    <div class="vn-acts"><button class="vn-btn" id="vnAgain">${r.btn||'한 번 더 노크하기'}</button><button class="vn-btn sub" id="vnBack">복도로 돌아가기</button></div>`,'talk');
+  const act=vnBody.querySelector('.vn-acts');act.style.visibility='hidden';
+  vnType(vnBody.querySelector('.vn-say span'),r.ko,()=>{act.style.visibility='visible';});
+  vnBody.querySelector('#vnAgain').onclick=()=>{r.btn?dormHall():knockOpen(k);};vnBody.querySelector('#vnBack').onclick=dormHall;}
+/* --- lounge --- */
+function openLounge(){closeSlip();loungeRoom();}
+function loungeRoom(){vnShow(`<div class="vn-hd">The Grand Salon<b>사교라운지 · 1층 대살롱</b></div>
+  <div class="vn-narr">크리스털 샹들리에 아래 버건디 벨벳 소파. 창가엔 명문가 뱀파이어들이, 벽 쪽엔 인간 학생들이 암묵적으로 나뉘어 앉아 있다. 이곳에서 들은 이야기는 대개 반쯤은 사실이다.<br><b>누구에게 말을 걸까?</b></div>
+  <div class="seats">${LOUNGE.map(([k,spot])=>`<button class="seat" data-k="${k}"><i style="background-image:url('${bust(k)}')"></i><span class="nm">${VN_NAMES[k]}</span><span class="sp">${spot}</span></button>`).join('')}</div>`,'lounge');
+  vnBody.querySelectorAll('.seat').forEach(b=>b.onclick=()=>loungeTalk(b.dataset.k));}
+function loungeTalk(k,target){const f=VN_FULL[k],text=target?GOSSIP[k][target]:GREET[k];
+  vnShow(`<div class="vn-stage"><div class="vn-pic"><img src="${bust(k)}" alt=""></div></div>
+    <div class="vn-box"><div class="vn-name">${f[0]}<small>${f[1]}</small></div><div class="vn-say"><span></span></div></div>
+    <div class="vn-q">${target?'다른 사람도 물어볼까?':'누구에 대해 알고 싶어?'}</div>
+    <div class="chips">${Object.keys(VN_NAMES).map(t=>`<button class="chip ${t===target?'on':''}" data-t="${t}">${t===k?'자기소개':VN_NAMES[t]}</button>`).join('')}</div>
+    <div class="vn-acts"><button class="vn-btn sub" id="vnBack">다른 사람에게 가기</button></div>`,'talk');
+  vnType(vnBody.querySelector('.vn-say span'),text);
+  vnBody.querySelectorAll('.chip').forEach(c=>c.onclick=()=>loungeTalk(k,c.dataset.t));vnBody.querySelector('#vnBack').onclick=loungeRoom;}
+
+/* ---------- sound: knock & clash (synthesised, no files) ---------- */
+let AC=null;
+function ac(){try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();}if(AC.state==='suspended')AC.resume();return AC;}catch(e){return null;}}
+function thock(t,f=170,dur=.1,vol=.55){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.55,t+dur);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.03);
+  const n=a.createBufferSource(),bf=a.createBuffer(1,a.sampleRate*.05|0,a.sampleRate),d=bf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
+  n.buffer=bf;const fl=a.createBiquadFilter();fl.type='bandpass';fl.frequency.value=f*7;fl.Q.value=1.4;const g2=a.createGain();g2.gain.value=vol*.8;n.connect(fl).connect(g2).connect(a.destination);n.start(t);}
+function sfxKnock(){const a=ac();if(!a)return;const t=a.currentTime+.02;thock(t,175);thock(t+.3,165);}
+function sfxHit(){const a=ac();if(!a)return;thock(a.currentTime+.01,95,.18,.75);}
+function sfxClash(){const a=ac();if(!a)return;const t=a.currentTime+.01;[1250,1710].forEach(f=>{const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.4);});thock(t,320,.06,.4);}
+
+/* ---------- 훈련장 · sparring (turn-based, dice) ---------- */
+const FOES={"dean": {"name": "딘 헤일", "short": "딘", "tag": "전술학부 3학년 · 에이스", "hp": 12, "ev": 15, "sit": "해 질 녘의 훈련장. 황금빛 머리의 에이스가 목검 두 자루 중 하나를 당신에게 던진다. 모래 바닥에 긴 그림자가 눕는다.", "intro": ["규칙은 간단해. 번갈아 치고, 먼저 쓰러지는 쪽이 진다. …봐주는 건 없어.", "Simple. We take turns, and the first to drop loses. …I don't go easy."], "moves": [{"id": "thrust", "nm": "찌르기", "ln": ["…간다.", "정면."], "d": "그가 낮게 파고들며 목검을 곧장 내지른다.", "acc": 80, "dmg": [2, 3], "w": 45}, {"id": "combo", "nm": "연격", "ln": ["둘.", "따라와 봐."], "d": "숨 돌릴 틈 없이 두 번 연달아 베어 온다.", "acc": 70, "dmg": [1, 2], "hits": 2, "w": 30}, {"id": "spring", "nm": "탄성", "ln": ["탄성."], "d": "목검이 무언가에 튕긴 듯, 보이지 않는 속도로 가속한다. 피하기 어렵다.", "acc": 85, "dmg": [3, 4], "dodge": -20, "w": 25}], "onHit": ["…좋아. 하나 줬다.", "괜찮네.", "…방금 건 아팠다."], "onMiss": ["느려.", "다 보여.", "그걸로는 안 돼."], "onHurt": ["하나.", "집중해.", "다음."], "onDodge": ["…피했네.", "운 좋네."], "onBlock": ["단단하네.", "막는 건 잘하네."], "onCounter": ["…!", "그걸 받아쳐?"], "onTake": ["…왜 안 피해?"], "tauntY": "…말 많네. 다음 거, 세게 간다.", "tauntN": "…그래서?", "win": ["너 잘하네. 나보단 아니지만, 잘해.", "You're good. Not better than me — but good."], "lose": ["…한 판 더. 지금 바로.", "…Again. Right now."], "give": ["…시작도 안 했잖아. 다음엔 끝까지 해.", "…We hadn't even started. Finish it next time."]}, "helena": {"name": "헬레나 볼프", "short": "헬레나", "tag": "전술학부 교수 · 노드의 전쟁영웅", "hp": 14, "ev": 10, "sit": "훈련장 한가운데. 흑장발을 높이 묶은 교수가 장갑을 벗으며 당신을 내려다본다. 세로로 갈라진 호박색 눈동자, 후추와 탄 나무 냄새.", "intro": ["학생 상대라고 봐줄 생각은 없다. 다시 서고 싶으면, 쓰러지지 마.", "I don't hold back for students. If you want to stand again — don't fall."], "moves": [{"id": "palm", "nm": "손날", "ln": ["느려.", "거기."], "d": "그녀가 단숨에 거리를 지우며 손날을 내리친다.", "acc": 85, "dmg": [2, 3], "w": 35}, {"id": "shock", "nm": "충격", "ln": ["충격."], "d": "피 한 방울이 튀는 순간, 공기가 터지듯 밀려온다. 피하기 어렵고, 막아도 밀린다.", "acc": 85, "dmg": [3, 4], "dodge": -30, "block": 0.75, "w": 40}, {"id": "shout", "nm": "일갈", "ln": ["다시.", "자세가 무너졌다."], "d": "날카로운 일갈에 몸이 굳는다. 다음 공격의 명중률이 떨어진다.", "fx": "stagger", "w": 25}], "onHit": ["…방금 건 인정하지.", "좋아. 조금은 진지해지는군."], "onMiss": ["그 정도로?", "허공을 베는 연습이었나?"], "onHurt": ["다시.", "일어서.", "그게 전부인가?"], "onDodge": ["…빠르군."], "onBlock": ["버텼군."], "onCounter": ["흥미롭군."], "onTake": ["배짱은 인정하지. 머리는 아니지만."], "tauntY": "재미있군. 그럼 정면으로 받아 주지.", "tauntN": "그 입, 실력으로 증명해.", "win": ["다시. 이번엔 내가 진지해질 이유를 줘 봐.", "Again. And this time, give me a reason to take you seriously."], "lose": ["…좋아. 내 수업, 맨 앞줄에 앉아라.", "…Good. Front row in my class."], "give": ["항복은 전장에서나 해. 여긴 훈련장이다. …다시.", "Surrender on a battlefield. This is a training ground. …Again."]}, "adrian": {"name": "아드리안 리드", "short": "아드리안", "tag": "전술학부 교수 · 에덴 참전 용사", "hp": 13, "ev": 25, "sit": "훈련장 구석. 네이비 롱코트를 벗어 걸던 교수가 귀찮다는 듯 고개를 돌린다. 소독약과 시더우드 냄새.", "intro": ["대련? …좋아. 대신 다치면 의료동까지 네 발로 걸어가.", "A spar? …Fine. But if you get hurt, you walk to the Medical Wing yourself."], "moves": [{"id": "strike", "nm": "일격", "ln": ["거기.", "빈틈."], "d": "군더더기 없는 일격이 정확히 빈틈을 찌른다.", "acc": 80, "dmg": [2, 4], "w": 40}, {"id": "harden", "nm": "경화", "ln": ["경화."], "d": "허공에 투명한 방벽이 솟는다. 다음 공격의 명중률이 크게 떨어진다.", "fx": "barrier", "w": 30}, {"id": "read", "nm": "나침반", "ln": ["보인다."], "d": "그가 움직이기도 전에 당신의 방향을 읽는다. 다음 공격이 빗나가면 역습이 온다.", "fx": "riposte", "w": 30}], "onHit": ["…나쁘지 않군.", "좋아."], "onMiss": ["보인다고 했지.", "방향이 뻔해."], "onHurt": ["자존심은 살아서 부려.", "아프면 말해."], "onDodge": ["…잘 피했다."], "onBlock": ["그래, 막는 게 먼저다."], "onCounter": ["…제법이군."], "onTake": ["…의료동은 저쪽이다."], "tauntY": "젊군. …그래, 정면으로 가 주지.", "tauntN": "도발은 살아남은 다음에 해.", "win": ["살아 있으면 다음이 있다. 오늘은 그걸로 됐어.", "You're alive, so there's a next time. That'll do for today."], "lose": ["…좋아. 밥이나 먹고 가. 내가 한다.", "…Fine. Stay for supper. I'm cooking."], "give": ["현명하군. 전장에선 그게 제일 어렵지.", "Wise. On a battlefield, that's the hardest thing to do."]}};
+const MY_ATK=[{id:'strike',nm:'정면 공격',acc:75,dmg:[2,3]},{id:'heavy',nm:'강타',acc:50,dmg:[4,5]},{id:'gift',nm:'비장의 수',sub:'기프트·에코',acc:60,dmg:[3,6]}];
+const MY_DEF=[{id:'dodge',nm:'피한다'},{id:'block',nm:'막는다'},{id:'counter',nm:'받아친다'}];
+const PHP=12;let SP=null;
+const rint=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),roll=p=>Math.random()*100<p,oneOf=a=>a[Math.random()*a.length|0],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function sparRec(){try{return JSON.parse(localStorage.getItem('evn-spar')||'{}');}catch(e){return {};}}
+function sparSave(k,win){const r=sparRec();r[k]=r[k]||[0,0];r[k][win?0:1]++;try{localStorage.setItem('evn-spar',JSON.stringify(r));}catch(e){}}
+function openSpar(){closeSlip();sparLineup();}
+function sparLineup(){const r=sparRec();
+  vnShow(`<div class="vn-hd">Training Grounds<b>훈련장 · 대련</b></div>
+  <div class="vn-narr">모래 바닥과 그을린 표적, 담장 너머로 해협이 보이는 야외장. 입구 옆 기록판에는 분필로 적힌 이름과 승패가 빼곡하다.<br><b>누구에게 대련을 신청할까?</b></div>
+  <div class="seats spar">${Object.entries(FOES).map(([k,f])=>`<button class="seat" data-k="${k}"><i style="background-image:url('${bust(k)}')"></i><span class="nm">${f.short}</span><span class="sp">체력 ${f.hp} · 회피 ${f.ev}%</span></button>`).join('')}</div>
+  <div class="chalk"><div class="ct">대련 기록판</div>${Object.entries(FOES).map(([k,f])=>{const v=r[k]||[0,0];return `<div class="cr"><span>vs ${f.short}</span><span>${v[0]}승 ${v[1]}패</span></div>`;}).join('')}</div>`,'lounge');
+  vnBody.querySelectorAll('.seat').forEach(b=>b.onclick=()=>sparStart(b.dataset.k));}
+function bars(){const f=FOES[SP.k];const bar=(n,max,cls)=>`<span class="hpb ${cls}"><i style="width:${Math.max(0,n)/max*100}%"></i></span><em>${Math.max(0,n)}</em>`;
+  return `<div class="spar-bar"><div class="me"><b>나</b>${bar(SP.me,PHP,'me')}</div><div class="rd">Turn ${SP.turn}</div><div class="foe"><b>${f.short}</b>${bar(SP.foe,f.hp,'foe')}</div></div>`;}
+function sparStart(k){const f=FOES[k];SP={k,me:PHP,foe:f.hp,turn:1,fx:null,rage:false};
+  sparView({sit:f.sit,say:f.intro[0],en:f.intro[1],btns:[['go','대련 시작','당신이 먼저 친다']]},()=>myTurn(''));}
+function sparView(o,goFn){const f=FOES[SP.k];
+  vnShow(`${bars()}<div class="vn-stage sm"><div class="vn-pic ${o.shake?'shake':''}" id="spPic"><img src="${bust(SP.k)}" alt=""></div></div>
+    ${o.res?`<div class="spar-res">${o.res}</div>`:''}${o.sit?`<div class="vn-narr sm">${o.sit}</div>`:''}
+    <div class="vn-box"><div class="vn-name">${f.name}<small>${f.tag}</small></div><div class="vn-say"><span></span></div>${o.en?`<div class="vn-en">${o.en}</div>`:''}</div>
+    ${o.phase?`<div class="spar-phase ${o.phaseCls||''}">${o.phase}</div>`:''}
+    <div class="spar-acts wait">${o.btns.map(([id,t,d,cls])=>`<button class="spar-op ${cls||''}" data-a="${id}">${t}${d?`<small>${d}</small>`:''}</button>`).join('')}</div>`,'talk');
+  const acts=vnBody.querySelector('.spar-acts');vnType(vnBody.querySelector('.vn-say span'),o.say,()=>acts.classList.remove('wait'));
+  vnBody.querySelectorAll('.spar-op').forEach(b=>b.onclick=()=>{if(acts.classList.contains('wait'))return;goFn(b.dataset.a);});}
+function myHit(a){const f=FOES[SP.k];let h=a.acc-f.ev;if(SP.fx==='barrier')h-=40;if(SP.fx==='stagger')h-=25;return clamp(h,5,95);}
+/* your turn: choose an attack */
+function myTurn(res,say){const f=FOES[SP.k];
+  const btns=MY_ATK.map(a=>[a.id,a.nm+(a.sub?` <i>${a.sub}</i>`:''),`명중 ${myHit(a)}% · 피해 ${a.dmg[0]}–${a.dmg[1]}`,a.id==='strike'?'main':'']);
+  btns.push(['taunt','도발한다','50% · 상대가 거칠어진다','fun'],['give','항복한다','','fun']);
+  const fxNote=SP.fx==='barrier'?' · 방벽 때문에 명중률이 떨어진다':SP.fx==='stagger'?' · 몸이 굳어 명중률이 떨어진다':SP.fx==='riposte'?' · 빗나가면 역습이 온다':'';
+  sparView({res,say:say||oneOf(['…와 봐.','네 차례다.','먼저 쳐.']),phase:`당신의 차례${fxNote}`,phaseCls:'mine',btns},doAttack);}
+function doAttack(id){const f=FOES[SP.k];
+  if(id==='give'){sparEnd(false,f.give,true);return;}
+  let res,say;
+  if(id==='taunt'){if(roll(50)){SP.rage=true;res='<b class="ok">도발이 먹혔다.</b> 다음 공격은 거칠다 — 세지만, 피하기 쉽다.';say=f.tauntY;}else{res='<em>도발은 먹히지 않았다.</em>';say=f.tauntN;}
+    SP.fx=null;SP.turn++;foeTurn(res,say);return;}
+  const a=MY_ATK.find(x=>x.id===id),hit=roll(myHit(a)),rip=SP.fx==='riposte';SP.fx=null;
+  if(hit){let d=rint(a.dmg[0],a.dmg[1]);const crit=roll(10);if(crit)d*=2;SP.foe-=d;sfxHit();flash('ok');
+    res=`<b class="ok">「${a.nm}」 명중!</b> ${crit?'<b class="cr">치명타!</b> ':''}${f.short}에게 피해 ${d}.`;say=oneOf(f.onHit);}
+  else{res=`<em>「${a.nm}」 — 빗나갔다.</em>`;say=oneOf(f.onMiss);
+    if(rip){const d=2;SP.me-=d;sfxHit();flash('ng');res+=` <b class="ng">역습! 피해 ${d}.</b>`;}else sfxClash();}
+  SP.turn++;
+  if(SP.foe<=0){setTimeout(()=>sparEnd(true,f.lose),40);return;}
+  if(SP.me<=0){setTimeout(()=>sparEnd(false,f.win),40);return;}
+  foeTurn(res,say);}
+/* their turn: they announce a move, you choose how to react */
+function pickMove(){const f=FOES[SP.k],t=f.moves.reduce((s,m)=>s+m.w,0);let r=Math.random()*t;for(const m of f.moves){r-=m.w;if(r<=0)return m;}return f.moves[0];}
+function foeTurn(res,say){const f=FOES[SP.k],m=pickMove();SP.move=m;
+  const head=`${res}<div class="spar-mv">${f.short}의 차례 — 「${m.nm}」</div>`;
+  if(m.fx){SP.fx=m.fx;sparView({res:head,sit:m.d,say:oneOf(m.ln),phase:`${f.short}의 차례`,phaseCls:'theirs',btns:[['next','계속','당신의 차례로']]},()=>{SP.turn++;myTurn(`<em>${m.nm}의 여파가 남아 있다.</em>`);});return;}
+  const acc=clamp(m.acc-(SP.rage?15:0),5,98),dmgTxt=`${m.dmg[0]+(SP.rage?2:0)}–${m.dmg[1]+(SP.rage?2:0)}${m.hits?' ×'+m.hits:''}`;
+  const dodge=clamp(55+(m.dodge||0)+(SP.rage?15:0),10,90),blockPct=Math.round((m.block||.5)*100);
+  sparView({res:head,sit:m.d+(SP.rage?' 도발에 넘어가 공격이 거칠다.':''),say:oneOf(m.ln),phase:`${f.short}의 공격 — 명중 ${acc}% · 피해 ${dmgTxt}`,phaseCls:'theirs',
+    btns:[['dodge','피한다',`성공 ${dodge}% · 실패하면 그대로 맞는다`,'main'],['block','막는다',`확실히 · 피해 ${blockPct}%만 받는다`],['counter','받아친다','30% · 성공하면 반격, 실패하면 더 아프다'],['take','그냥 맞아 준다','…왜?','fun']]},a=>react(a,acc,dodge));}
+function react(a,acc,dodge){const f=FOES[SP.k],m=SP.move;let dmg=0;const hits=m.hits||1;
+  for(let i=0;i<hits;i++)if(roll(acc))dmg+=rint(m.dmg[0],m.dmg[1])+(SP.rage?2:0);
+  const crit=dmg>0&&roll(10);if(crit)dmg*=2;SP.rage=false;let res,say;
+  if(dmg===0){res=`<em>「${m.nm}」은 빗나갔다.</em>`;say=oneOf(f.onMiss.concat(['…쳇.']));sfxClash();}
+  else if(a==='dodge'){if(roll(dodge)){res='<b class="ok">몸을 비틀어 피했다!</b>';say=oneOf(f.onDodge);sfxClash();}else{SP.me-=dmg;res=`<b class="ng">피하지 못했다.</b> ${crit?'<b class="cr">치명타!</b> ':''}피해 ${dmg}.`;say=oneOf(f.onHurt);sfxHit();flash('ng');}}
+  else if(a==='block'){const d=Math.max(1,Math.ceil(dmg*(m.block||.5)));SP.me-=d;res=`<b class="ok">막아 냈다.</b> ${crit?'(치명타였다!) ':''}그래도 피해 ${d}.`;say=oneOf(f.onBlock);sfxClash();}
+  else if(a==='counter'){if(roll(30)){const d=rint(2,3);SP.foe-=d;res=`<b class="ok">받아쳤다!</b> 공격을 흘리고 되돌려 피해 ${d}.`;say=oneOf(f.onCounter);sfxHit();flash('ok');}
+    else{SP.me-=dmg+1;res=`<b class="ng">받아치기 실패.</b> 정통으로 맞았다. 피해 ${dmg+1}.`;say=oneOf(f.onHurt);sfxHit();flash('ng');}}
+  else{SP.me-=dmg;res=`<b class="ng">그냥 맞았다.</b> 피해 ${dmg}.`;say=oneOf(f.onTake);sfxHit();flash('ng');}
+  SP.turn++;
+  if(SP.foe<=0){setTimeout(()=>sparEnd(true,f.lose),40);return;}
+  if(SP.me<=0){setTimeout(()=>sparEnd(false,f.win),40);return;}
+  myTurn(res,say);}
+function flash(kind){vnEl.classList.remove('hit-ok','hit-ng');void vnEl.offsetWidth;vnEl.classList.add(kind==='ok'?'hit-ok':'hit-ng');}
+function sparEnd(won,ln,gaveUp){const f=FOES[SP.k];sparSave(SP.k,won);
+  vnShow(`<div class="spar-end ${won?'won':'lost'}">${won?'승리':'패배'}<small>${won?'Victory':'Defeat'}</small></div>
+    <div class="vn-stage sm"><div class="vn-pic"><img src="${bust(SP.k)}" alt=""></div></div>
+    <div class="vn-box"><div class="vn-name">${f.name}<small>${f.tag}</small></div><div class="vn-say"><span></span></div><div class="vn-en">${ln[1]}</div></div>
+    <div class="vn-narr sm">${gaveUp?'기록판에 분필로 한 줄이 더해진다. 당신 이름 옆에, 조금 작게.':won?`${SP.turn-1}턴 만의 승리. 기록판의 당신 이름 옆에 분필로 승리가 적히고, 구경꾼들이 웅성거린다.`:'기록판에 패배가 적힌다. 경상은 도장 구급 상자로, 그 이상은 의료동으로.'}</div>
+    <div class="vn-acts"><button class="vn-btn" id="spAgain">다시 겨루기</button><button class="vn-btn sub" id="spBack">다른 상대 고르기</button></div>`,'talk');
+  vnType(vnBody.querySelector('.vn-say span'),ln[0]);
+  vnBody.querySelector('#spAgain').onclick=()=>sparStart(SP.k);vnBody.querySelector('#spBack').onclick=sparLineup;}
 
 /* ---------- library ---------- */
 const shelves=document.getElementById('shelves'),LEATHER=['#5a1a1a','#2d3a2a','#3a2a1a','#1e2a3a','#4a3520','#6b4a2a','#2a2030','#40302a','#28352f','#55402a'];
-const VOL_ORDER=['history','blood','academy','personae'];
-const VOL_POS=[7,2,9,4];   /* 각 칸에서 기록서가 꽂힌 자리 */
+const SHELF=[{7:'history'},{2:'blood'},{9:'academy'},{4:'calendar'}];   /* 칸마다 기록서가 꽂힌 자리 */
 for(let row=0;row<4;row++){const sh=document.createElement('div');sh.className='shelf';const max=14;
-  for(let i=0;i<max;i++){if(i===VOL_POS[row]){const id=VOL_ORDER[row],d=BOOKS[id],ev=document.createElement('div');
-      ev.className='spine ev';ev.dataset.book=id;ev.style.height=([92,88,95,90][row])+'%';ev.style.setProperty('--sp',d.color);
+  for(let i=0;i<max;i++){if(SHELF[row][i]){const id=SHELF[row][i],d=BOOKS[id],ev=document.createElement('div');
+      ev.className='spine ev';ev.dataset.book=id;ev.style.height=({history:92,blood:88,academy:90,personae:90,calendar:96}[id])+'%';ev.style.setProperty('--sp',d.color);
       ev.innerHTML=`<span>${d.spine||d.ko}</span>`;ev.setAttribute('aria-label',d.ko+' 꺼내기');ev.onclick=()=>pullBook(ev);sh.append(ev);continue;}
     const s=document.createElement('div');s.className='spine'+(rnd()<.08?' lean':'');s.style.width=(14+rnd()*13|0)+'px';s.style.height=(64+rnd()*30|0)+'%';
     s.style.background=`linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.05) 40%,rgba(0,0,0,.3)),${LEATHER[rnd()*LEATHER.length|0]}`;sh.append(s);}
@@ -1768,12 +2558,16 @@ const T={
   arc:tex(64,52,g=>{g.globalAlpha=.9;g.fillStyle='#b9a888';g.beginPath();g.moveTo(10,52);g.lineTo(10,26);g.quadraticCurveTo(10,8,32,8);g.quadraticCurveTo(54,8,54,26);g.lineTo(54,52);g.closePath();g.fill();g.lineWidth=1.6;g.stroke();}),
   water:tex(80,40,g=>{g.globalAlpha=.4;g.lineWidth=1.2;g.beginPath();g.moveTo(8,28);g.quadraticCurveTo(14,20,20,28);g.quadraticCurveTo(26,36,32,28);g.moveTo(48,12);g.quadraticCurveTo(54,4,60,12);g.quadraticCurveTo(66,20,72,12);g.stroke();})};
 T.win.minFilter=THREE.LinearMipmapLinearFilter;
-const TILE={win:[9,15],roof:[8,6],pave:[8,8],glass:[7,7],rock:[22,16],arc:[16,13],wall:[10,10],field:[10,10]};
+T.glow=(()=>{const c=document.createElement('canvas');c.width=144;c.height=120;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,144,120);
+  for(let r=0;r<2;r++)for(let q=0;q<4;q++){const lit=Math.random()<.62,x=q*36,y=r*60;if(!lit){g.fillStyle='#0d0606';}else{const a=.55+Math.random()*.45;g.fillStyle=`rgba(255,${170+Math.random()*50|0},${90+Math.random()*40|0},${a})`;}
+    g.beginPath();g.moveTo(x+12,y+50);g.lineTo(x+12,y+22);g.quadraticCurveTo(x+12,y+12,x+18,y+8);g.quadraticCurveTo(x+24,y+12,x+24,y+22);g.lineTo(x+24,y+50);g.closePath();g.fill();}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;})();
+const TILE={win:[36,30],roof:[8,6],pave:[8,8],glass:[7,7],rock:[22,16],arc:[16,13],arcd:[12,10],wall:[10,10],field:[10,10]};
 
 /* ---------- geometry buckets (merged per building & material) ---------- */
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const W=(gx,gy,h)=>V(gx-162,h,gy-160);            /* plan x,y + height → world */
-function newBucket(){return {win:[],wall:[],roof:[],pave:[],glass:[],field:[],arc:[]};}
+function newBucket(){return {win:[],wall:[],roof:[],pave:[],glass:[],field:[],arc:[],arcd:[]};}
 function pushTris(b,key,pts,uvs,out){ /* pts: triangles flat list of Vector3; fix winding to face `out` */
   const n=new THREE.Vector3().subVectors(pts[1],pts[0]).cross(new THREE.Vector3().subVectors(pts[2],pts[0]));
   if(out&&n.dot(out)<0){for(let i=0;i<pts.length;i+=3){[pts[i+1],pts[i+2]]=[pts[i+2],pts[i+1]];[uvs[i+1],uvs[i+2]]=[uvs[i+2],uvs[i+1]];}}
@@ -1812,34 +2606,35 @@ function drum(b,cx,cy,r,h,z,N=10,o={}){const z0=ISH+z,k=o.win||'wall';
 
 /* ---------- materials ---------- */
 const MAT={
-  win:()=>new THREE.MeshLambertMaterial({color:0xf1e6c8,map:T.win}),
-  wall:()=>new THREE.MeshLambertMaterial({color:0xf1e6c8}),
-  roof:()=>new THREE.MeshLambertMaterial({color:0xbba887,map:T.roof}),
-  pave:()=>new THREE.MeshLambertMaterial({color:0xe9ddbd,map:T.pave}),
-  glass:()=>new THREE.MeshLambertMaterial({color:0xe6e2c8,map:T.glass,transparent:true,opacity:.5,depthWrite:false}),
-  field:()=>new THREE.MeshLambertMaterial({color:0xcdc9a6}),
-  arc:()=>new THREE.MeshLambertMaterial({color:0xe9ddbd,map:T.arc})};
-const EDGE=new THREE.LineBasicMaterial({color:0x2e1e12,transparent:true,opacity:.82});
+  win:()=>new THREE.MeshLambertMaterial({color:0x1d1919,emissive:0xffffff,emissiveMap:T.glow,emissiveIntensity:.95}),
+  wall:()=>new THREE.MeshLambertMaterial({color:0x1d1919}),
+  roof:()=>new THREE.MeshLambertMaterial({color:0x141212,map:T.roof}),
+  pave:()=>new THREE.MeshLambertMaterial({color:0x272120,map:T.pave}),
+  glass:()=>new THREE.MeshLambertMaterial({color:0x3a2a26,map:T.glass,transparent:true,opacity:.6,depthWrite:false,emissive:0x7a4418,emissiveIntensity:.55}),
+  field:()=>new THREE.MeshLambertMaterial({color:0x1f1b1a}),
+  arc:()=>new THREE.MeshLambertMaterial({color:0x262020,map:T.arc}),
+  arcd:()=>new THREE.MeshLambertMaterial({color:0x262020,map:T.arc,side:THREE.DoubleSide})};
+const EDGE=new THREE.LineBasicMaterial({color:0xa07f60,transparent:true,opacity:.6});
 function geomOf(list){let n=0;list.forEach(q=>n+=q.p.length);const pos=new Float32Array(n*3),uv=new Float32Array(n*2);let i=0;
   list.forEach(q=>q.p.forEach((p,j)=>{pos[i*3]=p.x;pos[i*3+1]=p.y;pos[i*3+2]=p.z;uv[i*2]=q.uv[j][0];uv[i*2+1]=q.uv[j][1];i++;}));
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.computeVertexNormals();return g;}
 const PICK=[];
-function commit(b,tag){const group=new THREE.Group();group.userData.mats=[];
-  Object.entries(b).forEach(([k,list])=>{if(!list.length)return;const g=geomOf(list),m=MAT[k](),mesh=new THREE.Mesh(g,m);
+function commit(b,tag,pal){const group=new THREE.Group();group.userData.mats=[];
+  Object.entries(b).forEach(([k,list])=>{if(!list.length)return;const g=geomOf(list),m=MAT[k](),mesh=new THREE.Mesh(g,m);m.userData.base=m.color.clone();
     mesh.castShadow=k!=='glass'&&k!=='field';mesh.receiveShadow=true;mesh.userData.tag=tag;group.add(mesh);group.userData.mats.push(m);if(tag!=null)PICK.push(mesh);
     const e=new THREE.LineSegments(new THREE.EdgesGeometry(g,24),EDGE);e.raycast=()=>{};group.add(e);});
   scene3.add(group);return group;}
 
 /* ---------- base: plinth, water, rocky island ---------- */
 const ISH=24;
-{const pl=new THREE.Mesh(new THREE.BoxGeometry(392,14,392),new THREE.MeshLambertMaterial({color:0x6a4a30}));pl.position.set(0,-7.05,0);pl.receiveShadow=true;scene3.add(pl);
+{const pl=new THREE.Mesh(new THREE.BoxGeometry(392,14,392),new THREE.MeshLambertMaterial({color:0x0e0b0b}));pl.position.set(0,-7.05,0);pl.receiveShadow=true;scene3.add(pl);
  {const pe=new THREE.LineSegments(new THREE.EdgesGeometry(pl.geometry),EDGE);pe.position.copy(pl.position);scene3.add(pe);}
  T.water.repeat.set(392/20,392/10);
- const wa=new THREE.Mesh(new THREE.PlaneGeometry(392,392),new THREE.MeshLambertMaterial({color:0xe2d5b3,map:T.water}));wa.rotation.x=-Math.PI/2;wa.receiveShadow=true;scene3.add(wa);
+ const wa=new THREE.Mesh(new THREE.PlaneGeometry(392,392),new THREE.MeshLambertMaterial({color:0x2a1415,map:T.water}));wa.rotation.x=-Math.PI/2;wa.receiveShadow=true;scene3.add(wa);
  const isl=[];for(let i=0;i<34;i++){const t=i/34*Math.PI*2,c=Math.cos(t),s=Math.sin(t),k=1+.035*Math.sin(3*t+1.1)+.025*Math.sin(7*t+.4)+.015*Math.sin(13*t);
    isl.push([162+148*k*Math.sign(c)*Math.pow(Math.abs(c),.42),160+144*k*Math.sign(s)*Math.pow(Math.abs(s),.42)]);}
  /* island top drawn as one sheet: hatch, paths, garden, fountain */
- const top=tex(1024,1024,(g,w)=>{const S=w/392,P=(x,y)=>[(x+36)*S,(y+36)*S];g.fillStyle='#fff';g.fillRect(0,0,w,w);
+ const top=tex(1024,1024,(g,w)=>{const S=w/392,P=(x,y)=>[(x+36)*S,(y+36)*S];g.fillStyle='#000';g.fillRect(0,0,w,w);g.strokeStyle='#d8a874';
    g.save();g.beginPath();isl.forEach((p,i)=>{const q=P(p[0],p[1]);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]);});g.closePath();g.clip();
    g.globalAlpha=.16;g.lineWidth=1.1;for(let i=-w;i<w*2;i+=11){g.beginPath();g.moveTo(i,0);g.lineTo(i-w*.8,w);g.stroke();}g.restore();
    g.globalAlpha=.55;g.lineWidth=2.2;g.setLineDash([6,6]);g.beginPath();
@@ -1852,33 +2647,39 @@ const ISH=24;
  const uv=eg.getAttribute('uv'),pos=eg.getAttribute('position');
  eg.groups.forEach(gr=>{for(let i=gr.start;i<gr.start+gr.count;i++){if(gr.materialIndex===0){uv.setXY(i,(pos.getX(i)+198)/392,1-(pos.getZ(i)+196)/392);}
    else{const ang=Math.atan2(pos.getZ(i),pos.getX(i));uv.setXY(i,ang*150/22,pos.getY(i)/16);}}});
- const im=new THREE.Mesh(eg,[new THREE.MeshLambertMaterial({color:0xf0e6c9,map:top}),new THREE.MeshLambertMaterial({color:0xbcaa88,map:T.rock})]);
+ const im=new THREE.Mesh(eg,[new THREE.MeshLambertMaterial({color:0x1c1818,emissive:0xffffff,emissiveMap:top,emissiveIntensity:.55}),new THREE.MeshLambertMaterial({color:0x1a1616,map:T.rock})]);
  im.receiveShadow=true;im.castShadow=true;scene3.add(im);
  const ie=new THREE.LineSegments(new THREE.EdgesGeometry(eg,25),EDGE);scene3.add(ie);
  /* ripples round the shore */
  [1.07,1.14].forEach((s,j)=>{const pts=isl.map(p=>V((p[0]-162)*s,.25,(p[1]-160)*s));pts.push(pts[0]);
-   scene3.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x2e1e12,transparent:true,opacity:.3-j*.1})));});}
+   scene3.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xd8c4a8,transparent:true,opacity:.3-j*.1})));});}
 
 /* ---------- sprites: cypresses & pinnacles, inked ---------- */
 function sprTex(w,h,draw){const t=tex(w,h,(g)=>{g.clearRect(0,0,w,h);draw(g);},false);return t;}
-const cypT=sprTex(48,160,g=>{g.lineWidth=3;g.fillStyle='#d3c9a4';g.beginPath();g.moveTo(24,4);g.bezierCurveTo(36,30,44,70,44,96);g.bezierCurveTo(44,124,34,136,24,136);g.bezierCurveTo(14,136,4,124,4,96);g.bezierCurveTo(4,70,12,30,24,4);g.fill();g.stroke();
+const cypT=sprTex(48,160,g=>{g.lineWidth=3;g.strokeStyle='#a98a6a';g.fillStyle='#161212';g.beginPath();g.moveTo(24,4);g.bezierCurveTo(36,30,44,70,44,96);g.bezierCurveTo(44,124,34,136,24,136);g.bezierCurveTo(14,136,4,124,4,96);g.bezierCurveTo(4,70,12,30,24,4);g.fill();g.stroke();
   g.lineWidth=2;g.beginPath();g.moveTo(24,20);g.lineTo(24,128);for(let y=40;y<124;y+=18){g.moveTo(14,y);g.lineTo(24,y+10);g.lineTo(34,y);}g.stroke();g.lineWidth=4;g.beginPath();g.moveTo(24,136);g.lineTo(24,158);g.stroke();});
-const pinT=sprTex(24,80,g=>{g.lineWidth=2.2;g.fillStyle='#ece0c0';g.beginPath();g.moveTo(12,2);g.lineTo(19,48);g.lineTo(5,48);g.closePath();g.fill();g.stroke();g.fillRect(5,48,14,30);g.strokeRect(5,48,14,30);});
+const pinT=sprTex(24,80,g=>{g.lineWidth=2.2;g.strokeStyle='#a98a6a';g.fillStyle='#1a1515';g.beginPath();g.moveTo(12,2);g.lineTo(19,48);g.lineTo(5,48);g.closePath();g.fill();g.stroke();g.fillRect(5,48,14,30);g.strokeRect(5,48,14,30);});
 const cypM=new THREE.SpriteMaterial({map:cypT,transparent:true,alphaTest:.2}),pinM=new THREE.SpriteMaterial({map:pinT,transparent:true,alphaTest:.2});
 function sprite(m,gx,gy,z,w,h){const s=new THREE.Sprite(m);s.center.set(.5,0);s.scale.set(w,h,1);s.position.copy(W(gx,gy,ISH+z));scene3.add(s);return s;}
 const pin=(x,y,z)=>sprite(pinM,x,y,z,4,14);
 const cyp=(x,y,s=1)=>sprite(cypM,x,y,0,8*s,27*s);
 
-/* ---------- the buildings ---------- */
+/* ---------- the buildings (after the campus notes) ---------- */
 const BLD=[],LABS=[];
-function bld(i,lx,ly,lz,make){const b=newBucket();make(b);const g=commit(b,i);BLD[i]=g;
+function addMesh(g,i,mesh,edgeTh=1){mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.tag=i;g.add(mesh);if(i!=null)PICK.push(mesh);mesh.material.userData.base=mesh.material.color.clone();g.userData.mats.push(mesh.material);
+  const e=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry,edgeTh),EDGE);e.position.copy(mesh.position);e.rotation.copy(mesh.rotation);e.raycast=()=>{};g.add(e);}
+function dome(g,i,cx,cy,r,z){const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,5,0,Math.PI*2,0,Math.PI/2),MAT.glass());m.position.copy(W(cx,cy,ISH+z));m.castShadow=false;addMesh(g,i,m,1);m.castShadow=false;}
+function disc(g,i,cx,cy,r,z,color){const m=new THREE.Mesh(new THREE.CircleGeometry(r,24),new THREE.MeshLambertMaterial({color}));m.rotation.x=-Math.PI/2;m.position.copy(W(cx,cy,ISH+z));addMesh(g,i,m,30);m.castShadow=false;}
+function bld(i,lx,ly,lz,make,pal,post){const b=newBucket();make(b);const g=commit(b,i,pal);BLD[i]=g;if(post)post(g);
   const el=document.createElement('div');el.className='dlab'+(PLACES[i][3]==='lib'?' lib':'');el.innerHTML=`${PLACES[i][0]}<small>${PLACES[i][1]}</small>`;labBox.append(el);
   LABS[i]={el,p:W(lx,ly,ISH+lz)};}
-/* 0 대도서관 */
-bld(0,70,50,104,b=>{box(b,34,34,66,40,30,{win:'win',top:false});gable(b,34,34,66,40,30,24);
-  drum(b,108,52,11,62,0,12,{win:'win'});drum(b,108,52,12.6,6,62,12,{cren:1,cap:1});spire(b,108,52,13.4,30,68,12);
-  [[34,34],[34,74],[100,74]].forEach(([x,y])=>pin(x,y,30));});
-/* 1 중앙본관 — cathedral, terrace & the great spire */
+/* 0 대도서관 — ivy-clad stone, round reading room under a glass dome */
+bld(0,62,50,70,b=>{box(b,28,30,70,40,28,{win:'win',top:false});gable(b,28,30,70,40,28,18);
+  drum(b,63,50,15,38,0,14,{win:'win'});drum(b,63,50,16.2,3,38,14,{cap:1});
+  box(b,56,70,14,6,16,{win:'wall'});gable(b,56,70,14,6,16,8,{axis:'y'});
+  [[28,30],[98,30],[28,70],[98,70]].forEach(([x,y])=>pin(x,y,28));},
+  {win:0xdfdcc0,wall:0xdfdcc0},g=>dome(g,0,63,50,15,41));
+/* 1 중앙본관 — black-stone Gothic, terrace, the great spire & bell tower */
 bld(1,165,132,196,b=>{box(b,94,90,142,88,10,{win:'arc',tc:'pave'});
   for(let k=0;k<4;k++)box(b,148,178+k*5,36,5,10-k*2.4,{tc:'pave'});
   box(b,116,118,98,28,44,{win:'win',top:false,z:10});gable(b,116,118,98,28,44,30,{z:10});
@@ -1888,36 +2689,45 @@ bld(1,165,132,196,b=>{box(b,94,90,142,88,10,{win:'arc',tc:'pave'});
   box(b,101,109,14,14,72,{win:'win',z:10});spire(b,108,116,10.2,38,82,4);
   box(b,101,141,14,14,72,{win:'win',z:10});spire(b,108,148,10.2,38,82,4);
   [128,142,190,204].forEach(x=>{pin(x,118,54);pin(x,146,54);});[[152,100],[178,100],[152,164],[178,164]].forEach(([x,y])=>pin(x,y,54));
-  [[155,122],[175,122],[155,142],[175,142]].forEach(([x,y])=>pin(x,y,90));});
+  [[155,122],[175,122],[155,142],[175,142]].forEach(([x,y])=>pin(x,y,90));},
+  {win:0xa39b8c,wall:0xa39b8c,roof:0x6f675b});
 /* rose window on the west front */
-{const rc=tex(128,128,g=>{g.clearRect(0,0,128,128);g.fillStyle='#efe3c4';g.beginPath();g.arc(64,64,60,0,7);g.fill();g.lineWidth=4;g.stroke();g.lineWidth=2.4;
+{const rc=tex(128,128,g=>{g.clearRect(0,0,128,128);const rg=g.createRadialGradient(64,64,6,64,64,60);rg.addColorStop(0,'#ffcf7a');rg.addColorStop(.5,'#c2361f');rg.addColorStop(1,'#5a0f0a');g.fillStyle=rg;g.beginPath();g.arc(64,64,60,0,7);g.fill();g.strokeStyle='#1a0a08';g.lineWidth=4;g.stroke();g.lineWidth=2.4;
   for(let k=0;k<12;k++){const a=k*Math.PI/6;g.beginPath();g.moveTo(64,64);g.lineTo(64+56*Math.cos(a),64+56*Math.sin(a));g.stroke();g.beginPath();g.arc(64+40*Math.cos(a),64+40*Math.sin(a),9,0,7);g.stroke();}
   g.beginPath();g.arc(64,64,16,0,7);g.fillStyle=INK;g.fill();},false);
- const rw=new THREE.Mesh(new THREE.CircleGeometry(8.5,24),new THREE.MeshLambertMaterial({map:rc,transparent:true}));rw.position.copy(W(115.7,132,ISH+10+44+9));rw.rotation.y=-Math.PI/2;scene3.add(rw);}
-/* 2 사교라운지 */
-bld(2,251,46,64,b=>{box(b,222,40,58,32,24,{win:'win',top:false});gable(b,222,40,58,32,24,20);
-  box(b,215,34,11,11,38,{win:'win'});spire(b,220.5,39.5,8.2,22,38,4);box(b,276,34,11,11,38,{win:'win'});spire(b,281.5,39.5,8.2,22,38,4);});
-/* 3 의료동 */
-bld(3,270,116,60,b=>{box(b,250,96,40,52,26,{win:'win',top:false});gable(b,250,96,40,52,26,20,{axis:'y'});
-  drum(b,250,150,6.5,38,0,8,{win:'win'});spire(b,250,150,7.5,16,38,8);});
-/* 4 훈련장 */
-bld(4,58,134,22,b=>{quad(b,'field',W(30,100,ISH+.3),W(88,100,ISH+.3),W(88,170,ISH+.3),W(30,170,ISH+.3),UP);
-  box(b,28,98,62,3,8,{cren:1});box(b,28,170,62,3,8,{cren:1});box(b,28,98,3,75,8,{cren:1});box(b,87,98,3,75,8,{cren:1});
-  drum(b,29,99,5,14,0,8,{cren:1,cap:1});drum(b,89,171,5,14,0,8,{cren:1,cap:1});});
-/* 5 온실정원 */
-bld(5,78,204,40,b=>{box(b,54,190,48,28,16,{win:'glass',top:false});gable(b,54,190,48,28,16,14,{glass:1});});
-/* 6 기숙사 */
-bld(6,250,206,66,b=>{box(b,216,196,76,22,32,{win:'win',top:false});gable(b,216,196,76,22,32,17);
-  box(b,270,218,22,46,32,{win:'win',top:false});gable(b,270,218,22,46,32,17,{axis:'y'});
-  drum(b,214,207,8.5,46,0,10,{win:'win'});spire(b,214,207,9.5,22,46,10);});
-/* 7 상업가 */
+ const rw=new THREE.Mesh(new THREE.CircleGeometry(8.5,24),new THREE.MeshBasicMaterial({map:rc,transparent:true}));rw.position.copy(W(115.7,132,ISH+10+44+9));rw.rotation.y=-Math.PI/2;scene3.add(rw);}
+/* 2 사교라운지 — three-storey white-marble annex beside the Main Hall */
+bld(2,262,118,64,b=>{box(b,240,98,46,44,36,{win:'win',top:false});gable(b,240,98,46,44,36,16);
+  box(b,284,94,9,9,46,{win:'win'});spire(b,288.5,98.5,6.6,16,46,4);box(b,284,137,9,9,46,{win:'win'});spire(b,288.5,141.5,6.6,16,46,4);
+  for(let k=0;k<3;k++)box(b,252,142+k*4,22,4,6-k*2,{tc:'pave'});},
+  {win:0xf7f2e6,wall:0xf7f2e6,roof:0xb3a68c});
+/* 3 의료동 — white stone, two storeys, a glass lobby */
+bld(3,144,44,46,b=>{box(b,118,28,54,30,22,{win:'win',top:false});gable(b,118,28,54,30,22,14);
+  box(b,130,58,30,9,11,{win:'glass',tc:'glass'});},
+  {win:0xfbf8ee,wall:0xfbf8ee});
+/* 4 훈련장 — round stone arena and a walled sand yard */
+bld(4,240,52,40,b=>{drum(b,258,56,24,20,0,18,{win:'arcd',cren:1});
+  quad(b,'field',W(184,30,ISH+.3),W(228,30,ISH+.3),W(228,80,ISH+.3),W(184,80,ISH+.3),UP);
+  box(b,182,28,48,3,7,{cren:1});box(b,182,80,48,3,7,{cren:1});box(b,182,28,3,55,7,{cren:1});},
+  null,g=>disc(g,4,258,56,23.5,.4,0x2b2522));
+/* 5 온실정원 — Victorian white-iron glass dome between the library and the halls */
+bld(5,66,94,34,b=>{drum(b,66,95,13,8,0,16,{win:'glass'});box(b,82,104,8,7,6,{win:'wall'});gable(b,82,104,8,7,6,5);},null,g=>dome(g,5,66,95,13,8));
+/* 6 기숙사 — three red-brick halls on the hill round a courtyard fountain */
+bld(6,66,158,52,b=>{box(b,22,114,86,96,4,{win:'field',tc:'field'});
+  box(b,40,120,54,16,30,{win:'win',top:false,z:4});gable(b,40,120,54,16,30,12,{z:4});
+  box(b,26,140,16,54,30,{win:'win',top:false,z:4});gable(b,26,140,16,54,30,12,{z:4,axis:'y'});
+  box(b,48,192,54,14,30,{win:'win',top:false,z:4});gable(b,48,192,54,14,30,11,{z:4});
+  drum(b,72,164,5,2.4,4,12,{cap:1});},
+  {win:0xd3a48a,wall:0xd3a48a,roof:0x8c6550},g=>{pin(72,164,6.4);});
+/* 7 상업가 — steep-roofed shops inside the gate */
 bld(7,98,250,40,b=>{[[60,248,18,14,14,0],[82,244,14,18,17,1],[100,250,18,14,13,0],[122,246,14,18,16,1],[142,252,16,12,12,0]].forEach(([x,y,w,d,h,r])=>{
   box(b,x,y,w,d,h,{win:'win',top:false});gable(b,x,y,w,d,h,10,r?{axis:'y'}:{});});});
-/* gatehouse, bridge, cypresses (not clickable) */
+/* gatehouse, bridge, lighthouse hill, cypresses (not clickable) */
 {const b=newBucket();box(b,26,238,18,26,24,{win:'win',cren:1});drum(b,27,239,4.5,30,0,8,{cren:1,cap:1});drum(b,27,263,4.5,30,0,8,{cren:1,cap:1});
- box(b,-36,244,76,14,ISH-1,{win:'arc',tc:'pave',z:-ISH});box(b,-36,244,76,1.6,3.2,{z:-1});box(b,-36,256.4,76,1.6,3.2,{z:-1});commit(b,null);
+ box(b,-36,244,76,14,ISH-1,{win:'arc',tc:'pave',z:-ISH});box(b,-36,244,76,1.6,3.2,{z:-1});box(b,-36,256.4,76,1.6,3.2,{z:-1});
+ drum(b,284,266,6,46,0,10,{win:'wall'});drum(b,284,266,4.6,6,46,10,{win:'glass'});spire(b,284,266,5.6,9,52,10);commit(b,null,{wall:0xfaf6ea});
  [[-34,244],[-34,258],[6,244],[6,258]].forEach(([x,y])=>pin(x,y,2));
- [[20,90],[24,120],[22,180],[110,94],[120,90],[200,88],[206,84],[244,84],[300,92],[302,160],[200,176],[214,184],[132,190],[196,232],[208,240],[228,272],[300,272],[60,226],[110,226],[176,30],[150,30],[44,288]]
+ [[20,96],[106,84],[112,96],[180,92],[200,86],[232,86],[300,160],[200,176],[214,184],[132,190],[196,232],[208,240],[228,272],[262,282],[300,240],[112,222],[176,24],[100,22],[44,288],[226,214],[250,200],[270,226]]
    .forEach(([x,y],i)=>cyp(x,y,i%3?1:1.25));}
 
 /* ---------- camera, interaction, on-demand rendering ---------- */
@@ -1938,8 +2748,8 @@ wrap.addEventListener('pointerup',e=>{const d=dd;dd=null;if(!d||d.m>=6)return;
   const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
   const hit=ray.intersectObjects(PICK,false)[0];if(hit)pick(hit.object.userData.tag);});
 wrap.addEventListener('pointercancel',()=>{dd=null;});
-const RED=new THREE.Color(0x7a1a10),BLACK=new THREE.Color(0);
-function mark(i){BLD.forEach((g,k)=>{g.userData.mats.forEach(m=>m.emissive.copy(k===i?RED:BLACK));LABS[k].el.classList.toggle('sel',k===i);});req();}
+const RED=new THREE.Color(0x8a1e14);
+function mark(i){BLD.forEach((g,k)=>{g.userData.mats.forEach(m=>m.color.copy(k===i?RED:(m.userData.base||m.color)));LABS[k].el.classList.toggle('sel',k===i);});req();}
 function pick(i){mark(i);const p=PLACES[i];
   if(p[3]==='lib')setTimeout(()=>{mark(-1);showScene('lib');},420);else setTimeout(()=>showInfo(p[0],p[1],p[2]),180);}
 function intro(){size();const a=rz-42,b=rz,t0=performance.now();cancelAnimationFrame(anim);
