@@ -993,6 +993,79 @@ button.vn-doorbig:active{transform:scale(.985)}
 .roll-card.skip .roll-row,.roll-card.skip .roll-seal{animation:none;opacity:1;transform:none}
 @keyframes rollIn{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.roll-row,.roll-seal{animation:none;opacity:1;transform:none}}
+
+/* ===== V3.4 · tests: situation · speaker · your choice ===== */
+.exam-card .exam-sit{font-size:14.5px;line-height:1.7;color:var(--ink2)}
+body[data-zone=isle] .exam-card .exam-sit{color:#BDA78F}
+.exam-card .exam-who{background:#43252B;border:1px solid rgba(240,199,141,.22);border-radius:6px;padding:12px 13px;margin:12px 0 0}
+.exam-card .exam-who .nm{color:#F0C78D;font-size:15px;font-weight:700}
+.exam-card .exam-who .nm small{color:#D4BFA4;font-size:11.5px;font-weight:400}
+.exam-card .exam-who .ln{color:#FFF3E2;font-size:15.5px;line-height:1.7;font-weight:400}
+.exam-card .exam-who .ln.quip{color:#FFD9A0;font-weight:700}
+.exam-card .exam-who .ph{box-shadow:0 0 0 2px #43252B,0 0 0 3px rgba(240,199,141,.55)}
+.ans-h{margin:18px 0 4px;font-family:var(--ui);font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--klite)}
+body[data-zone=isle] .ans-h{color:#BDA78F}
+.exam-card .exam-op.ans{display:flex;align-items:center;gap:11px;width:100%;min-height:48px;margin:8px 0;padding:11px 36px 11px 14px;background:#EBDDC5;border:1px solid #C9B494;border-radius:4px;color:#3D2925;
+  font-family:var(--ui);font-size:15px;font-weight:500;line-height:1.5;text-align:left;white-space:normal;word-break:keep-all;box-shadow:0 1px 0 rgba(0,0,0,.28);transition:background .12s,transform .08s;position:relative}
+.exam-card .exam-op.ans::before{position:static;flex:none;width:7px;height:7px;border:1.3px solid #803E3C;background:none;transform:rotate(45deg)}
+.exam-card .exam-op.ans::after{content:"›";position:absolute;right:13px;top:50%;transform:translateY(-54%);font-size:20px;line-height:1;color:#8A6A55}
+.exam-card .exam-op.ans:hover{background:#F5EBDA}
+.exam-card .exam-op.ans:active{transform:scale(.99)}
+.exam-card .exam-op.ans:focus-visible,.exam-card .exam-op.go:focus-visible,.exam-card .exam-op:focus-visible{outline:2px solid #F0C78D;outline-offset:2px}
+.exam-card .exam-op.ans.pick{background:#803E3C;border-color:#803E3C;color:#FFF3E2}
+.exam-card .exam-op.ans.pick::before{background:#FFF3E2;border-color:#FFF3E2}
+.exam-card .exam-op.ans.pick::after{content:"✓";font-size:16px;color:#FFF3E2}
+.exam-card .exam-op.ans:disabled{opacity:.45;cursor:not-allowed}
+.exam-card .exam-op.go{min-height:48px;background:#803E3C;border:1px solid #803E3C;border-radius:4px;color:#FFF3E2;font-weight:600;text-align:center}
+.exam-card .exam-op.go:hover{background:#93494A}
+.exam-card .exam-op:not(.ans):not(.go){display:block;width:auto;max-width:100%;margin:10px auto 0;min-height:40px;padding:8px 18px;background:none;border:1px solid rgba(189,167,143,.55);border-radius:999px;color:var(--ink2);font-size:13.5px;font-weight:500;text-align:center;opacity:1}
+.exam-card .exam-op:not(.ans):not(.go)::before{display:none}
+.g-opts button{background:#EBDDC5;border:1px solid #C9B494;border-radius:4px;color:#3D2925;font-weight:500}
+.g-opts button small{color:#6B5140}
+.g-opts button:focus-visible{outline:2px solid #F0C78D;outline-offset:2px}
+/* ===== V3.4 · registration summary card ===== */
+.rc{margin-top:12px;border:1px solid rgba(189,167,143,.35);border-radius:6px;overflow:hidden;font-family:var(--ui)}
+.rc.priv{margin-top:8px}
+.rc-row{display:flex;align-items:center;gap:10px;min-height:52px;padding:9px 12px;border-bottom:.5px solid rgba(189,167,143,.25);cursor:pointer;color:var(--ink)}
+.rc-row:last-child{border-bottom:0}
+.rc-row:hover{background:rgba(240,199,141,.07)}
+.rc-row:focus-visible{outline:2px solid #F0C78D;outline-offset:-2px}
+.rc-k{flex:none;width:68px;font-size:12px;color:var(--klite);letter-spacing:.04em;display:flex;align-items:center;gap:3px}
+.rc-v{flex:1;min-width:0;font-size:15px;font-weight:600;line-height:1.45;word-break:keep-all}
+.rc-v small{display:block;font-size:12.5px;font-weight:400;color:var(--ink2);margin-top:1px}
+.rc-v .u{font-style:normal;font-weight:400;color:var(--klite)}
+.rc-v .opt{display:inline;font-size:11px;color:var(--klite)}
+.rc-go{flex:none;font-size:20px;color:var(--klite)}
+.rc-mini{display:inline-flex;align-items:center;min-height:32px;margin-top:5px;padding:3px 10px;background:none;border:1px solid #C98B5A;border-radius:999px;color:#E8B07A;font-family:var(--ui);font-size:12.5px;cursor:pointer}
+.exam-card:not(.x) .rc-mini{color:var(--rubric);border-color:currentColor}
+.lock{vertical-align:-1px;color:#C98B5A}
+.note-h{display:flex;align-items:center;justify-content:space-between}
+.note-chk{display:flex;align-items:center;gap:6px;font-family:var(--ui);font-size:13px;letter-spacing:0;color:var(--ink2);min-height:36px;cursor:pointer}
+.note-chk input{width:18px;height:18px}
+.reg-out{min-height:56px!important;resize:none}
+.reg-foot{display:flex;justify-content:center;gap:8px;margin-top:12px;font-family:var(--ui);font-size:12.5px;color:var(--klite)}
+.reg-foot button{background:none;border:0;color:var(--klite);font:inherit;text-decoration:underline dotted;text-underline-offset:3px;min-height:36px;cursor:pointer}
+.reg.ed .dice{align-self:flex-start}
+.ed-links{display:flex;flex-wrap:wrap;gap:6px 14px}
+.ed-link{background:none;border:0;padding:6px 0;color:var(--rubric);font-family:var(--ui);font-size:13px;cursor:pointer;min-height:36px}
+.ed-hint{font-family:var(--ui);font-size:12.5px;line-height:1.6;color:var(--ink2)}
+.ed-sub{font-family:var(--ui);font-size:13px;font-weight:700;color:var(--ink);margin-top:6px}.ed-sub small{font-weight:400;color:var(--klite);margin-left:4px}
+.echo-chips{display:flex;flex-wrap:wrap;gap:6px}
+/* ===== V3.4 · gift cards ===== */
+.gf-cards{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.gf{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:11px 14px;background:#EBDDC5;border:1px solid #C9B494;border-radius:6px;color:#3D2925;font-family:var(--ui);text-align:left;cursor:pointer}
+.gf b{font-family:var(--kh);font-size:19px;letter-spacing:.08em}.gf .gf-e{font-size:14px;line-height:1.5}.gf small{font-size:12px;color:#6B5140}
+.gf .gf-c{position:absolute;right:10px;top:9px;font-size:11px;padding:1px 8px;border:1px solid #A88466;border-radius:999px;color:#6B4B35}
+.gf.on{background:#803E3C;border-color:#803E3C;color:#FFF3E2}.gf.on small,.gf.on .gf-c{color:#F2D8BF;border-color:#F2D8BF}
+.gf:focus-visible{outline:2px solid #F0C78D;outline-offset:2px}
+.gf-more{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:8px}
+.gf-more button{background:none;border:0;color:var(--ink2);font-family:var(--ui);font-size:13px;text-decoration:underline dotted;text-underline-offset:3px;min-height:36px;cursor:pointer}
+.gf-own{display:flex;flex-direction:column;gap:8px;margin-top:8px;font-family:var(--ui)}
+.note-box.reg{margin-top:12px}
+.note-box .reg-out{color:var(--ink)!important;font-size:13.5px!important}
+.note-box .note-chk{flex-direction:row;font-size:13px;color:var(--ink2)}
+.note-box .note-chk input{width:18px;height:18px;min-height:0;padding:0}
+.gf-own[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -2619,7 +2692,7 @@ function exIntro(escaped){let prev=null;try{prev=localStorage.getItem('evn-facul
   examCard.querySelector('#exGo').onclick=()=>{exAns=[];exQ(0);};const r=examCard.querySelector('#exRun');if(r)r.onclick=()=>exIntro(true);}
 function exQ(i){const Qd=EXAM_Q[i],ops=Qd.ops.slice();const tail=ops.filter(o=>!o[0]);const body=ops.filter(o=>o[0]).sort(()=>Math.random()-.5);
   exShow(`<div class="exam-prog">${EXAM_Q.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>
-    <div class="exam-no">${i+1} / ${EXAM_Q.length}</div><div class="exam-sit">${Qd.sit}</div>${exWho(Qd)}`+body.concat(tail).map(o=>`<button class="exam-op" data-k="${o[0]}"${o[2]?` data-r="${esc(o[2])}"`:''}>${o[1]}</button>`).join(''));
+    <div class="exam-no">${i+1} / ${EXAM_Q.length}</div><div class="exam-sit">${Qd.sit}</div>${exWho(Qd)}<div class="ans-h">당신의 선택</div>`+body.concat(tail).map(o=>`<button class="exam-op ans" data-k="${o[0]}"${o[2]?` data-r="${esc(o[2])}"`:''}>${o[1]}</button>`).join(''));
   examCard.querySelectorAll('.exam-op').forEach(b=>b.onclick=()=>{if(examCard.dataset.busy)return;examCard.dataset.busy=1;b.classList.add('pick');exAns[i]=b.dataset.k;const t=OVT,r=quip(b);
     setTimeout(()=>{delete examCard.dataset.busy;if(t!==OVT)return;i+1<EXAM_Q.length?exQ(i+1):exResult();},r?1250:320);});}
 function quip(b){const r=b.dataset.r;if(!r)return '';const ln=examCard.querySelector('.exam-who .ln');if(ln){ln.textContent=r;ln.classList.add('quip');}return r;}
@@ -2695,11 +2768,15 @@ function bdResult(R,Gd,N){LAST_BD=[R,Gd,N];setTimeout(sfxStamp,120);const g=Gd[0
       ${red?'<div class="bd-stamp">레드핀 신청 자격</div>':''}</div>
     ${exWho({...SILAS,ko:sr[0],en:sr[1]})}
     <div class="next"><small>등록증에 반영하면 기록됩니다.</small></div>
-    <div class="use-row"><button class="exam-btn" id="bdUse" ${used?'disabled':''}>${used?'반영했어요 ✓':'등록증에 반영'}</button>${red?'<button class="exam-btn" id="bdRp">레드핀 신청</button>':''}<button class="exam-btn sub" id="bdRule">${R.ko} · 피의 기원에서</button></div>
+    <div class="use-row"><button class="exam-btn" id="bdUse" ${used?'disabled':''}>${used?'반영했어요 ✓':'등록증에 반영'}</button>${red?'<button class="exam-btn" id="bdRp">레드핀 신청</button>':''}${R.k!=='human'?'<button class="exam-btn sub" id="bdGift">기프트 알아보기</button>':''}<button class="exam-btn sub" id="bdRule">${R.ko} · 피의 기원에서</button></div>
     <div class="use-row"><button class="exam-btn sub" id="bdAgain">한 번 더 채혈</button><button class="exam-btn sub" id="bdBack">나가기</button></div></div>`);
   examCard.querySelector('#bdAgain').onclick=()=>{bdShow(exWho({...SILAS,ko:'또? …좋아, 이번만이야. 주스 두 개 마셔.',en:"Again? …Fine, just this once. Two juices for you."})+'<button class="exam-op go" id="bdGo">소매를 걷는다</button>');examCard.querySelector('#bdGo').onclick=bdDraw;};
   examCard.querySelector('#bdBack').onclick=closeExam;
   const bdPatch=()=>({race:LAST_BLOOD.raceKo,grade:LAST_BLOOD.grade,scent:LAST_BLOOD.scent,...(LAST_BLOOD.raceKo!=='후천 알터'?{origin:''}:{})});
+  const bg=examCard.querySelector('#bdGift');if(bg)bg.onclick=()=>{const adopted=PROF.race===LAST_BLOOD.raceKo&&PROF.grade===LAST_BLOOD.grade;
+    openGiftPick({faculty:PROF.faculty,note:adopted?'':'감정 결과는 아직 등록증에 없어요. 고르면 결과와 함께 반영해요.',useLabel:adopted?'로 정하기':' · 감정 결과와 함께 반영',
+      back:()=>{examEl.classList.add('on');bdResult(...LAST_BD);},
+      done:g=>adoptChecked(adopted?g:{...bdPatch(),...g},examCard,ok=>{if(ok){REG_FLASH=`기프트 ‘${g.giftName}’을(를) 적었어요.`;openReg();}})});};
   examCard.querySelector('#bdUse').onclick=e=>{const b=e.currentTarget;adoptChecked(bdPatch(),examCard.querySelector('.bd-res'),ok=>{if(ok){b.textContent='반영했어요 ✓';b.disabled=true;}});};
   examCard.querySelector('#bdRule').onclick=()=>openAnchor('blood',R.k==='human'?'race-human':(R.k==='prime'||R.k==='pure')?'race-two':'race-alter',exAgain(()=>bdResult(...LAST_BD)));
   const rp=examCard.querySelector('#bdRp');if(rp)rp.onclick=()=>{const done=()=>{closeExam();openRedpin();};if(PROF.race===LAST_BLOOD.raceKo&&PROF.grade===LAST_BLOOD.grade)return done();const host=examCard.querySelector('.bd-res'),old=host.querySelector('.rp-ask');if(old)old.remove();const box=document.createElement('div');box.className='reg-warn confirm rp-ask';box.innerHTML='<b>레드핀 상담은 등록증 기준이에요.</b><div>이 감정 결과를 먼저 등록증에 반영할까요?</div><div class="use-row"><button class="exam-btn" data-ok>반영하고 상담</button><button class="exam-btn sub" data-no>취소</button></div>';host.append(box);box.scrollIntoView({block:'nearest'});box.querySelector('[data-no]').onclick=()=>box.remove();box.querySelector('[data-ok]').onclick=()=>{box.remove();adoptChecked(bdPatch(),host,ok=>{if(ok)done();});};};}
@@ -2985,13 +3062,13 @@ document.querySelectorAll('#gnav button').forEach(b=>b.onclick=e=>{e.stopPropaga
 
 /* ===== V2 · freshers' registration card (persona) ===== */
 const PROF_KEY='evn-profile-v1';
-const PROF0=()=>({v:1,name:'',race:'',origin:'',age:'',grade:'',gradePublic:true,scent:'',faculty:'',year:'',faction:'',factions:[],council:false,redpin:'',gift:'',
+const PROF0=()=>({v:1,name:'',race:'',origin:'',age:'',grade:'',gradePublic:true,scent:'',faculty:'',year:'',faction:'',factions:[],council:false,redpin:'',gift:'',giftName:'',giftEffect:'',echo:'',
   priv:{fate:'',fateVis:'',bond:'',sponsor:'',bg:''}});
 let PROF=PROF0(),PROF_PREV=null;
 try{const raw=localStorage.getItem(PROF_KEY);if(raw)PROF=Object.assign(PROF0(),JSON.parse(raw));else{const f=localStorage.getItem('evn-faculty');if(f&&FACULTY[f])PROF.faculty=FACULTY[f].ko;}}catch(e){}
 PROF.priv=Object.assign(PROF0().priv,PROF.priv||{});
 /* V3 migration: '복수 소속' used to be saved as a bare label */
-if(!Array.isArray(PROF.factions)){const f=PROF.faction||'';PROF.factions=f&&f!=='무소속'&&f!=='복수 소속'?f.split(/\s*·\s*/):[];if(f==='복수 소속'){PROF.faction='';PROF.facLegacy=true;}}
+if(!Array.isArray(PROF.factions))PROF.factions=[];{const f=PROF.faction||'';if(!PROF.factions.length&&f&&f!=='무소속'&&f!=='복수 소속')PROF.factions=f.split(/\s*·\s*/);if(f==='복수 소속'){PROF.faction='';PROF.facLegacy=true;}}
 function profSave(){try{localStorage.setItem(PROF_KEY,JSON.stringify(PROF));}catch(e){}}
 function profSet(o,quiet){PROF_PREV=JSON.parse(JSON.stringify(PROF));if('faction' in o)delete PROF.facLegacy;for(const [k,v] of Object.entries(o)){if(k==='priv')Object.assign(PROF.priv,v);else PROF[k]=v;}profSave();if(!quiet&&examEl.classList.contains('on')&&examCard.dataset.view==='reg')openReg();}
 const RACE_KO={human:'인간',prime:'프라임',pure:'퓨어',alterB:'선천 알터',alterM:'후천 알터'};
@@ -3006,6 +3083,7 @@ function profIssues(P){P=P||PROF;const q=P.priv||{},I=[];
   const f=q.fate||'',m=f.match(/([^\s(,]+?)\s*→\s*나/);
   if(/나\s*→/.test(f)&&P.race&&!isVamp(P.race))I.push({id:'fateB',scope:'sec',msg:'페이트는 뱀파이어만 느껴요. ‘나→상대’ 페이트와 종족이 맞지 않아요.',fix:{priv:{fate:'',fateVis:''}},fixL:'페이트 기록 지우기'});
   if(m){const k=partnersIn(m[1])[0];if(k&&!isVamp(SPECIES[k]))I.push({id:'fateA',scope:'sec',msg:`${VN_NAMES[k]}은(는) 뱀파이어가 아니라 페이트를 느끼지 못해요.`,fix:{priv:{fate:'',fateVis:''}},fixL:'페이트 기록 지우기'});}
+  if(P.giftName&&isHuman(P.race))I.push({id:'giftHuman',scope:'pub',msg:'인간에게는 고유 기프트가 없어요.',fix:{giftName:'',giftEffect:''},fixL:'기프트 지우기'});
   if(q.bond&&isHuman(P.race)&&partnersIn(q.bond).some(k=>isHuman(SPECIES[k])))I.push({id:'bond',scope:'sec',msg:'인간끼리는 블러디드를 맺을 수 없어요.',fix:{priv:{bond:''}},fixL:'블러디드 기록 지우기'});
   return I;}
 function profMerged(patch){const o=JSON.parse(JSON.stringify(PROF));for(const [k,v] of Object.entries(patch)){if(k==='priv')Object.assign(o.priv,v);else o[k]=v;}return o;}
@@ -3036,7 +3114,8 @@ function noteLines(P){P=P||PROF;const q=P.priv||{},T=[],S=[],tr=s=>String(s||'')
   if(P.redpin)T.push(P.redpin==='레드핀 장학생'?'레드핀':'일반전형');
   if(P.factions&&P.factions.length)T.push(P.factions.join('·'));else if(P.faction==='무소속')T.push('무소속');
   if(P.council)T.push('학생회 관심');
-  const g=tr(P.gift);if(g)T.push(/기프트|에코/.test(g)?g:'기프트:'+g);
+  const gn=tr(P.giftName),ge=tr(P.giftEffect),ec=tr(P.echo);if(gn)T.push(`기프트:${gn}${ge?`(${ge})`:''}`);if(ec)T.push(`에코:${ec}`);
+  if(!gn&&!ec){const g=tr(P.gift);if(g)T.push(/기프트|에코/.test(g)?g:'기프트:'+g);}
   if(P.grade&&!P.gradePublic)S.push(`혈액 ${P.grade}급(비밀)`);
   const f=tr(q.fate);if(f){let m,s;const v=q.fateVis?'·'+q.fateVis:'';
     if((m=f.match(/나\s*→\s*([^)\s,]+)/)))s=`나→${m[1]}(페이트${v})`;else if((m=f.match(/([^\s(,]+?)\s*→\s*나/)))s=`${m[1]}→나(페이트${v})`;else s=`페이트:${f}${q.fateVis?`(${q.fateVis})`:''}`;S.push(s);}
@@ -3048,66 +3127,165 @@ function personaText(withPriv){const n=noteLines();return withPriv&&n.sec?(n.pub
 function sel(id,opts,val){return `<select id="${id}">${opts.map(o=>`<option ${o===val?'selected':''} value="${o}">${o||'미정'}</option>`).join('')}</select>`;}
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 let REG_MODE='pub',REG_FLASH='';
-function openReg(){closeSlip();closeVN();const P=PROF;examCard.dataset.view='reg';
-  const DICE=(g,l)=>`<button class="dice" data-roll="${g}" aria-label="${l} 운명에 맡기기"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="7" cy="7" r="1.4" fill="currentColor"/><circle cx="13" cy="13" r="1.4" fill="currentColor"/><circle cx="10" cy="10" r="1.4" fill="currentColor"/></svg>${l}</button>`;
+const LOCK='<svg class="lock" viewBox="0 0 16 16" width="12" height="12" aria-label="비밀"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+const abilityKind=r=>!r?'':isHuman(r)?'echo':'gift';
+function openReg(){closeSlip();closeVN();const P=PROF,tr=s=>String(s||'').trim(),U='<i class="u">미정</i>';examCard.dataset.view='reg';
+  const idv=[tr(P.name),tr(P.age)].filter(Boolean).map(esc).join(' · ');
+  const race=P.race?P.race+(P.race==='후천 알터'&&P.origin?`(원래 ${P.origin})`:''):'';
+  const bl=[race,P.grade?`${P.grade}급${P.gradePublic?'':' '+LOCK}`:''].filter(Boolean).join(' · ');
+  const sc=tr(P.scent)?`${esc(tr(P.scent))} ${isVamp(P.race)?'노트':'일반향'}`:'';
+  const fac=[P.faculty,P.year].filter(Boolean).join(' '),fa=(P.factions||[]).length?P.factions.join(' · '):P.faction==='무소속'?'무소속':'';
+  const kind=abilityKind(P.race),gp=GIFT_POOL.find(g=>g.n===P.giftName);
+  let ab='',abSub='',abBtn='';
+  if(P.giftName){ab=`기프트 · ${esc(P.giftName)}`;abSub=esc(gp?gp.e:P.giftEffect);}
+  if(tr(P.echo)){ab=ab?ab+` · 에코 ${esc(tr(P.echo))}`:`에코 · ${esc(tr(P.echo))}`;}
+  if(!ab&&tr(P.gift)){ab=esc(tr(P.gift));abSub='종류를 골라 주세요';}
+  if(!ab)ab=kind==='gift'?'기프트 '+U:kind==='echo'?'에코 '+U+' <small class="opt">선택</small>':'<i class="u">종족을 먼저 정해 주세요</i>';
+  if(kind==='gift'&&!P.giftName&&!tr(P.gift))abBtn='<button class="rc-mini" id="rgGiftPick">기프트 추천받기</button>';
+  const showRed=P.redpin||(isHuman(P.race)&&(P.grade==='A'||P.grade==='S'));
+  const n=noteLines(P),ps=n.sec.replace(/^비밀:/,'');
+  const row=(g,k,v,sub,extra)=>`<div class="rc-row" role="button" tabindex="0" data-ed="${g}"><span class="rc-k">${k}</span><span class="rc-v">${v}${sub?`<small>${sub}</small>`:''}${extra||''}</span><span class="rc-go" aria-hidden="true">›</span></div>`;
   examCard.innerHTML=`<button class="exam-x" aria-label="닫기">×</button><div class="exam-hd">Evernight Academy<b>신입생 등록증</b></div>
   <button class="fate-roll" id="rgRoll">✦ 운명에 맡기기</button>
   ${REG_FLASH?`<div class="reg-flash">${REG_FLASH}</div>`:''}
-  <div class="reg">
-   <div class="dice-row">${DICE('blood','종족·등급·향')}${DICE('fac','학부·학년')}${DICE('faction','진영')}</div>
-   <label>이름<input id="rgName" value="${esc(P.name)}" placeholder="직접 입력 또는 미정" maxlength="30"></label>
-   <label>종족${sel('rgRace',['','인간','프라임','퓨어','선천 알터','후천 알터'],P.race)}</label>
-   ${P.race==='후천 알터'?`<label>원래 종족${sel('rgOrigin',['','인간','프라임','퓨어'],P.origin)}</label>`:''}
-   <label>나이<input id="rgAge" value="${esc(P.age)}" placeholder="실제/외형 · 성인" maxlength="20"></label>
-   <label>혈액 등급<span class="row">${sel('rgGrade',['','S','A','B','C','D'],P.grade)}<span class="chk"><input type="checkbox" id="rgGP" ${P.gradePublic?'checked':''}>공개</span></span></label>
-   <label>${isVamp(P.race)?'노트':'일반향'}<input id="rgScent" value="${esc(P.scent)}" placeholder="향 한 가지" maxlength="20"></label>
-   <label>학부·학년<span class="row">${sel('rgFac',['','예술학부','정치학부','과학학부','기술학부','전술학부'],P.faculty)}${sel('rgYear',['','1학년','2학년','3학년','4학년'],P.year)}</span></label>
-   <div class="reg-fac"><span class="lab">진영 <small>여러 개 선택 가능</small></span><div class="fa-chk">${FAC_ALL.map(n=>`<label><input type="checkbox" class="rgF" value="${n}" ${P.factions.includes(n)?'checked':''}>${n}</label>`).join('')}<label><input type="checkbox" id="rgNone" ${P.faction==='무소속'?'checked':''}>무소속</label><label><input type="checkbox" id="rgCouncil" ${P.council?'checked':''}>학생회 관심</label></div>${P.facLegacy?'<small class="hint">예전 기록은 ‘복수 소속’이라는 말만 남아 있어요. 속할 진영을 다시 골라 주세요.</small>':''}</div>
-   <label>전형${sel('rgRed',['','일반 전형','레드핀 장학생'],P.redpin)}<small class="hint">${redpinOK()?'레드핀 신청 가능':'레드핀은 인간 A·S 등급만 신청 가능'}</small></label>
-   <label>기프트·에코<input id="rgGift" value="${esc(P.gift)}" placeholder="선택 · 직접 입력" maxlength="40"></label>
-   <div class="reg-links"><button data-go="exam">학부 시험</button><button data-go="blood">혈액 감정</button><button data-go="faction">성향 알아보기</button><button data-go="redpin">레드핀 상담</button></div>
-   <details ${P.priv.fate||P.priv.bond||P.priv.bg?'open':''}><summary>개인 기록 <small>비밀</small></summary>
-    <label>페이트<input id="rgFate" value="${esc(P.priv.fate)}" placeholder="예: 리온의 블러디 (리온→나)" maxlength="60"></label>
-    <label>페이트 공개${sel('rgFateVis',['','비밀','상대만 앎','공개'],P.priv.fateVis)}</label>
-    <label>블러디드<input id="rgBond" value="${esc(P.priv.bond)}" placeholder="예: 희망 — 리온" maxlength="60"></label>
-    <label>후원 계약${sel('rgSpon',['','희망하지 않음','희망','이미 계약한 상태로 시작'],P.priv.sponsor)}</label>
-    <label>자유 배경<textarea id="rgBg" maxlength="400" placeholder="짧게">${esc(P.priv.bg)}</textarea></label>
-   </details>
-   <div class="note-box"><div class="note-h">유저노트</div>
-    <div class="note-tabs" role="radiogroup" aria-label="복사 범위"><button role="radio" data-m="pub">기본</button><button role="radio" data-m="all">개인 기록 포함</button></div>
-    <textarea class="reg-out" id="rgOut" readonly placeholder="아직 적힌 항목이 없어요."></textarea>
-    <div class="note-cnt" id="rgCnt"></div><div id="rgIss"></div>
-    <button class="exam-btn" id="rgCopy">유저노트 복사</button>
-    <div class="reg-note" id="rgMsg">크랙 유저노트에 붙여넣어 주세요. 정하지 않은 항목은 빠집니다.</div></div>
-   <div class="use-row">${PROF_PREV?'<button class="exam-btn sub" id="rgUndo">마지막 변경 되돌리기</button>':''}<button class="exam-btn sub" id="rgReset">전부 초기화</button></div>
-  </div>`;
+  <div class="rc">
+   ${row('id','이름·나이',idv||U)}
+   ${row('blood','종족·등급',bl||U,sc)}
+   ${row('fac','학부·학년',fac||U)}
+   ${row('faction','진영',fa||U,P.council?'학생회 관심':'')}
+   ${row('ability','능력',ab,abSub,abBtn)}
+   ${showRed?row('redpin','전형',P.redpin||U,!P.redpin?'레드핀 신청 자격 있음':''):''}
+  </div>
+  <div class="rc priv">${row('priv',LOCK+' 개인 기록',ps?esc(ps.length>44?ps.slice(0,43)+'…':ps):'<i class="u">비어 있음</i>')}</div>
+  <div class="note-box reg"><div class="note-h">유저노트<label class="note-chk"><input type="checkbox" id="rgAll" ${REG_MODE==='all'?'checked':''}>개인 기록 포함</label></div>
+   <textarea class="reg-out" id="rgOut" readonly placeholder="아직 적힌 항목이 없어요."></textarea>
+   <div class="note-cnt" id="rgCnt"></div><div id="rgIss"></div>
+   <button class="exam-btn" id="rgCopy">유저노트 복사</button>
+   <div class="reg-note" id="rgMsg"></div></div>
+  <div class="reg-foot">${PROF_PREV?'<button id="rgUndo">마지막 변경 되돌리기</button><span>·</span>':''}<button id="rgReset">전부 초기화</button></div>`;
   exBind();examEl.classList.add('on');REG_FLASH='';const $=id=>examCard.querySelector('#'+id),out=$('rgOut');
-  const refresh=()=>{const all=REG_MODE==='all',t=personaText(all),I=profIssues().filter(i=>all||i.scope==='pub'),goal=NOTE_GOAL[REG_MODE],n=noteLines();
-    out.value=t;examCard.querySelectorAll('.note-tabs button').forEach(b=>{const on=b.dataset.m===REG_MODE;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});
-    $('rgCnt').innerHTML=t?`${t.length}자${t.length>goal?` <b>· 권장 ${goal}자를 넘었어요. 길게 쓴 항목을 직접 줄여 주세요.</b>`:` · 권장 ${goal}자 이내`}`+(all&&!n.sec?' · 개인 기록이 비어 있어요':''):'';
-    $('rgIss').innerHTML=I.length?`<div class="reg-warn">${I.map((i,j)=>`<div>⚠ ${i.msg} <button class="fixb" data-i="${j}">${i.fixL}</button></div>`).join('')}<div class="sm">맞지 않는 기록이 있으면 복사할 수 없어요.</div></div>`:'';
+  const refresh=()=>{const all=REG_MODE==='all',t=personaText(all),I=profIssues().filter(i=>all||i.scope==='pub'),goal=NOTE_GOAL[REG_MODE];
+    out.value=t;out.style.height='auto';out.style.height=Math.min(140,Math.max(56,out.scrollHeight+2))+'px';
+    $('rgCnt').innerHTML=t?`${t.length}자${all?' · 개인 기록 포함':''}${t.length>goal?` <b>· 권장 ${goal}자를 넘었어요. 길게 쓴 항목을 직접 줄여 주세요.</b>`:''}`+(all&&!n.sec?' · 개인 기록이 비어 있어요':''):'';
+    $('rgIss').innerHTML=I.length?`<div class="reg-warn">${I.map((i,j)=>`<div>⚠ ${i.msg} <button class="fixb" data-i="${j}">${i.fixL}</button></div>`).join('')}</div>`:'';
     $('rgIss').querySelectorAll('.fixb').forEach(b=>b.onclick=()=>profSet(I[+b.dataset.i].fix));
-    const c=$('rgCopy');c.textContent=all?'개인 기록 포함 복사':'유저노트 복사';c.disabled=!t||I.length>0;};
-  examCard.querySelectorAll('.note-tabs button').forEach(b=>b.onclick=()=>{REG_MODE=b.dataset.m;refresh();});
-  examCard.querySelectorAll('[data-roll]').forEach(b=>b.onclick=()=>openRoll([b.dataset.roll]));$('rgRoll').onclick=()=>openRoll();
-  const fl=examCard.querySelector('.reg-flash [data-fate]');if(fl)fl.onclick=()=>{closeExam();openFate();};
-  const bindV=(id,key,priv,rer)=>{const el=$(id);if(!el)return;el.addEventListener(el.tagName==='SELECT'||el.type==='checkbox'?'change':'input',()=>{const v=el.type==='checkbox'?el.checked:el.value;
-    if(priv){PROF.priv[key]=v;}else PROF[key]=v;profSave();if(rer)openReg();else refresh();});};
-  bindV('rgName','name');bindV('rgOrigin','origin');bindV('rgAge','age');const chk=(id,key)=>{const el=$(id);if(el)el.onchange=()=>{const p={[key]:el.value};if(key==='race'&&el.value!=='후천 알터')p.origin='';adoptChecked(p,$('rgIss'),()=>openReg());};};chk('rgRace','race');chk('rgGrade','grade');chk('rgRed','redpin');bindV('rgGP','gradePublic');bindV('rgScent','scent');
-  bindV('rgFac','faculty');bindV('rgYear','year');
-  const facSync=none=>{const l=[...examCard.querySelectorAll('.rgF:checked')].map(x=>x.value);if(none&&$('rgNone').checked)examCard.querySelectorAll('.rgF').forEach(x=>x.checked=false);
-    else if(l.length)$('rgNone').checked=false;const L=none&&$('rgNone').checked?[]:l;PROF.factions=L;PROF.faction=$('rgNone').checked?'무소속':L.join(' · ');delete PROF.facLegacy;profSave();refresh();};
-  examCard.querySelectorAll('.rgF').forEach(x=>x.onchange=()=>facSync(false));$('rgNone').onchange=()=>facSync(true);bindV('rgCouncil','council');bindV('rgGift','gift');
-  bindV('rgFate','fate',1);bindV('rgFateVis','fateVis',1);bindV('rgBond','bond',1);bindV('rgSpon','sponsor',1);bindV('rgBg','bg',1);
+    $('rgCopy').disabled=!t||I.length>0;};
   refresh();
-  const copy=()=>{const t=out.value;if(!t)return;const done=ok=>{$('rgMsg').textContent=ok?`복사했어요 ✓ ${t.length}자 · 크랙 유저노트에 붙여넣어 주세요.`:'자동 복사가 막혀 있어요. 위 칸의 글을 길게 눌러 직접 복사해 주세요.';if(!ok){out.focus();out.select();}};
+  $('rgAll').onchange=()=>{REG_MODE=$('rgAll').checked?'all':'pub';refresh();};
+  $('rgRoll').onclick=()=>openRoll();
+  examCard.querySelectorAll('.rc-row').forEach(r=>{const go=()=>openRegEdit(r.dataset.ed);r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};});
+  const gpb=$('rgGiftPick');if(gpb)gpb.onclick=e=>{e.stopPropagation();openGiftPick({faculty:PROF.faculty,back:openReg,done:g=>adoptChecked(g,examCard,ok=>{if(ok)REG_FLASH=`기프트 ‘${g.giftName}’을(를) 적었어요.`;openReg();})});};
+  const fl=examCard.querySelector('.reg-flash [data-fate]');if(fl)fl.onclick=()=>{closeExam();openFate();};
+  $('rgCopy').onclick=()=>{const t=out.value;if(!t)return;const done=ok=>{$('rgMsg').textContent=ok?`복사했어요 ✓ ${t.length}자 · 크랙 유저노트에 붙여넣어 주세요.`:'자동 복사가 막혀 있어요. 위 칸의 글을 길게 눌러 직접 복사해 주세요.';if(!ok){out.focus();out.select();}};
     if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>done(true),()=>done(false));else{try{out.select();done(document.execCommand('copy'));}catch(e){done(false);}}};
-  $('rgCopy').onclick=copy;
   if($('rgUndo'))$('rgUndo').onclick=()=>{PROF=PROF_PREV;PROF_PREV=null;profSave();openReg();};
-  $('rgReset').onclick=()=>{if($('rgReset').dataset.sure){PROF_PREV=JSON.parse(JSON.stringify(PROF));PROF=PROF0();profSave();openReg();}else{$('rgReset').dataset.sure=1;$('rgReset').textContent='한 번 더 누르면 초기화';}};
-  examCard.querySelectorAll('.reg-links button').forEach(b=>b.onclick=()=>{closeExam();({exam:openExam,blood:openBlood,faction:openFaction,redpin:openRedpin})[b.dataset.go]();});}
-
-
+  $('rgReset').onclick=()=>{const b=$('rgReset');if(b.dataset.sure){PROF_PREV=JSON.parse(JSON.stringify(PROF));PROF=PROF0();profSave();openReg();}else{b.dataset.sure=1;b.textContent='한 번 더 누르면 전부 지워요';}};}
+/* one group at a time, on a draft: Save writes once (and can be undone), Cancel leaves the card untouched */
+const ED_KEYS={id:['name','age'],blood:['race','origin','grade','gradePublic','scent'],fac:['faculty','year'],faction:['faction','factions','council'],ability:['giftName','giftEffect','echo','gift'],redpin:['redpin'],priv:['priv']};
+const ED_T={id:'이름·나이',blood:'종족·혈액 등급·향',fac:'학부·학년',faction:'진영',ability:'능력',redpin:'전형',priv:'개인 기록'};
+function openRegEdit(g,D){D=D||JSON.parse(JSON.stringify(PROF));const v=k=>esc(D[k]||''),q=D.priv;
+  const DICE=l=>`<button class="dice" id="edDice" aria-label="${l} 운명에 맡기기"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="7" cy="7" r="1.4" fill="currentColor"/><circle cx="13" cy="13" r="1.4" fill="currentColor"/><circle cx="10" cy="10" r="1.4" fill="currentColor"/></svg>운명에 맡기기</button>`;
+  const link=(id,t)=>`<button class="ed-link" data-go="${id}">${t} ›</button>`;
+  let body='';
+  if(g==='id')body=`<label>이름<input id="e_name" value="${v('name')}" placeholder="직접 입력" maxlength="30"></label><label>나이<input id="e_age" value="${v('age')}" placeholder="실제/외형 · 성인" maxlength="20"></label>`;
+  if(g==='blood')body=`${DICE('종족·등급·향')}<label>종족${sel('e_race',['','인간','프라임','퓨어','선천 알터','후천 알터'],D.race)}</label>
+    ${D.race==='후천 알터'?`<label>원래 종족${sel('e_origin',['','인간','프라임','퓨어'],D.origin)}</label>`:''}
+    <label>혈액 등급<span class="row">${sel('e_grade',['','S','A','B','C','D'],D.grade)}<span class="chk"><input type="checkbox" id="e_gp" ${D.gradePublic?'checked':''}>공개</span></span></label>
+    <label>${isVamp(D.race)?'노트':'일반향'}<input id="e_scent" value="${v('scent')}" placeholder="향 한 가지" maxlength="20"></label>
+    <div class="ed-links">${link('blood','혈액 감정 받기')}</div>`;
+  if(g==='fac')body=`${DICE('학부·학년')}<label>학부·학년<span class="row">${sel('e_faculty',['',...FACS5],D.faculty)}${sel('e_year',['',...YEARS],D.year)}</span></label><div class="ed-links">${link('exam','학부 배정 시험')}</div>`;
+  if(g==='faction')body=`${DICE('진영')}<div class="fa-chk">${FAC_ALL.map(n=>`<label><input type="checkbox" class="e_f" value="${n}" ${(D.factions||[]).includes(n)?'checked':''}>${n}</label>`).join('')}<label><input type="checkbox" id="e_none" ${D.faction==='무소속'?'checked':''}>무소속</label><label><input type="checkbox" id="e_council" ${D.council?'checked':''}>학생회 관심</label></div><div class="ed-links">${link('faction','진영 성향 테스트')}</div>`;
+  if(g==='ability'){const k=abilityKind(D.race),gp=GIFT_POOL.find(x=>x.n===D.giftName);
+    body=`${!k?`<div class="ed-hint">종족에 따라 기프트나 에코가 정해져요. <button class="ed-link" data-to="blood">종족 먼저 정하기 ›</button></div>`:''}
+    ${D.gift&&!D.giftName&&!D.echo?`<div class="ed-hint">예전 기록 ‘${esc(D.gift)}’ — 어느 쪽인가요? <button class="rc-mini" id="e_asG">기프트</button> <button class="rc-mini" id="e_asE">에코</button></div>`:''}
+    ${k!=='echo'?`<div class="ed-sub">기프트 <small>피를 매개로 한 고유 능력</small></div>
+      <label>이름<input id="e_giftName" value="${v('giftName')}" placeholder="미정" maxlength="10"></label>
+      <label>효과와 한계<input id="e_giftEffect" value="${v('giftEffect')}" placeholder="짧게" maxlength="30"></label>${gp?`<div class="ed-hint">${gp.e} · 한계: ${gp.l}</div>`:''}
+      <div class="use-row"><button class="exam-btn sub" id="e_pick">기프트 추천받기</button>${D.giftName?'<button class="exam-btn sub" id="e_clear">기프트 비우기</button>':''}</div>`
+     :`<div class="ed-hint">인간에게는 고유 기프트가 없어요. 에코는 누구나 쓸 수 있는 도구예요.</div>${D.giftName?`<div class="reg-warn">⚠ 기프트 ‘${esc(D.giftName)}’이 남아 있어요. <button class="fixb" id="e_clear">지우기</button></div>`:''}`}
+    <div class="ed-sub">에코 <small>${k==='echo'?'선택':'함께 가진 경우만'}</small></div>
+    <label>에코<input id="e_echo" value="${v('echo')}" placeholder="없음" maxlength="20"></label>
+    <div class="echo-chips">${ECHO_POOL.map(x=>`<button class="rc-mini" data-echo="${x}">${x}</button>`).join('')}</div>`;}
+  if(g==='redpin')body=`<label>전형${sel('e_redpin',['','일반 전형','레드핀 장학생'],D.redpin)}<small class="hint">${isHuman(D.race)&&(D.grade==='A'||D.grade==='S')?'레드핀 신청 자격 있음':'레드핀은 인간 A·S급만'}</small></label><div class="ed-links">${link('redpin','레드핀 상담')}</div>`;
+  if(g==='priv')body=`<label>페이트<input id="p_fate" value="${esc(q.fate)}" placeholder="예: 리온의 블러디 (리온→나)" maxlength="60"></label>
+    <label>페이트 공개${sel('p_fateVis',['','비밀','상대만 앎','공개'],q.fateVis)}</label>
+    <label>블러디드<input id="p_bond" value="${esc(q.bond)}" placeholder="예: 희망 — 리온" maxlength="60"></label>
+    <label>후원 계약${sel('p_sponsor',['','희망하지 않음','희망','이미 계약한 상태로 시작'],q.sponsor)}</label>
+    <label>자유 배경<textarea id="p_bg" maxlength="400" placeholder="짧게">${esc(q.bg)}</textarea></label>
+    <div class="ed-links">${link('fate','운명의 정원')}${link('bond','결속의 정원')}</div>`;
+  examCard.dataset.view='reg-edit';
+  examCard.innerHTML=`<button class="exam-x" aria-label="닫기">×</button><div class="exam-hd">신입생 등록증<b>${ED_T[g]}</b></div>
+   <div class="reg ed">${body}<div id="edHost"></div><div class="use-row"><button class="exam-btn" id="edSave">저장</button><button class="exam-btn sub" id="edNo">취소</button></div></div>`;
+  exBind();examEl.classList.add('on');examCard.scrollTop=0;const $=id=>examCard.querySelector('#'+id),again=()=>openRegEdit(g,D);
+  examCard.querySelectorAll('[id^=e_],[id^=p_]').forEach(el=>{if(el.tagName==='BUTTON')return;const priv=el.id.startsWith('p_'),k=el.id.slice(2);if(k==='none'||k==='council'||k==='gp')return;
+    el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{if(priv)q[k]=el.value;else D[k]=el.value;if(k==='race'){if(D.race!=='후천 알터')D.origin='';again();}if(k==='grade')again();});});
+  if($('e_gp'))$('e_gp').onchange=()=>{D.gradePublic=$('e_gp').checked;};
+  if(g==='faction'){const sync=none=>{const l=[...examCard.querySelectorAll('.e_f:checked')].map(x=>x.value);if(none&&$('e_none').checked)examCard.querySelectorAll('.e_f').forEach(x=>x.checked=false);else if(l.length)$('e_none').checked=false;
+      D.factions=$('e_none').checked?[]:l;D.faction=$('e_none').checked?'무소속':D.factions.join(' · ');};
+    examCard.querySelectorAll('.e_f').forEach(x=>x.onchange=()=>sync(false));$('e_none').onchange=()=>sync(true);$('e_council').onchange=()=>{D.council=$('e_council').checked;};}
+  const dice=$('edDice');if(dice)dice.onclick=()=>{if(g==='blood'){const b=rollBlood();if(b.R.ko!==D.race)D.origin='';D.race=b.R.ko;D.grade=b.Gd[0];D.scent=b.n;}
+    if(g==='fac'){D.faculty=pick(FACS5);D.year=pick(YEARS);}if(g==='faction'){const f=pick(FAC_RAND);D.faction=f;D.factions=f==='무소속'?[]:[f];}sfxStamp();again();};
+  if($('e_pick'))$('e_pick').onclick=()=>openGiftPick({faculty:D.faculty,back:again,useLabel:'로 고르기',done:x=>{D.giftName=x.giftName;D.giftEffect=x.giftEffect;again();}});
+  if($('e_clear'))$('e_clear').onclick=()=>{D.giftName='';D.giftEffect='';again();};
+  if($('e_asG'))$('e_asG').onclick=()=>{D.giftName=D.gift;D.giftEffect='';D.gift='';again();};
+  if($('e_asE'))$('e_asE').onclick=()=>{D.echo=D.gift;D.gift='';again();};
+  examCard.querySelectorAll('[data-echo]').forEach(b=>b.onclick=()=>{D.echo=b.dataset.echo;$('e_echo').value=D.echo;});
+  examCard.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>openRegEdit(b.dataset.to));
+  examCard.querySelectorAll('.ed-link[data-go]').forEach(b=>b.onclick=()=>{closeExam();({blood:openBlood,exam:openExam,faction:openFaction,redpin:openRedpin,fate:openFate,bond:openBond})[b.dataset.go]();});
+  $('edNo').onclick=openReg;
+  $('edSave').onclick=()=>{const p={};ED_KEYS[g].forEach(k=>{p[k]=k==='priv'?{...q}:k==='factions'?(D.factions||[]).slice():D[k];});
+    const same=ED_KEYS[g].every(k=>JSON.stringify(p[k])===JSON.stringify(k==='priv'?PROF.priv:PROF[k]));if(same)return openReg();
+    adoptChecked(p,$('edHost'),ok=>{if(ok)openReg();});};}
+/* ===== V3.4 · gift suggestions for player characters (none of these belong to the cast) ===== */
+const GIFT_POOL=[
+ {n:'잔향',c:'탐색',e:'만진 물체에 남은 최근 소리를 희미하게 듣는다',l:'몇 분 전의 소리까지만',s:'물체의 최근 소리 듣기'},
+ {n:'감진',c:'탐색',e:'손바닥을 댄 바닥의 진동을 느낀다',l:'닿아 있는 동안, 가까운 범위만',s:'바닥 진동 감지,접촉 중'},
+ {n:'맥향',c:'탐색',e:'자신의 피가 묻은 물체가 있는 방향을 느낀다',l:'가까운 거리만',s:'내 피 묻은 물체 방향 감지'},
+ {n:'반향',c:'탐색',e:'손뼉 소리의 메아리로 주변 공간의 윤곽을 그린다',l:'소리가 닿는 범위만',s:'메아리로 공간 파악'},
+ {n:'굴광',c:'전술',e:'몸 주변의 빛을 굴절시켜 윤곽을 흐린다',l:'완전한 투명화는 불가',s:'윤곽 흐림,완전투명X'},
+ {n:'침묵',c:'전술',e:'주변의 작은 소리를 약하게 만든다',l:'완전 차단 불가, 좁은 범위',s:'주변 소음 약화,완전차단X'},
+ {n:'균형',c:'전술',e:'발밑이 흔들려도 몸의 중심을 잃지 않는다',l:'자기 몸에만',s:'자기 균형 유지'},
+ {n:'점착',c:'기술',e:'손에 닿은 표면의 접착력을 잠시 높인다',l:'작은 접촉면만',s:'표면 접착 강화,소면적'},
+ {n:'경량',c:'기술',e:'만진 물체의 체감 무게를 잠시 줄인다',l:'작은 무생물만',s:'물체 경량화,소형 무생물'},
+ {n:'진정',c:'기술',e:'닿은 무생물의 진동을 잦아들게 한다',l:'생물과 감정에는 듣지 않음',s:'무생물 진동 억제'},
+ {n:'잠금',c:'기술',e:'닿은 자물쇠를 잠시 더 단단히 잠근다',l:'여는 데는 쓸 수 없음',s:'자물쇠 강화,열기X'},
+ {n:'잉흔',c:'예술',e:'피를 묻힌 무생물에 숨은 표식을 남긴다',l:'짧은 시간만 남는다',s:'숨은 혈흔 표식,단시간'},
+ {n:'직조',c:'예술',e:'닿은 천의 결과 무늬를 잠시 바꾼다',l:'이미 있는 천만',s:'천의 결 바꾸기,일시'},
+ {n:'투영',c:'예술',e:'피 한 방울로 손바닥 위에 작은 그림자 형상을 띄운다',l:'실체가 없다',s:'손 위 그림자 형상,실체X'},
+ {n:'염색',c:'예술',e:'닿은 물체의 색을 잠시 바꾼다',l:'손바닥 크기, 반나절',s:'물체 색 변경,일시'},
+ {n:'보존',c:'과학',e:'닿은 식재료가 상하는 속도를 늦춘다',l:'생물·영구 효과 불가',s:'식재료 변질 지연'},
+ {n:'분별',c:'과학',e:'섞인 액체가 몇 가지 성분인지 가려낸다',l:'성분 이름은 모른다',s:'액체 성분 수 판별'},
+ {n:'측량',c:'과학',e:'눈으로 본 거리와 크기를 정확히 잰다',l:'시야 안에서만',s:'거리·크기 정확 측정'},
+ {n:'명기',c:'교섭',e:'한 번 들은 이름과 목소리를 오래 기억한다',l:'얼굴과 글은 해당 없음',s:'들은 이름·목소리 기억'},
+ {n:'공명',c:'교섭',e:'목소리를 멀리까지 또렷하게 전한다',l:'커질 뿐, 설득력은 그대로',s:'목소리 전달 강화'},
+ {n:'정돈',c:'교섭',e:'닿은 서류나 물건 더미를 순서대로 가지런히 한다',l:'작은 더미만',s:'물건 더미 정렬'},
+ {n:'수막',c:'생활',e:'피를 매개로 얇은 물막을 만든다',l:'소량, 짧은 시간',s:'얇은 물막,소량'},
+ {n:'응집',c:'생활',e:'흩어진 작은 조각들을 한데 끌어모은다',l:'손 닿는 범위, 소량',s:'작은 조각 모으기'},
+ {n:'활착',c:'생활',e:'시든 식물의 줄기를 잠시 곧게 세운다',l:'식물만, 잠깐',s:'시든 식물 일시 회복'},
+ {n:'각시',c:'생활',e:'지금이 몇 시 몇 분인지 몸으로 안다',l:'날짜는 모른다',s:'정확한 시간 감각'}];
+const ECHO_POOL=['진동 감쇄 장갑','야광 표식 펜','미세 열 감지 브로치','소리 기록 단추','방향 감지 반지','습도 측정 회중시계'];
+const FAC_CAT={예술학부:'예술',정치학부:'교섭',과학학부:'과학',기술학부:'기술',전술학부:'전술'};
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+let GP_SEEN=new Set();
+function giftThree(faculty){let pool=GIFT_POOL.filter(g=>!GP_SEEN.has(g.n));if(pool.length<3){GP_SEEN=new Set();pool=GIFT_POOL.slice();}
+  const out=[],want=FAC_CAT[faculty];if(want){const c=shuffle(pool.filter(g=>g.c===want))[0];if(c)out.push(c);}
+  for(const g of shuffle(pool)){if(out.length>=3)break;if(!out.includes(g)&&!out.some(o=>o.c===g.c))out.push(g);}
+  for(const g of shuffle(pool)){if(out.length>=3)break;if(!out.includes(g))out.push(g);}
+  out.forEach(g=>GP_SEEN.add(g.n));return out;}
+/* ctx: {faculty, note, useLabel, done(gift), back()} — picking a card only previews; the button saves */
+function openGiftPick(ctx,cards,sel){cards=cards||giftThree(ctx.faculty);
+  ovShow('Gifts','기프트 추천',`${exWho({...SILAS,ko:'피가 하는 일은 사람마다 달라. 셋 골라 봤어. 끌리는 게 있으면 말해.',en:''})}
+   ${ctx.note?`<div class="next">${ctx.note}</div>`:''}
+   <div class="gf-cards">${cards.map((g,i)=>`<button class="gf ${sel===i?'on':''}" data-i="${i}" aria-pressed="${sel===i}"><span class="gf-c">${g.c}</span><b>${g.n}</b><span class="gf-e">${g.e}</span><small>한계 · ${g.l}</small></button>`).join('')}</div>
+   <div class="use-row"><button class="exam-btn" id="gfUse" ${sel==null?'disabled':''}>${sel==null?'카드를 골라 주세요':`‘${cards[sel].n}’${ctx.useLabel||'로 정하기'}`}</button></div>
+   <div class="gf-more"><button id="gfNext">다른 능력 보기</button><button id="gfRand">하나 랜덤</button><button id="gfOwn">직접 만들기</button><button id="gfLater">나중에</button></div>
+   <div class="gf-own reg" id="gfOwnBox" hidden><label>이름<input id="gfN" maxlength="10" placeholder="두 글자 이름"></label><label>효과와 한계<input id="gfE" maxlength="30" placeholder="짧게 · 예: 윤곽 흐림, 완전 투명 불가"></label><button class="exam-btn" id="gfOwnUse">이 기프트로 정하기</button></div>`);
+  const $=id=>examCard.querySelector('#'+id);
+  examCard.querySelectorAll('.gf').forEach(b=>b.onclick=()=>openGiftPick(ctx,cards,+b.dataset.i));
+  $('gfUse').onclick=()=>{if(sel!=null)ctx.done({giftName:cards[sel].n,giftEffect:cards[sel].s});};
+  $('gfNext').onclick=()=>openGiftPick(ctx);$('gfRand').onclick=()=>{const c=giftThree(ctx.faculty);openGiftPick(ctx,c,Math.random()*c.length|0);};
+  $('gfOwn').onclick=()=>{$('gfOwnBox').hidden=false;$('gfN').focus();};$('gfLater').onclick=()=>ctx.back();
+  $('gfOwnUse').onclick=()=>{const n=$('gfN').value.trim();if(!n){$('gfN').focus();return;}ctx.done({giftName:n,giftEffect:$('gfE').value.trim()});};}
 /* ===== V3.3 · 운명에 맡기기 — random registration, previewed before anything is written ===== */
 const FAC_RAND=['순혈파','개방파','독립파','무소속'];   /* factions confirmed for play + unaffiliated; council is never drawn */
 const FACS5=['예술학부','정치학부','과학학부','기술학부','전술학부'],YEARS=['1학년','2학년','3학년','4학년'];
@@ -3116,16 +3294,19 @@ function rollDraft(groups,fill){const P=PROF,D={},empty=k=>!P[k];
   if(groups.includes('blood')){const b=rollBlood();if(!fill||empty('race')){D.race=b.R.ko;if(D.race!==P.race)D.origin='';}if(!fill||empty('grade'))D.grade=b.Gd[0];if(!fill||empty('scent'))D.scent=b.n;}
   if(groups.includes('fac')){if(!fill||empty('faculty'))D.faculty=pick(FACS5);if(!fill||empty('year'))D.year=pick(YEARS);}
   if(groups.includes('faction')&&(!fill||(!P.faction&&!(P.factions||[]).length))){const f=pick(FAC_RAND);D.faction=f;D.factions=f==='무소속'?[]:[f];}
+  if(groups.includes('ability')){const r=D.race!==undefined?D.race:P.race,has=P.giftName||P.gift||P.echo;
+    if(r&&!isHuman(r)&&(!fill||!has)){if(isAlter(r)&&Math.random()<.25){D.giftName='';D.giftEffect='';}else{const g=pick(GIFT_POOL);D.giftName=g.n;D.giftEffect=g.s;}}}
   return D;}
-function openRoll(groups,fill){groups=groups||['blood','fac','faction'];
-  const has={blood:PROF.race||PROF.grade||PROF.scent,fac:PROF.faculty||PROF.year,faction:PROF.faction||(PROF.factions||[]).length};
+function openRoll(groups,fill){groups=groups||['blood','fac','faction','ability'];
+  const has={blood:PROF.race||PROF.grade||PROF.scent,fac:PROF.faculty||PROF.year,faction:PROF.faction||(PROF.factions||[]).length,ability:PROF.giftName||PROF.gift||PROF.echo};
   if(fill===undefined&&groups.length>1&&groups.some(g=>has[g])){
-    ovShow('Leave it to Fate','운명에 맡기기',`<div class="exam-narr"><b>어디까지 운명에 맡길까요?</b>이름과 관계, 개인 기록은 그대로예요.</div>
+    ovShow('Leave it to Fate','운명에 맡기기',`<div class="exam-narr"><b>어디까지 운명에 맡길까요?</b>이름과 관계, 개인 기록, 에코는 그대로예요.</div>
      <div class="rp-c"><button class="exam-op go" id="rlFill">빈칸만 채우기</button><button class="exam-op" id="rlAll">전부 다시 뽑기</button><button class="exam-op" id="rlNo">취소</button></div>`);
     examCard.querySelector('#rlFill').onclick=()=>openRoll(groups,true);examCard.querySelector('#rlAll').onclick=()=>openRoll(groups,false);examCard.querySelector('#rlNo').onclick=openReg;return;}
   const D=rollDraft(groups,!!fill),race=D.race!==undefined?D.race:PROF.race,rows=[];
   const row=(l,k,v)=>{if(D[k]===undefined)return;const old=k==='faction'?(PROF.faction||''):PROF[k];rows.push([l,v||D[k],old&&old!==D[k]?old:'']);};
   row('종족','race');row('혈액 등급','grade',D.grade&&D.grade+'급');row(isVamp(race)?'노트':'일반향','scent');row('학부','faculty');row('학년','year');row('진영','faction');
+  if(D.giftName!==undefined)rows.push(['기프트',D.giftName?`${D.giftName} · ${(GIFT_POOL.find(g=>g.n===D.giftName)||{}).e||D.giftEffect}`:'아직 발현하지 않음',PROF.giftName&&PROF.giftName!==D.giftName?PROF.giftName:'']);
   if(!rows.length){ovShow('Leave it to Fate','운명에 맡기기',`<div class="exam-narr"><b>채울 빈칸이 없어요.</b></div><div class="use-row"><button class="exam-btn" id="rlAll">전부 다시 뽑기</button><button class="exam-btn sub" id="rlNo">돌아가기</button></div>`);
     examCard.querySelector('#rlAll').onclick=()=>openRoll(groups,false);examCard.querySelector('#rlNo').onclick=openReg;return;}
   const notes=[];if(race==='후천 알터'&&D.race)notes.push('원래 종족은 등록증에서 직접 골라 주세요.');
@@ -3146,7 +3327,7 @@ function openRedpin(){closeSlip();closeVN();const ok=redpinOK(),unknown=!PROF.ra
    ${unknown?'<div class="use-row"><button class="exam-btn" id="rpBlood">혈액 감정 받기</button><button class="exam-btn sub" id="rpReg">등록증에서 직접 설정</button></div>':''}
    <div class="rp-k"><div><b>지원</b>학비 · 기숙사 · 생활비</div><div><b>조건</b>정기 채혈 · 학업 · 품행</div></div>
    <div class="rp-n">직접 흡혈은 언제나 <b>별도 동의</b>예요.<br>고른 전형은 등록증에 기록돼요.</div>
-   <div class="rp-c"><button class="exam-op go" id="rpYes" ${ok?'':'disabled'}>레드핀으로 신청</button><button class="exam-op" id="rpNo">일반 전형으로</button><button class="exam-op" id="rpLater">나중에</button></div>
+   <div class="ans-h">당신의 선택</div><div class="rp-c"><button class="exam-op ans" id="rpYes" ${ok?'':'disabled'}>레드핀으로 신청</button><button class="exam-op ans" id="rpNo">일반 전형으로</button><button class="exam-op ans" id="rpLater">나중에</button></div>
    <div class="use-row"><button class="exam-btn sub" id="rpDoc">레드핀 · 후원 안내 읽기</button></div>`);
   const $=id=>examCard.querySelector('#'+id);
   if($('rpBlood'))$('rpBlood').onclick=()=>{closeExam();openBlood();};if($('rpReg'))$('rpReg').onclick=()=>openReg();
@@ -3159,7 +3340,7 @@ function rpDone(red){if(red)setTimeout(sfxStamp,250);ovShow('Redpin Scholarship'
   examCard.querySelector('#rpCard').onclick=()=>openReg();
   examCard.querySelector('#rpSp').onclick=()=>{ovShow('Patronage','후원 계약',`${exWho({who:'viola',name:'비올라 에델하르트',tag:'정치학부 2학년',ko:'명문가와 따로 맺는 계약이에요. 혜택을 받고, 혈액 우선권을 주죠. 소유도 연애도 아니고, 해지할 수 있어요.',en:''})}
      <div class="rp-n">계약 상대는 정해지지 않아요. 희망 여부만 개인 기록에 남아요.</div>
-     <div class="rp-c"><button class="exam-op" data-s="희망">희망한다</button><button class="exam-op" data-s="희망하지 않음">희망하지 않는다</button><button class="exam-op" data-s="">아직 모르겠다</button></div>
+     <div class="ans-h">당신의 선택</div><div class="rp-c"><button class="exam-op ans" data-s="희망">희망한다</button><button class="exam-op ans" data-s="희망하지 않음">희망하지 않는다</button><button class="exam-op ans" data-s="">아직 모르겠다</button></div>
      <div class="use-row"><button class="exam-btn sub" id="rpDoc">후원 계약 자세히 읽기</button></div>`);
     examCard.querySelector('#rpDoc').onclick=()=>openChapter('academy','f-6',backTo(()=>rpDone(red)));
     examCard.querySelectorAll('.rp-c button').forEach(b=>b.onclick=()=>{profSet({priv:{sponsor:b.dataset.s}},true);openReg();});};}
@@ -3172,7 +3353,7 @@ function openFaction(){closeSlip();closeVN();FA=[];
   examCard.querySelector('#faFate').onclick=()=>{const k=pick(['P','O','I','']);FA=Array(FQ.length).fill(k);faRes();};}
 function faQ(i){const q=FQ[i],c=VN_FULL[q.who]||[q.who,''],ops=q.ops.filter(o=>o[0]).sort(()=>Math.random()-.5).concat(q.ops.filter(o=>!o[0]));
   ovShow('Factions of the Isle','진영 성향 알아보기',`<div class="exam-prog">${FQ.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><div class="exam-no">${i+1} / ${FQ.length}</div><div class="exam-sit">${q.sit}</div>
-   ${exWho({who:q.who,name:c[0],tag:c[1],ko:q.ko,en:''})}${ops.map(o=>`<button class="exam-op" data-k="${o[0]}"${o[2]?` data-r="${esc(o[2])}"`:''}>${o[1]}</button>`).join('')}`);
+   ${exWho({who:q.who,name:c[0],tag:c[1],ko:q.ko,en:''})}<div class="ans-h">당신의 선택</div>${ops.map(o=>`<button class="exam-op ans" data-k="${o[0]}"${o[2]?` data-r="${esc(o[2])}"`:''}>${o[1]}</button>`).join('')}`);
   examCard.querySelectorAll('.exam-op').forEach(b=>b.onclick=()=>{if(examCard.dataset.busy)return;examCard.dataset.busy=1;b.classList.add('pick');FA[i]=b.dataset.k;const t=OVT,r=quip(b);
     setTimeout(()=>{delete examCard.dataset.busy;if(t!==OVT)return;i+1<FQ.length?faQ(i+1):faRes();},r?1250:300);});}
 const FKW2={P:['혈통','명문가','전통'],O:['외교','사교','공존'],R:['자본','기술','인간의 권익'],I:['정보','거래','자유']};
