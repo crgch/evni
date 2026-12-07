@@ -936,6 +936,14 @@ mark.kr{background:linear-gradient(transparent 60%,rgba(190,120,60,.3) 60%);colo
 .sh-more{min-height:42px;background:none;border:.5px dashed rgba(212,80,63,.45);color:#f0c27a;font-family:var(--ui);font-size:13px;cursor:pointer}
 .sh-miss{font-family:var(--ui);font-size:14px;color:#f0c27a;text-align:center;padding:14px 6px}.sh-miss small{display:block;color:#8f7b66;font-size:12px;margin-top:4px}
 .door.pick .slab{box-shadow:0 0 0 2px #e0604e,0 0 18px rgba(224,96,78,.55)}
+
+/* ===== V3.1 · sound toggle ===== */
+.sfxb{top:max(56px,calc(env(safe-area-inset-top) + 46px));width:30px;height:30px;right:18px;position:fixed}
+.sfxb svg{display:block}
+.sfxb::after{content:"";position:absolute;left:22%;right:22%;top:50%;height:1px;background:currentColor;transform:rotate(-35deg);opacity:.8}
+.sfxb.on::after{display:none}
+body.inbook .sfxb{display:none}
+body[data-zone=isle] .sfxb{background:rgba(20,10,10,.6);border-color:rgba(190,50,40,.5);color:#dccbb0}
 </style>
 </head>
 <body>
@@ -1958,9 +1966,9 @@ mark.kr{background:linear-gradient(transparent 60%,rgba(190,120,60,.3) 60%);colo
 
 <div class="hint" id="hint">책 오른쪽을 누르면 다음 장 · 왼쪽은 이전 장</div>
 <button id="musF" class="mus musf" aria-label="음악 켜기/끄기">♪</button>
+<button id="sfxB" class="musf sfxb" aria-label="효과음 켜기/끄기" aria-pressed="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5c1.2 1 1.8 2.2 1.8 3.5s-.6 2.5-1.8 3.5M18.5 6c2 1.6 3 3.6 3 6s-1 4.4-3 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
 <audio id="bgm" loop preload="none">
   <source src="audio/theme.mp3" type="audio/mpeg">
-  <source src="https://cdn1.suno.ai/74558126-f6d2-4e3e-8d5a-a3051dc59747.mp3" type="audio/mpeg">
 </audio>
 <nav class="nav">
   <button id="home" aria-label="서가로">⌂</button>
@@ -2200,7 +2208,7 @@ function updateUI(){
 }
 function checkMore(pg){const s=pg&&pg.querySelector('.scroll');if(!s)return;pg.classList.toggle('more',s.scrollHeight-s.scrollTop-s.clientHeight>6);}
 function flip(dir,fast){
-  if(dir>0&&cur>=N-1||dir<0&&cur<=0)return false;
+  if(dir>0&&cur>=N-1||dir<0&&cur<=0)return false;sfxPage();
   const p=dir>0?pages[cur]:pages[cur-1];
   p.classList.remove('gone');p.style.zIndex=zTurn(pages.indexOf(p));p.classList.toggle('fast',!!fast);p.classList.add('turning');
   [pages[cur+dir],pages[cur+dir+1]].forEach(q=>q&&q.classList.remove('gone'));
@@ -2213,7 +2221,7 @@ function go(dir){if(busy)return;busy=true;closeSlip();if(flip(dir))setTimeout(()
 /* far jumps: one continuous riffle — slow start, fast middle, gentle landing.
    Each visible flip may carry several pages underneath it, so even 100 pages
    riffle in about a second and a half without a cut. */
-function flipTo(nx,dur){
+function flipTo(nx,dur){sfxPage();
   const dir=nx>cur?1:-1,from=cur;
   if(dir>0){
     const p=pages[from],mid=pages.slice(from+1,nx);
@@ -2384,7 +2392,7 @@ const SC={map:document.getElementById('sMap'),acad:document.getElementById('sAca
 let scene='map';
 function showScene(n){Object.entries(SC).forEach(([k,el])=>el.classList.toggle('on',k===n));scene=n;document.body.dataset.zone=(n==='acad')?'isle':'';
   document.body.classList.toggle('gn',n==='acad'||n==='lib');document.querySelectorAll('#gnav button').forEach(b=>b.classList.toggle('on',b.dataset.g===n));
-  document.body.classList.toggle('inbook',!n);const mf=document.getElementById('musF');if(mf)mf.classList.toggle('dark',n==='lib');
+  document.body.classList.toggle('inbook',!n);const mf=document.getElementById('musF');if(mf)mf.classList.toggle('dark',n==='lib');const sb=document.getElementById('sfxB');if(sb)sb.classList.toggle('dark',n==='lib');
   if(n==='map')startGlobe();else stopGlobe();
   if(n==='acad'&&window.DIO)DIO.intro();
   if(n==='lib')document.querySelectorAll('.spine.ev').forEach(s=>s.classList.remove('out'));}
@@ -2495,7 +2503,7 @@ gc.addEventListener('pointercancel',()=>{drag=null;});
 document.getElementById('goIsle').onclick=enterIsle;
 document.getElementById('goCast').onclick=()=>openPerson(null,{scene:'map'});
 
-function enterIsle(){if(entering)return;entering=true;musEnter();
+function enterIsle(){if(entering)return;entering=true;musEnter();sfxWhoosh();
   const a0=lat0,b0=((lon0+540)%360)-180,a1=ISLE[0],b1=ISLE[1]-3,T=750,t0=performance.now();
   let db=b1-b0;if(db>180)db-=360;if(db<-180)db+=360;
   (function step(){const k=Math.min(1,(performance.now()-t0)/T),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;lat0=a0+(a1-a0)*e;lon0=b0+db*e;
@@ -2526,7 +2534,7 @@ const PLACE_TAG={main:'학부 · 진영',medical:'혈액 · 레드핀',dorm:'노
   if(p[3]==='lib'){b.className='lib';b.innerHTML=`${p[0]}<small>${p[1]}</small><em>아카이브 열람 — 이 섬의 모든 기록</em>`;b.onclick=()=>showScene('lib');}
   else{b.innerHTML=`${p[0]}<small>${PLACE_TAG[(PLACE_NOTE[p[0]]||{}).id]||p[1]}</small>`;b.onclick=()=>showInfo(p[0],p[1],p[2]);}
   menu.append(b);});}
-function showInfo(k,e,d){document.getElementById('slipK').textContent=k;document.getElementById('slipE').textContent=e;
+function showInfo(k,e,d){sfxChime();document.getElementById('slipK').textContent=k;document.getElementById('slipE').textContent=e;
   const sd=document.getElementById('slipD'),n=PLACE_NOTE[k];sd.textContent=d;
   if(n){
     (PLACE_CTA[n.id]||[]).slice().reverse().forEach((c,i,arr)=>{const xb=document.createElement('button');xb.className='cta'+(i<arr.length-1?' sub':'');xb.innerHTML=`${c[0]}<small>${c[1]}</small>`;xb.onclick=ev=>{ev.stopPropagation();closeSlip();c[2]();};sd.prepend(xb);});
@@ -2578,7 +2586,7 @@ function exResult(){const sc={A:0,P:0,S:0,T:0,X:0};exAns.forEach(k=>{if(k)sc[k]+
   examCard.querySelector('#exUse').onclick=e=>{profSet({faculty:f.ko});e.target.textContent='반영했어요 ✓';e.target.disabled=true;};
   examCard.querySelector('#exRead').onclick=()=>openAnchor('academy','faculties',exAgain(exResult));
   bindFaces(examCard,exAgain(exResult));
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{const r=examCard.querySelector('.exam-res');if(r)r.classList.add('in');}));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const r=examCard.querySelector('.exam-res');if(r)r.classList.add('in');}));setTimeout(sfxStamp,180);
   examCard.querySelector('#exAgain').onclick=()=>{exAns=[];exQ(0);};examCard.querySelector('#exBack').onclick=closeExam;}
 /* ---------- 의료동 · random blood draw ---------- */
 const RACES=[
@@ -2613,12 +2621,12 @@ function bdDraw(){const R=pickW(RACES,x=>x.w),Gd=pickW(GRADES,x=>x[1]),N=[pick(N
     <div class="bd-status" id="bdSt">혈액 채취 중</div></div>`);
   const st=examCard.querySelector('.bd-stage');requestAnimationFrame(()=>requestAnimationFrame(()=>st.classList.add('run')));
   const spin=(id,pool,ms,final,done)=>{const el=examCard.querySelector('#'+id);let t0=performance.now();(function f(){if(!el.isConnected)return;
-      if(performance.now()-t0<ms){el.textContent=pick(pool);el.classList.add('spin');setTimeout(f,70);}else{el.textContent=final;el.classList.remove('spin');el.classList.add('hit');done&&done();}})();};
+      if(performance.now()-t0<ms){el.textContent=pick(pool);el.classList.add('spin');sfxReel();setTimeout(f,70);}else{el.textContent=final;el.classList.remove('spin');el.classList.add('hit');sfxTap();done&&done();}})();};
   const S=examCard.querySelector('#bdSt');
   setTimeout(()=>{if(!S.isConnected)return;S.textContent='혈원 분석 중';
     spin('rR',RACES.map(r=>r.ko),900,R.ko,()=>spin('rG',GRADES.map(g=>g[0]),900,Gd[0],()=>spin('rN',NOTE_TOP.concat(NOTE_BASE),900,N[0],()=>{S.textContent='감정 완료';setTimeout(()=>{if(S.isConnected)bdResult(R,Gd,N);},900);})));},2600);}
 let LAST_BD=null;
-function bdResult(R,Gd,N){LAST_BD=[R,Gd,N];const g=Gd[0],red=R.k==='human'&&(g==='S'||g==='A'),sr=SILAS_R[g],vamp=R.k==='prime'||R.k==='pure';LAST_BLOOD={race:R.k,raceKo:R.ko,grade:g,scent:N[0],scentKind:vamp?'노트':'일반향'};
+function bdResult(R,Gd,N){LAST_BD=[R,Gd,N];setTimeout(sfxStamp,120);const g=Gd[0],red=R.k==='human'&&(g==='S'||g==='A'),sr=SILAS_R[g],vamp=R.k==='prime'||R.k==='pure';LAST_BLOOD={race:R.k,raceKo:R.ko,grade:g,scent:N[0],scentKind:vamp?'노트':'일반향'};
   const used=PROF.race===R.ko&&PROF.grade===g&&PROF.scent===N[0];
   bdShow(`<div class="exam-res bd-res in"><div class="lead">혈액 감정서</div>
     <div class="bd-sheet"><div class="bd-row"><b>종족</b><span>${R.ko}</span></div>
@@ -2644,8 +2652,9 @@ vnEl.addEventListener('click',e=>e.stopPropagation());vnEl.querySelector('.vn-x'
 let vnTyping=0;
 function closeVN(){vnEl.classList.remove('on');clearInterval(vnTyping);clearTimeout(knockTimer);}
 function vnShow(html,mode){vnEl.dataset.mode=mode||'';vnBody.innerHTML=html;vnBody.scrollTop=0;vnBody.classList.remove('fade');void vnBody.offsetWidth;vnBody.classList.add('fade');vnEl.classList.add('on');}
-function vnType(el,text,done){clearInterval(vnTyping);let i=0;el.textContent='';const box=el.closest('.vn-box')||el.parentElement,skip=()=>{i=text.length;};box.onclick=skip;
-  vnTyping=setInterval(()=>{i=Math.min(text.length,i+2);el.textContent=text.slice(0,i);if(i>=text.length){clearInterval(vnTyping);box.onclick=null;done&&done();}},26);}
+function vnType(el,text,done){clearInterval(vnTyping);let i=0,n=0;el.textContent='';const box=el.closest('.vn-box')||el.parentElement,skip=()=>{i=text.length;};box.onclick=skip;
+  let h=0;for(const c of text)h=(h*31+c.charCodeAt(0))%997;const voice=520+h%5*70;   /* each line gets its own pitch */
+  vnTyping=setInterval(()=>{const j=Math.min(text.length,i+2);if(j<text.length&&++n%3===0&&/\S/.test(text.slice(i,j))&&vnEl.classList.contains('on'))sfxType(voice);i=j;el.textContent=text.slice(0,i);if(i>=text.length){clearInterval(vnTyping);box.onclick=null;done&&done();}},26);}
 const bust=k=>IMAGES['bust_'+k]||'';
 /* --- dormitory --- */
 const knockN={};
@@ -2674,7 +2683,7 @@ function knockOpen(k){const r=knockPick(k),f=VN_FULL[k],T=r.t||(r.note?'note':r.
 /* --- lounge --- */
 const LG={sp:'rosaline',tg:null,open:true,spOpen:false,flt:'all',seen:{},scroll:0};
 const STAFF=['helena','maya','adrian','silas'];
-function openLounge(o){closeSlip();closeExam();if(o===true){}else{LG.tg=(o&&o.tg)||null;LG.open=!LG.tg;LG.spOpen=false;if(LG.tg&&!LOUNGE.some(([k])=>k===LG.sp))LG.sp=LOUNGE[0][0];}loungeView(o===true);}
+function openLounge(o){closeSlip();closeExam();if(o===true){}else{sfxBell();LG.tg=(o&&o.tg)||null;LG.open=!LG.tg;LG.spOpen=false;if(LG.tg&&!LOUNGE.some(([k])=>k===LG.sp))LG.sp=LOUNGE[0][0];}loungeView(o===true);}
 function gossip(sp,tg){return (GOSSIP[sp]&&GOSSIP[sp][tg])||'…그 사람 얘기는 나도 잘 몰라.';}
 function loungeView(keepScroll){const sc=keepScroll?LG.scroll:0,sp=LG.sp,tg=LG.tg,f=VN_FULL[sp];
   const spots=Object.fromEntries(LOUNGE),text=tg?gossip(sp,tg):GREET[sp],key=sp+'>'+(tg||'');
@@ -2709,10 +2718,60 @@ function thock(t,f=170,dur=.1,vol=.55){const a=ac();if(!a)return;const o=a.creat
   g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.03);
   const n=a.createBufferSource(),bf=a.createBuffer(1,a.sampleRate*.05|0,a.sampleRate),d=bf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
   n.buffer=bf;const fl=a.createBiquadFilter();fl.type='bandpass';fl.frequency.value=f*7;fl.Q.value=1.4;const g2=a.createGain();g2.gain.value=vol*.8;n.connect(fl).connect(g2).connect(a.destination);n.start(t);}
-function sfxKnock(){const a=ac();if(!a)return;const t=a.currentTime+.02;thock(t,175);thock(t+.3,165);}
-function sfxHit(){const a=ac();if(!a)return;thock(a.currentTime+.01,95,.18,.75);}
-function sfxClash(){const a=ac();if(!a)return;const t=a.currentTime+.01;[1250,1710].forEach(f=>{const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.4);});thock(t,320,.06,.4);}
+function sfxKnock(){if(!sfxWant)return;const a=ac();if(!a)return;const t=a.currentTime+.02;thock(t,175);thock(t+.3,165);}
+function sfxHit(){if(!sfxWant)return;const a=ac();if(!a)return;thock(a.currentTime+.01,95,.18,.75);}
+function sfxClash(){if(!sfxWant)return;const a=ac();if(!a)return;const t=a.currentTime+.01;[1250,1710].forEach(f=>{const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.4);});thock(t,320,.06,.4);}
 
+
+/* ---------- V3.1 · sound effects (synthesised, no files) ---------- */
+let sfxWant=true;try{sfxWant=localStorage.getItem('evn-sfx')!=='off';}catch(e){}
+let SFXG=null;
+function sfxA(){if(!sfxWant)return null;const a=ac();if(!a)return null;if(!SFXG){SFXG=a.createGain();SFXG.gain.value=.6;SFXG.connect(a.destination);}return a;}
+function sTone(a,t,f,dur,vol,type,f2){const o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(SFXG);o.start(t);o.stop(t+dur+.03);}
+const NBUF={};
+function sNoise(a,t,dur,vol,freq,q,type,f2){const len=Math.max(64,a.sampleRate*dur|0);let bf=NBUF[len];if(!bf){bf=a.createBuffer(1,len,a.sampleRate);const d=bf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;NBUF[len]=bf;}
+  const n=a.createBufferSource();n.buffer=bf;const fl=a.createBiquadFilter();fl.type=type||'bandpass';fl.frequency.setValueAtTime(freq,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+dur);fl.Q.value=q||1;
+  const g=a.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+dur);n.connect(fl).connect(g).connect(SFXG);n.start(t);n.stop(t+dur+.02);}
+/* soft wooden tick — ordinary buttons */
+function sfxTap(){const a=sfxA();if(!a)return;const t=a.currentTime+.005;sTone(a,t,880,.05,.09,'triangle',560);sNoise(a,t,.03,.05,3200,2);}
+/* quill on paper — choosing an answer or a person */
+function sfxPick(){const a=sfxA();if(!a)return;const t=a.currentTime+.005;sNoise(a,t,.09,.07,6500,1.2,'bandpass',2600);sTone(a,t+.01,1320,.07,.035,'sine');}
+/* two soft notes — confirm / enter */
+function sfxConfirm(){const a=sfxA();if(!a)return;const t=a.currentTime+.005;sTone(a,t,523.25,.45,.07);sTone(a,t+.07,783.99,.55,.06);sTone(a,t,130,.12,.08,'sine',90);}
+/* little drop — close */
+function sfxClose(){const a=sfxA();if(!a)return;const t=a.currentTime+.005;sTone(a,t,660,.1,.06,'triangle',380);}
+/* light tick — navigation, chips, tabs */
+function sfxNav(){const a=sfxA();if(!a)return;const t=a.currentTime+.005;sTone(a,t,1175,.05,.05,'triangle');sNoise(a,t,.02,.03,4200,2);}
+/* page turn */
+let pageAt=0;function sfxPage(){const a=sfxA();if(!a)return;const now=performance.now();if(now-pageAt<110)return;pageAt=now;const t=a.currentTime+.005;
+  sNoise(a,t,.26,.11,2400,.7,'bandpass',700);sNoise(a,t+.12,.12,.05,5200,1.5,'highpass');}
+/* shop bell over the lounge door */
+function sfxBell(){const a=sfxA();if(!a)return;const t=a.currentTime+.02;
+  [[0,1],[.17,.7]].forEach(([d,k])=>[[1568,1],[4328,.35],[8467,.12],[2093,.25]].forEach(([f,v])=>sTone(a,t+d,f*(d?.985:1),1.5,.07*v*k)));}
+/* typing blips while a line is written out */
+function sfxType(base){const a=sfxA();if(!a)return;const t=a.currentTime+.003,f=base*(0.92+Math.random()*.16);sTone(a,t,f,.035,.025,'square');sNoise(a,t,.02,.03,f*2.2,3);}
+/* wind over the strait — entering the isle */
+function sfxWhoosh(){const a=sfxA();if(!a)return;const t=a.currentTime+.01;sNoise(a,t,1.1,.1,300,.6,'lowpass',2400);sTone(a,t+.35,392,1.2,.03);sTone(a,t+.5,587.33,1.1,.025);}
+/* wax seal — results */
+function sfxStamp(){const a=sfxA();if(!a)return;const t=a.currentTime+.02;sTone(a,t,120,.2,.16,'sine',70);sNoise(a,t,.07,.08,900,1);sTone(a,t+.12,1046.5,.6,.035);}
+/* small chime — a building chosen on the grounds */
+function sfxChime(){const a=sfxA();if(!a)return;const t=a.currentTime+.005;sTone(a,t,1046.5,.35,.045);sTone(a,t+.06,1568,.4,.03);}
+/* reel tick during the blood appraisal */
+function sfxReel(){const a=sfxA();if(!a)return;const t=a.currentTime+.003;sTone(a,t,1500+Math.random()*300,.025,.025,'square');}
+function sfxUI(){const b=document.getElementById('sfxB');if(b){b.classList.toggle('on',sfxWant);b.setAttribute('aria-pressed',sfxWant);}}
+document.getElementById('sfxB').addEventListener('click',e=>{e.stopPropagation();sfxWant=!sfxWant;try{localStorage.setItem('evn-sfx',sfxWant?'on':'off');}catch(_){}sfxUI();if(sfxWant)sfxNav();});
+sfxUI();
+/* one listener decides what each click sounds like */
+document.addEventListener('click',e=>{if(!sfxWant)return;const el=e.target.closest('button,summary,label,[data-jump],[data-person],.spine.ev,.fc-list span,.sum-c span');if(!el)return;
+  if(el.closest('.door')||el.closest('.mus')||el.id==='sfxB'||el.disabled)return;
+  if(el.matches('.exam-x,.vn-x,#lgBack,#bdBack,#exBack,#vnBack'))return sfxClose();
+  if(el.closest('#gnav,.sh-chips,.lg-flt,#tabs,.ribbon,.qx')||el.matches('summary,label,.lk'))return el.closest('.qx')?sfxConfirm():sfxNav();
+  if(el.closest('.nav')){if(el.id==='home')sfxTap();return;}
+  if(el.matches('.spine.ev'))return sfxPage();
+  if(el.matches('.exam-op.go,.legend .go,.cta:not(.sub),.exam-btn:not(.sub),.vn-btn:not(.sub),.reg-big,.fc-go button,#rpYes'))return sfxConfirm();
+  if(el.matches('.exam-op,.spar-op,.sr,.seat')||el.closest('.lg-tg,.lg-sp,.g-opts,.fa-faces,.fc-ppl,.ot-grid,.lg-head,.fa-chk,.doors'))return sfxPick();
+  sfxTap();},true);
 /* ---------- 훈련장 · sparring (turn-based, dice) ---------- */
 const FOES={"dean": {"name": "딘 헤일", "short": "딘", "tag": "전술학부 3학년 · 에이스", "hp": 12, "ev": 15, "sit": "해 질 녘의 훈련장. 황금빛 머리의 에이스가 목검 두 자루 중 하나를 당신에게 던진다. 모래 바닥에 긴 그림자가 눕는다.", "intro": ["규칙은 간단해. 번갈아 치고, 먼저 쓰러지는 쪽이 진다. …봐주는 건 없어.", "Simple. We take turns, and the first to drop loses. …I don't go easy."], "moves": [{"id": "thrust", "nm": "찌르기", "ln": ["…간다.", "정면."], "d": "그가 낮게 파고들며 목검을 곧장 내지른다.", "acc": 80, "dmg": [2, 3], "w": 45}, {"id": "combo", "nm": "연격", "ln": ["둘.", "따라와 봐."], "d": "숨 돌릴 틈 없이 두 번 연달아 베어 온다.", "acc": 70, "dmg": [1, 2], "hits": 2, "w": 30}, {"id": "spring", "nm": "탄성", "ln": ["탄성."], "d": "목검이 무언가에 튕긴 듯, 보이지 않는 속도로 가속한다. 피하기 어렵다.", "acc": 85, "dmg": [3, 4], "dodge": -20, "w": 25}], "onHit": ["…좋아. 하나 줬다.", "괜찮네.", "…방금 건 아팠다."], "onMiss": ["느려.", "다 보여.", "그걸로는 안 돼."], "onHurt": ["하나.", "집중해.", "다음."], "onDodge": ["…피했네.", "운 좋네."], "onBlock": ["단단하네.", "막는 건 잘하네."], "onCounter": ["…!", "그걸 받아쳐?"], "onTake": ["…왜 안 피해?"], "tauntY": "…말 많네. 다음 거, 세게 간다.", "tauntN": "…그래서?", "win": ["너 잘하네. 나보단 아니지만, 잘해.", "You're good. Not better than me — but good."], "lose": ["…한 판 더. 지금 바로.", "…Again. Right now."], "give": ["…시작도 안 했잖아. 다음엔 끝까지 해.", "…We hadn't even started. Finish it next time."]}, "helena": {"name": "헬레나 볼프", "short": "헬레나", "tag": "전술학부 교수 · 노드의 전쟁영웅", "hp": 14, "ev": 10, "sit": "훈련장 한가운데. 흑장발을 높이 묶은 교수가 장갑을 벗으며 당신을 내려다본다. 세로로 갈라진 호박색 눈동자, 블랙페퍼 향.", "intro": ["학생 상대라고 봐줄 생각은 없다. 다시 서고 싶으면, 쓰러지지 마.", "I don't hold back for students. If you want to stand again — don't fall."], "moves": [{"id": "palm", "nm": "손날", "ln": ["느려.", "거기."], "d": "그녀가 단숨에 거리를 지우며 손날을 내리친다.", "acc": 85, "dmg": [2, 3], "w": 35}, {"id": "shock", "nm": "충격", "ln": ["충격."], "d": "피 한 방울이 튀는 순간, 공기가 터지듯 밀려온다. 피하기 어렵고, 막아도 밀린다.", "acc": 85, "dmg": [3, 4], "dodge": -30, "block": 0.75, "w": 40}, {"id": "shout", "nm": "일갈", "ln": ["다시.", "자세가 무너졌다."], "d": "날카로운 일갈에 몸이 굳는다. 다음 공격의 명중률이 떨어진다.", "fx": "stagger", "w": 25}], "onHit": ["…방금 건 인정하지.", "좋아. 조금은 진지해지는군."], "onMiss": ["그 정도로?", "허공을 베는 연습이었나?"], "onHurt": ["다시.", "일어서.", "그게 전부인가?"], "onDodge": ["…빠르군."], "onBlock": ["버텼군."], "onCounter": ["흥미롭군."], "onTake": ["배짱은 인정하지. 머리는 아니지만."], "tauntY": "재미있군. 그럼 정면으로 받아 주지.", "tauntN": "그 입, 실력으로 증명해.", "win": ["다시. 이번엔 내가 진지해질 이유를 줘 봐.", "Again. And this time, give me a reason to take you seriously."], "lose": ["…좋아. 내 수업, 맨 앞줄에 앉아라.", "…Good. Front row in my class."], "give": ["항복은 전장에서나 해. 여긴 훈련장이다. …다시.", "Surrender on a battlefield. This is a training ground. …Again."]}, "adrian": {"name": "아드리안 리드", "short": "아드리안", "tag": "전술학부 교수 · 에덴 참전 용사", "hp": 13, "ev": 25, "sit": "훈련장 구석. 네이비 롱코트를 벗어 걸던 교수가 귀찮다는 듯 고개를 돌린다. 시더우드 냄새.", "intro": ["대련? …좋아. 대신 다치면 의료동까지 네 발로 걸어가.", "A spar? …Fine. But if you get hurt, you walk to the Medical Wing yourself."], "moves": [{"id": "strike", "nm": "일격", "ln": ["거기.", "빈틈."], "d": "군더더기 없는 일격이 정확히 빈틈을 찌른다.", "acc": 80, "dmg": [2, 4], "w": 40}, {"id": "harden", "nm": "경화", "ln": ["경화."], "d": "허공에 투명한 방벽이 솟는다. 다음 공격의 명중률이 크게 떨어진다.", "fx": "barrier", "w": 30}, {"id": "read", "nm": "나침반", "ln": ["보인다."], "d": "그가 움직이기도 전에 당신의 방향을 읽는다. 다음 공격이 빗나가면 역습이 온다.", "fx": "riposte", "w": 30}], "onHit": ["…나쁘지 않군.", "좋아."], "onMiss": ["보인다고 했지.", "방향이 뻔해."], "onHurt": ["자존심은 살아서 부려.", "아프면 말해."], "onDodge": ["…잘 피했다."], "onBlock": ["그래, 막는 게 먼저다."], "onCounter": ["…제법이군."], "onTake": ["…의료동은 저쪽이다."], "tauntY": "젊군. …그래, 정면으로 가 주지.", "tauntN": "도발은 살아남은 다음에 해.", "win": ["살아 있으면 다음이 있다. 오늘은 그걸로 됐어.", "You're alive, so there's a next time. That'll do for today."], "lose": ["…좋아. 밥이나 먹고 가. 내가 한다.", "…Fine. Stay for supper. I'm cooking."], "give": ["현명하군. 전장에선 그게 제일 어렵지.", "Wise. On a battlefield, that's the hardest thing to do."]}};
 const MY_ATK=[{id:'strike',nm:'정면 공격',acc:75,dmg:[2,3]},{id:'heavy',nm:'강타',acc:50,dmg:[4,5]},{id:'gift',nm:'비장의 수',sub:'기프트·에코',acc:60,dmg:[3,6]}];
@@ -2936,7 +2995,7 @@ function openRedpin(){closeSlip();closeVN();const ok=redpinOK(),unknown=!PROF.ra
   if($('rpBlood'))$('rpBlood').onclick=()=>{closeExam();openBlood();};if($('rpReg'))$('rpReg').onclick=()=>openReg();
   $('rpDoc').onclick=()=>openChapter('academy','f-6',backTo(openRedpin));
   $('rpYes').onclick=()=>{if(!ok)return;profSet({redpin:'레드핀 장학생'},true);rpDone(true);};$('rpNo').onclick=()=>{profSet({redpin:'일반 전형'},true);rpDone(false);};$('rpLater').onclick=closeExam;}
-function rpDone(red){ovShow('Redpin Scholarship','의료동 · 레드핀 신청',`${red?'<div class="rp-pin">RED PIN</div>':''}
+function rpDone(red){if(red)setTimeout(sfxStamp,250);ovShow('Redpin Scholarship','의료동 · 레드핀 신청',`${red?'<div class="rp-pin">RED PIN</div>':''}
    ${exWho(red?{who:'jamie',name:'제이미 클라크',tag:'과학학부 1학년 · 레드핀',ko:'식권 챙겨. 장학금도 공짜 점심은 아니더라. …모르는 거 있으면 물어봐.',en:''}:{...SILAS,ko:'일반 전형이라. 좋아, 채혈실은 언제든 열려 있어. 주스 받으러라도 와.',en:''})}
    <div class="rp-n">등록증에 ‘${red?'레드핀 장학생':'일반 전형'}’으로 반영했어요.</div>
    <div class="use-row"><button class="exam-btn" id="rpSp">후원 계약 희망 여부</button><button class="exam-btn sub" id="rpCard">내 등록증</button></div>`);
@@ -3154,8 +3213,8 @@ function pullBook(sp){RETURN=null;document.body.classList.remove('hasret');if(sp
   setTimeout(()=>{wrap.remove();if(cur===0){go(1);showHint();}},1900);}
 document.getElementById('home').onclick=e=>{e.stopPropagation();closeSlip();if(RETURN)return goBack();showScene('lib');};
 
-/* ---------- music · EVERNIGHT Main Theme ---------- */
-/* 음원 순서: ① 저장소의 audio/theme.mp3 (있으면) → ② Suno CDN */
+/* ---------- music · EVERNIGHT · Midnight Overture (Calm) — audio/theme.mp3 ---------- */
+/* 음원: 저장소의 audio/theme.mp3 (Midnight Overture · Calm) */
 const bgm=document.getElementById('bgm'),MUS=[...document.querySelectorAll('.mus')];
 let musWant=true,musFade=0;try{musWant=localStorage.getItem('evn-bgm')!=='off';}catch(e){}
 function musUI(){const on=!bgm.paused;MUS.forEach(b=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
