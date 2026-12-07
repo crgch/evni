@@ -964,6 +964,35 @@ button.vn-doorbig:active{transform:scale(.985)}
 .lg-talk{margin-top:12px}
 .exam-who .ln.quip{color:var(--rubric);font-weight:700}
 .fac5{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}.fac5 .exam-btn{margin:0;min-width:96px}
+
+/* ===== V3.3 · 운명에 맡기기 · user note ===== */
+.fate-roll{display:block;margin:10px auto 0;min-height:44px;padding:8px 20px;background:linear-gradient(#7a1e14,#5a140d);border:1px solid #b23a2a;color:#f6ecd2;font-family:var(--kh);font-size:15px;letter-spacing:.12em;cursor:pointer}
+.exam-op.fate-sm{min-height:40px;font-size:13.5px;justify-content:center;border-style:dashed;opacity:.92}
+.vn-btn.fate-sm{margin-top:8px}
+.reg-flash{margin:10px 0 0;font-family:var(--ui);font-size:13px;line-height:1.6;color:var(--ink);background:rgba(190,120,60,.12);border-left:2px solid #b87838;padding:6px 10px}
+.reg-flash button{margin-left:4px;background:none;border:0;border-bottom:1px dotted currentColor;color:var(--rubric);font:inherit;cursor:pointer;min-height:32px}
+.dice-row{display:flex;flex-wrap:wrap;gap:6px}
+.dice{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:4px 10px;background:none;border:.5px solid rgba(122,36,24,.45);color:var(--rubric);font-family:var(--ui);font-size:12.5px;cursor:pointer}
+.note-box{border:.5px solid rgba(122,36,24,.4);padding:10px;display:flex;flex-direction:column;gap:7px}
+.note-h{font-family:var(--kh);font-size:14px;letter-spacing:.12em;color:var(--rubric)}
+.note-tabs{display:flex;gap:0}
+.note-tabs button{flex:1;min-height:40px;background:none;border:.5px solid rgba(122,36,24,.45);color:var(--ink2);font-family:var(--ui);font-size:13.5px;cursor:pointer}
+.note-tabs button.on{background:#7a1e14;border-color:#7a1e14;color:#fff}
+.reg-out{min-height:84px!important;white-space:pre-wrap!important;word-break:break-all}
+.note-cnt{font-size:12px;color:var(--klite)}.note-cnt b{color:#b23a2a;font-weight:600}
+.reg-warn .fixb{margin-left:4px;min-height:32px;padding:2px 8px;background:none;border:.5px solid currentColor;color:inherit;font:inherit;font-size:12px;cursor:pointer}
+.reg-warn .sm{font-size:11.5px;opacity:.85;margin-top:3px}
+.reg-warn.confirm{margin-top:10px;color:var(--ink);background:rgba(190,50,40,.07)}
+.reg-warn.confirm b{display:block;color:var(--rubric);margin-bottom:2px}
+#rgCopy:disabled{opacity:.45;cursor:not-allowed}
+.roll-card{position:relative;margin:12px 0 6px;padding:14px 14px 10px;border:1px solid rgba(122,36,24,.5);background:rgba(122,36,24,.04);cursor:pointer}
+.roll-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:6px 0;border-bottom:.5px dashed rgba(122,36,24,.25);font-family:var(--ui);opacity:0;transform:translateY(6px);animation:rollIn .35s var(--d) ease forwards}
+.roll-row b{min-width:70px;font-size:12px;color:var(--klite);font-weight:600}.roll-row span{font-size:16px;font-weight:700;color:var(--ink)}
+.roll-row small{flex-basis:100%;font-size:11.5px;color:#b23a2a}
+.roll-seal{position:absolute;right:10px;top:8px;font-size:18px;color:#b23a2a;opacity:0;animation:rollIn .4s .9s ease forwards}
+.roll-card.skip .roll-row,.roll-card.skip .roll-seal{animation:none;opacity:1;transform:none}
+@keyframes rollIn{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.roll-row,.roll-seal{animation:none;opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -983,7 +1012,7 @@ button.vn-doorbig:active{transform:scale(.985)}
   </svg>
   <div class="legend rise2">
     <div class="ln"><b id="landKo"></b><i id="landEn"></i></div>
-    <p>에덴과 노드가 좁은 해협을 사이에 두고 마주한 땅. 바다 건너 어느 대륙에서는 이곳을 <span class="hanja">異能國</span>이라 부른다고 한다.</p>
+    <p>에덴과 노드가 좁은 해협을 사이에 두고 마주한 땅. 해협의 섬에서는 두 종족이 함께 배운다. 바다 건너 어느 대륙에서는 이곳을 <span class="hanja">異能國</span>이라 부른다고 한다.</p>
     <div class="go-row"><button class="go" id="goIsle">섬으로 가기 ▸</button><button class="go2" id="goCast">인물 먼저 보기</button></div>
     <div class="mhint">지구본을 끌어 돌려 보세요<span id="bgmHint"></span></div>
   </div>
@@ -1773,7 +1802,7 @@ button.vn-doorbig:active{transform:scale(.985)}
 <section class="flow" id="f-fc0" data-head="Preface" data-headko="섬의 세력들" data-toc="서(序)" data-tocno="">
 <div class="chap"><div class="chap-no">Preface · 서</div><h2>섬의 세력들</h2><div class="chap-en">Factions of the Isle</div><svg class="orn"><use href="#orn"/></svg></div>
 <div class="sum"><div class="sh">핵심 요약</div><ul><li data-jump="fc:council">학생회만 공식 조직 · 나머지는 비공식</li><li>비공식 진영은 여러 곳에 함께 속할 수 있다</li><li data-jump="fc:none">무소속은 조직이 아니라 선택</li><li>교수진은 어느 진영에도 속하지 않는다</li></ul></div>
-<div class="fc-list"><span data-jump="fc:council">학생회</span><span data-jump="fc:pure">순혈파</span><span data-jump="fc:open">개방파</span><span data-jump="fc:indep">독립파</span><span data-jump="fc:none">무소속</span><span data-jump="fc:prag">실리파 · 확정 전</span></div>
+<div class="fc-list"><span data-jump="fc:council">학생회</span><span data-jump="fc:pure">순혈파</span><span data-jump="fc:open">개방파</span><span data-jump="fc:indep">독립파</span><span data-jump="fc:none">무소속</span><span data-jump="fc:prag">실리파</span></div>
 <p class="ko">에버나이트에 홀로 오는 이는 없다. 학생마다 나라를, 가문을, 빚을, 혹은 대의를 안고 온다. 그리고 섬에서 그 충성들은 세력으로 모인다.</p>
 <p class="ko">섬의 모든 종족은 저마다의 줄다리기를 겪는다. 인간은 공존과 강경파 사이에서, 뱀파이어는 개방과 순혈주의 사이에서, 알터는 독립과 자립, 그리고 퓨어의 피에 대한 의존과 기존 질서 사이에서.</p>
 <h4>교수진<small>The Faculty</small></h4>
@@ -1827,12 +1856,12 @@ button.vn-doorbig:active{transform:scale(.985)}
 </section>
 <section class="flow" id="f-fc-prag" data-head="Chapter Six" data-headko="실리파" data-toc="실리파" data-tocno="제6장">
 <div class="chap"><div class="chap-no">Chapter Six · 제6장</div><h2>실리파</h2><div class="chap-en">The Pragmatists</div><svg class="orn"><use href="#orn"/></svg></div>
-<div class="fc-tbd keep">설정 확정 전 · 최신 고정 인물 소속에는 실리파가 없어요. 고서의 기록을 그대로 옮겨 둡니다.</div><div class="fc-belief keep">자본과 기술, 에코로 인간의 권익과 영향력을 넓힌다</div>
+<div class="fc-belief keep">자본과 기술, 에코로 인간의 권익과 영향력을 넓힌다</div>
 <div class="gi"><b class="h">지향</b>에덴의 기술력과 산업을 주요 자원으로 삼는다</div><div class="gi"><b class="h">동기</b>구성원의 개인적 동기는 서로 다를 수 있다</div><div class="gi"><b class="h">교내 접점</b>사교라운지 벽 쪽 자리</div>
 <h4>공개 인물<small>Known Faces</small></h4>
-<div class="fc-ppl"><p class="ko">공개된 고정 인물은 없다.</p></div>
+<div class="fc-ppl"><p class="ko">이름이 알려진 인물은 없다.</p></div>
 <h4>이런 장면에서 만나요<small>In Play</small></h4>
-<div class="gi">고정 인물이 없어, 본편에서 직접 등장 여부를 정해야 해요</div>
+<div class="gi">사교라운지 벽 쪽 자리에서 마주친다</div>
 </section>
 <section class="flow" id="f-cast" data-head="Appendix One" data-headko="인명록" data-toc="인명록" data-tocno="부록 I">
   <div class="chap"><div class="chap-no">Appendix One · 부록 I</div><h2>인명록</h2><div class="chap-en">Dramatis Personae</div></div>
@@ -2585,7 +2614,8 @@ function exIntro(escaped){let prev=null;try{prev=localStorage.getItem('evn-facul
   exShow(`<div class="exam-narr"><b>당신은 배정 시험장으로 들어갔다.</b>분필 가루와 커피 향, 그리고 낯선 시선들.</div>
     ${exWho(escaped?EXAM_ESC:EXAM_HOST)}
     ${prev&&FACULTY[prev]?`<div class="exam-prev">지난 배정 · ${FACULTY[prev].ko}</div>`:''}
-    <button class="exam-op go" id="exGo">자리에 앉는다</button>${escaped?'':'<button class="exam-op" id="exRun">슬그머니 뒷문으로 나간다</button>'}`);
+    <button class="exam-op go" id="exGo">자리에 앉는다</button>${escaped?'':'<button class="exam-op" id="exRun">슬그머니 뒷문으로 나간다</button>'}<button class="exam-op fate-sm" id="exFate">✦ 운명에 맡기기</button>`);
+  examCard.querySelector('#exFate').onclick=()=>{const k=pick(Object.keys(FACULTY));exAns=Array(EXAM_Q.length).fill(k);exResult();};
   examCard.querySelector('#exGo').onclick=()=>{exAns=[];exQ(0);};const r=examCard.querySelector('#exRun');if(r)r.onclick=()=>exIntro(true);}
 function exQ(i){const Qd=EXAM_Q[i],ops=Qd.ops.slice();const tail=ops.filter(o=>!o[0]);const body=ops.filter(o=>o[0]).sort(()=>Math.random()-.5);
   exShow(`<div class="exam-prog">${EXAM_Q.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>
@@ -2642,7 +2672,8 @@ function bdIntro(){bdShow(`<div class="exam-narr"><b>의료동 1층, 채혈실.<
   ${exWho(SILAS)}<button class="exam-op go" id="bdGo">소매를 걷는다</button><button class="exam-op" id="bdNo">…혹시 바늘 말고 다른 방법은 없나요?</button>`);
   examCard.querySelector('#bdGo').onclick=bdDraw;
   examCard.querySelector('#bdNo').onclick=()=>{bdShow(exWho({...SILAS,ko:'있지. 내가 물어보는 거. …농담이야. 바늘이 훨씬 덜 아파.',en:"There is — I could bite. …Joking. The needle hurts far less."})+'<button class="exam-op go" id="bdGo">…소매를 걷는다</button>');examCard.querySelector('#bdGo').onclick=bdDraw;};}
-function bdDraw(){const R=pickW(RACES,x=>x.w),Gd=pickW(GRADES,x=>x[1]),N=[pick(NOTE_TOP.concat(NOTE_BASE))];
+function rollBlood(){return {R:pickW(RACES,x=>x.w),Gd:pickW(GRADES,x=>x[1]),n:pick(NOTE_TOP.concat(NOTE_BASE))};}
+function bdDraw(){const b=rollBlood(),R=b.R,Gd=b.Gd,N=[b.n];
   bdShow(`<div class="bd-stage"><div class="bd-title">채혈을 시작합니다.</div>
     <div class="bd-rig"><div class="bd-needle"></div><div class="bd-tube"><i></i></div><div class="bd-drop"></div><div class="bd-drop d2"></div>
       <div class="bd-vial"><div class="bd-cap"></div><div class="bd-blood"><div class="bd-wave"></div></div><div class="bd-ticks"></div><div class="bd-label" id="bdLabel">EVN · ${String(Math.random()*9000+1000|0)}</div></div></div>
@@ -2663,14 +2694,15 @@ function bdResult(R,Gd,N){LAST_BD=[R,Gd,N];setTimeout(sfxStamp,120);const g=Gd[0
       <div class="bd-row"><b>${vamp?'노트':'일반향'}</b><span>${N[0]}</span></div>
       ${red?'<div class="bd-stamp">레드핀 신청 자격</div>':''}</div>
     ${exWho({...SILAS,ko:sr[0],en:sr[1]})}
-    <div class="next"><small>※ 확률은 체험용이에요. ‘반영’을 누르기 전에는 등록증이 바뀌지 않아요.</small></div>
+    <div class="next"><small>등록증에 반영하면 기록됩니다.</small></div>
     <div class="use-row"><button class="exam-btn" id="bdUse" ${used?'disabled':''}>${used?'반영했어요 ✓':'등록증에 반영'}</button>${red?'<button class="exam-btn" id="bdRp">레드핀 신청</button>':''}<button class="exam-btn sub" id="bdRule">${R.ko} · 피의 기원에서</button></div>
     <div class="use-row"><button class="exam-btn sub" id="bdAgain">한 번 더 채혈</button><button class="exam-btn sub" id="bdBack">나가기</button></div></div>`);
   examCard.querySelector('#bdAgain').onclick=()=>{bdShow(exWho({...SILAS,ko:'또? …좋아, 이번만이야. 주스 두 개 마셔.',en:"Again? …Fine, just this once. Two juices for you."})+'<button class="exam-op go" id="bdGo">소매를 걷는다</button>');examCard.querySelector('#bdGo').onclick=bdDraw;};
   examCard.querySelector('#bdBack').onclick=closeExam;
-  examCard.querySelector('#bdUse').onclick=e=>{profAdoptBlood(LAST_BLOOD);e.target.textContent='반영했어요 ✓';e.target.disabled=true;};
+  const bdPatch=()=>({race:LAST_BLOOD.raceKo,grade:LAST_BLOOD.grade,scent:LAST_BLOOD.scent,...(LAST_BLOOD.raceKo!=='후천 알터'?{origin:''}:{})});
+  examCard.querySelector('#bdUse').onclick=e=>{const b=e.currentTarget;adoptChecked(bdPatch(),examCard.querySelector('.bd-res'),ok=>{if(ok){b.textContent='반영했어요 ✓';b.disabled=true;}});};
   examCard.querySelector('#bdRule').onclick=()=>openAnchor('blood',R.k==='human'?'race-human':(R.k==='prime'||R.k==='pure')?'race-two':'race-alter',exAgain(()=>bdResult(...LAST_BD)));
-  const rp=examCard.querySelector('#bdRp');if(rp)rp.onclick=()=>{closeExam();openRedpin();};}
+  const rp=examCard.querySelector('#bdRp');if(rp)rp.onclick=()=>{const done=()=>{closeExam();openRedpin();};if(PROF.race===LAST_BLOOD.raceKo&&PROF.grade===LAST_BLOOD.grade)return done();const host=examCard.querySelector('.bd-res'),old=host.querySelector('.rp-ask');if(old)old.remove();const box=document.createElement('div');box.className='reg-warn confirm rp-ask';box.innerHTML='<b>레드핀 상담은 등록증 기준이에요.</b><div>이 감정 결과를 먼저 등록증에 반영할까요?</div><div class="use-row"><button class="exam-btn" data-ok>반영하고 상담</button><button class="exam-btn sub" data-no>취소</button></div>';host.append(box);box.scrollIntoView({block:'nearest'});box.querySelector('[data-no]').onclick=()=>box.remove();box.querySelector('[data-ok]').onclick=()=>{box.remove();adoptChecked(bdPatch(),host,ok=>{if(ok)done();});};};}
 /* ---------- visual-novel overlay: dormitory knock & lounge gossip ---------- */
 const VN_NAMES={"luca": "루카", "ian": "이안", "cain": "카인", "cedric": "세드릭", "viola": "비올라", "rosaline": "로잘린", "eli": "엘리", "rion": "리온", "felix": "펠릭스", "rain": "레인", "jamie": "제이미", "dean": "딘", "helena": "헬레나 교수", "maya": "마야 교수", "adrian": "아드리안 교수", "silas": "실라스 선생"},VN_FULL={"luca": ["루카 에델하르트", "정치학부 2학년 · 학생회장"], "ian": ["이안 베르너", "정치학부 2학년 · 부회장"], "cain": ["카인 발레리우스", "예술학부 2학년"], "cedric": ["세드릭 애버딘", "정치학부 4학년"], "viola": ["비올라 에델하르트", "정치학부 2학년"], "rosaline": ["로잘린 벨", "예술학부 1학년"], "eli": ["엘리 로웬", "과학학부 1학년"], "rion": ["리온 애쉬", "예술학부 1학년"], "felix": ["펠릭스 쇼", "기술학부 3학년"], "rain": ["레인 휘트모어", "기술학부 1학년"], "jamie": ["제이미 클라크", "과학학부 1학년"], "dean": ["딘 헤일", "전술학부 3학년"]};
 const KNOCK2={"luca": [{"t": "open", "sit": "문이 손바닥 하나만큼 열린다. 적안이 당신을 한 번 훑는다. 베르가못 향.", "ko": "세 번째 계단에서 한 번 멈칫했지. 발소리로 알았어. 용건은 짧게.", "en": "You hesitated on the third stair. I heard it. Keep it brief."}, {"t": "voice", "sit": "안에서 펜 긁는 소리가 멈춘다. 문은 열리지 않는다.", "ko": "서류 정리 중이야. 급한 용건이 아니면 내일 학생회실로 와.", "en": "I'm going through papers. Unless it's urgent, come to the council room tomorrow."}, {"t": "silent", "sit": "노크 소리가 복도에 울렸다 사라진다. 문틈으로 불빛이 새어 나오지 않는다. 아무 대답도 없다."}], "ian": [{"t": "open", "sit": "문이 열리고, 흰 장갑 낀 손이 찻잔을 내민다. 식은 차가 그의 손끝에서 다시 김을 피운다.", "ko": "마침 차가 식어 가던 참이라. …농담입니다. 방금 제가 데웠죠. 한 잔 하시겠어요?", "en": "My tea was going cold. …Joking — I just warmed it. Care for a cup?"}, {"t": "voice", "sit": "문에 「부재중」이라 적힌 카드가 걸려 있다. 그런데 안에서 콧노래가 들린다.", "ko": "없습니다. …방금 대답한 건 메아리예요.", "en": "Not in. …That was an echo you heard."}, {"t": "note", "sit": "문고리에 반듯한 필체의 카드 한 장이 걸려 있다.", "ko": "학생회 일로 외출 중. 급한 분은 회장님께. 급하지 않은 분은 다음에 차라도 한잔 하시죠.", "en": "Out on council business. If urgent, see the President. If not — tea, another time."}], "cain": [{"t": "open", "sit": "문이 벌컥 열린다. 셔츠 단추를 반쯤 푼 채, 그가 당신을 위아래로 훑는다. 검은 체리 향.", "ko": "노크 소리부터 촌스러워. 다음엔 리듬 좀 넣어.", "en": "Even your knock is tasteless. Put some rhythm in it next time."}, {"t": "voice", "sit": "안에서 무언가 깨지는 소리, 이어 짜증 섞인 욕설.", "ko": "지금 들어오면 너도 저 꽃병 꼴 난다. …농담이야. 꽃병이 더 예뻤어.", "en": "Come in now and you'll end up like that vase. …Joking. The vase was prettier."}, {"t": "silent", "sit": "안에서 캔버스를 긁는 듯한 소리가 들린다. 노크에는 대답이 없다."}], "cedric": [{"t": "open", "sit": "촛불 하나와 산더미 같은 통속소설. 금테 안경 너머로 눈이 반짝인다.", "ko": "마침 잘 오셨어요! 대도서관 뒤편 계단 괴담, 오늘 밤 같이 확인하러 가요!", "en": "Splendid timing! Have you heard about the back stair in the library? Let's go and see tonight!"}, {"t": "open", "sit": "문이 열리고, 그가 두 손을 모은 채 환하게 웃는다. 홍차 향.", "ko": "이렇게 반듯한 노크라니! 정중하신 분은 처음이에요. 진심으로 감사합니다.", "en": "Three knocks! I've never met anyone so courteous. Thank you — truly."}, {"t": "note", "sit": "문에 꽃무늬 편지지가 붙어 있다.", "ko": "대도서관 서고에 있습니다. 뒤편 계단의 발소리를 확인하러 갑니다! — C. A.", "en": "In the library stacks — off to investigate the footsteps on the back stair! — C. A."}], "viola": [{"t": "open", "sit": "문이 반쯤 열린다. 백장미 향. 그녀가 문틀에 기대 미소 짓는다.", "ko": "방문은 환영이에요. 그럼 용건부터 들어 볼까요? 제 시간은 공짜가 아니라서요.", "en": "Visitors are welcome. Shall we start with your business? My time isn't free, you see."}, {"t": "voice", "sit": "안에서 잔 부딪히는 소리와 낮은 웃음소리. 문은 열리지 않는다.", "ko": "미안해요, 지금은 선약이 있어서요. 다음엔 미리 말씀해 주세요. 시간을 비워 둘게요.", "en": "Forgive me — I have company. Do send word next time; I'll make the time."}, {"t": "note", "sit": "문에 은빛 카드가 꽂혀 있다.", "ko": "사교 일정으로 외출 중. 면담은 라운지 창가 자리로 예약해 주세요.", "en": "Out on social engagements. For an audience, kindly book the window seat in the Lounge."}], "rosaline": [{"t": "open", "sit": "노크가 끝나기도 전에 문이 열린다. 방 안이 드레스와 리본 천지다.", "ko": "왔다! 이거랑 이거 중에 뭐가 나아? 아, 금요일 파티 너도 오는 거다?", "en": "You came! Perfect. This one or this one? Oh — and you're coming on Friday, obviously."}, {"t": "voice", "sit": "문 너머로 서너 명의 웃음소리가 쏟아진다.", "ko": "누구야? 지금 무도회 파트너 투표하는 중이라 정신없어! 이따 라운지에서 보자!", "en": "Who is it? We're voting on ball partners and it's chaos! See you in the lounge later!"}, {"t": "note", "sit": "문에 리본 달린 초대장이 붙어 있다.", "ko": "금요일 밤 9시, 기숙사 라운지 파티! 드레스코드: 반짝이는 것 하나. 안 오면 데리러 감 ♡ — 로잘린", "en": "Friday, 9 p.m., party in the lounge! Dress code: one sparkly thing. Don't come and I'll fetch you ♡ — Rosaline"}], "eli": [{"t": "open", "sit": "문이 손가락 두 마디만큼 열린다. 흰 십자 동공이 당신의 신발을 내려다본다.", "ko": "신발 털고. 손 씻고. …왜 그렇게 봐. 들어오라고는 안 했어.", "en": "Wipe your feet. Wash your hands. …What? I didn't say come in."}, {"t": "voice", "sit": "안에서 유리 기구가 부딪히는 소리.", "ko": "실험 중이야. 지금 문 열면 삼 주 치 데이터가 날아가. 돌아가.", "en": "Experiment running. Open this door and three weeks of data go with it. Go away."}, {"t": "silent", "sit": "아무 대답이 없다. 문 앞 매트만 먼지 한 톨 없이 반듯하다."}], "rion": [{"t": "open", "sit": "문이 열리자마자 찰칵, 플래시가 터진다. 딸기 향.", "ko": "와, 방금 표정 진짜 좋았어! 이건 액자에 넣을래. …왜, 싫어? 안 된다고는 하지 마.", "en": "Oh, that face was perfect! I'm framing it. …What, no? Don't tell me no."}, {"t": "note", "sit": "문에 동그란 글씨의 쪽지 한 장이 붙어 있다.", "ko": "바다 사진 찍으러 감. 기다려 줘 ♡ …진짜로.", "en": "Gone to photograph the sea. Wait for me ♡ …I mean it."}, {"t": "voice", "sit": "안에서 사진을 넘기던 소리가 멈춘다.", "ko": "아, 잠깐만! 지금 사진 고르는 중이라… 나중에 다시 와 줄래? 꼭이다?", "en": "Ah, hang on! I'm choosing photos… come back later? Promise?"}], "felix": [{"t": "open", "sit": "침대 위에 상업가 전단과 장부가 흩어져 있다. 담뱃잎 냄새.", "ko": "마침 잘 왔어요. 무도회 가면 대여, 동업할래요? 칠 대 삼. 물론 제가 칠.", "en": "Ah, perfect timing. I'm renting out masks for the ball — fancy going partners? Seventy-thirty. My seventy, naturally."}, {"t": "voice", "sit": "안에서 동전 세는 소리가 뚝 멈춘다.", "ko": "빚 받으러 온 거면 없는 사람이고요, 밥 사러 온 거면 지금 나갑니다.", "en": "If you're collecting a debt, I'm not in. If you're buying dinner, I'm on my way."}, {"t": "note", "sit": "문에 휘갈겨 쓴 메모가 붙어 있다.", "ko": "상업가 카페 알바 중 (~22시). 급한 거래는 카운터로. 외상 사절.", "en": "Working the café on the high street till ten. Urgent business at the counter. No credit."}], "rain": [{"t": "open", "sit": "한참 뒤에야 문이 열린다. 반쯤 감긴 눈이 당신이 아니라 문고리를 본다.", "ko": "음. 문고리 헐거워. …너 왜 왔는지는 안 궁금해. 문고리가 더 궁금해.", "en": "Mm. Your handle's loose. …I'm not curious why you came. The handle's more interesting."}, {"t": "note", "sit": "대답 대신 문 아래로 쪽지 한 장이 밀려 나온다.", "ko": "지금 바쁨. 폭발 안 함. 아마도.", "en": "Busy. Won't explode. Probably."}, {"t": "silent", "sit": "노크를 해도 대답이 없다. 안에 누가 있는지, 아무도 없는지조차 알 수 없다. 문고리만 조금 덜컹거린다."}], "jamie": [{"t": "open", "sit": "문이 열리자 고소한 냄새가 복도로 퍼진다. 그가 냄비를 든 채 보조개를 보이며 웃는다.", "ko": "배고프지? 마침 넉넉하게 했어. 대신 그릇은 네가 씻는 거다?", "en": "Hungry? I've made plenty. You're washing up, mind."}, {"t": "voice", "sit": "문에 「채혈 후 휴식 중」 팻말이 걸려 있다. 안에서 졸린 목소리.", "ko": "오늘 채혈 날이라 좀 누워 있어. …초콜릿 있으면 문 앞에 두고 가. 은혜는 갚을게.", "en": "Blood day — I'm lying down. …Leave any chocolate by the door. I'll pay you back."}, {"t": "note", "sit": "문에 연필로 쓴 메모가 붙어 있다.", "ko": "장 보러 감. 오늘 저녁은 스튜. — 제이미", "en": "Gone shopping. Stew tonight. — Jamie"}], "dean": [{"t": "open", "sit": "문이 열린다. 운동복 차림의 그가 수건으로 땀을 닦으며 짧게 고개를 끄덕인다. 소나무 향.", "ko": "…달리기 갈 건데. 같이 뛸 거면 따라와. 못 따라오면 두고 간다.", "en": "…Going for a run. Keep up or get left."}, {"t": "open", "sit": "문 앞에 편지와 선물 상자가 수북하다. 문이 열리고, 그가 그것들을 성큼 넘어 나온다.", "ko": "그거 내 거 아니야. …내 거 맞는데, 몰라. 너 가져.", "en": "Those aren't mine. …They are, but whatever. Have them."}, {"t": "note", "sit": "문에 짧은 쪽지가 붙어 있다. 그게 전부다.", "ko": "훈련장.", "en": "Training ground."}]};
@@ -2714,7 +2746,7 @@ function visitShow(r){const V=VISIT,k=V.k,f=VN_FULL[k],T=r.t;V.prev=r;if(!r.agai
   const box=(T==='silent'||r.again)?'':`<div class="vn-box ${T==='note'?'note':''}"><div class="vn-name">${T==='note'?'문에 붙은 쪽지':T==='voice'?'문 너머의 목소리':f[0]}<small>${T==='open'?f[1]:f[0]}</small></div><div class="vn-say"><span></span></div></div>`;
   vnShow(`<div class="vn-stage">${stage}</div><div class="vn-narr sm">${r.sit}</div>${box}
     <div class="vn-acts"><button class="vn-btn sub" id="vnBack">← 복도로 돌아가기</button></div>
-    <div class="vn-foot">※ 본편과 별개인 OT 체험이에요. 방문 결과는 관계에 영향을 주지 않아요.</div>`,'dorm-talk');
+`,'dorm-talk');
   if(box)vnType(vnBody.querySelector('.vn-say span'),r.ko);
   vnBody.querySelector('#vnBack').onclick=dormHall;
   const door=vnBody.querySelector('#vnDoor');
@@ -2924,7 +2956,7 @@ const MENU=[
  {id:'redpin',ko:'레드핀 신청',d:'장학생 전형 상담',p:'medical',fn:()=>openRedpin(),kw:['레드핀','장학','장학생','전형','후원']},
  {id:'dorm',ko:'기숙사 방문',d:'문을 두드려 보기',p:'dorm',fn:()=>openDorm(),kw:['기숙사','노크','방','문']},
  {id:'lounge',ko:'소문 듣기',d:'누가 누구를 어떻게 보는지',p:'lounge',fn:()=>openLounge(),kw:['소문','라운지','살롱','평판','가십']},
- {id:'fate',ko:'페이트 체험',d:'블러디 미리보기',p:'garden',fn:()=>openFate(),kw:['페이트','블러디','운명']},
+ {id:'fate',ko:'페이트 체험',d:'운명이 스치는 순간',p:'garden',fn:()=>openFate(),kw:['페이트','블러디','운명']},
  {id:'bond',ko:'블러디드 비교',d:'결속 효과 카드',p:'garden',fn:()=>openBond(),kw:['블러디드','결속','노화']},
  {id:'spar',ko:'대련',d:'강자와 겨뤄 보기',p:'training',fn:()=>openSpar(),kw:['대련','훈련','전투','결투']},
  {id:'shelf',ko:'고서 열람',d:'여섯 권의 고서',p:'library',fn:()=>{closeSlip();showScene('lib');},kw:['고서','책','도서관','서가']},
@@ -2932,15 +2964,15 @@ const MENU=[
  {id:'cal',ko:'학사일정',d:'한 해의 행사',p:'library',fn:()=>openChapter('calendar','f-calpref',here()),kw:['학사일정','일정','달력','행사','방학']},
  {id:'factbook',ko:'진영 안내서',d:'《섬의 세력들》',p:'library',fn:()=>openChapter('factions','f-fc0',here()),kw:['진영','세력','안내서']},
  {id:'shaw',ko:'쇼에게 물어보기',d:'인물 · 장소 · 용어 검색',p:'market',fn:()=>openShaw(),kw:['검색','쇼','펠릭스','정보상']},
- {id:'reg',ko:'내 등록증',d:'결과를 모아 페르소나로',p:null,fn:()=>openReg(),kw:['등록증','페르소나','프로필']}];
+ {id:'reg',ko:'내 등록증',d:'결과를 모아 유저노트로',p:null,fn:()=>openReg(),kw:['등록증','페르소나','프로필']}];
 const PLACE_CTA={};Object.keys(PLACE_KO).forEach(p=>PLACE_CTA[p]=MENU.filter(m=>m.p===p).map(m=>[m.ko,m.d,m.fn]));
 const OT_ORDER=[['main','중앙본관'],['medical','의료동'],['dorm','기숙사'],['lounge','사교라운지'],['training','훈련장'],['library','대도서관'],['garden','온실정원'],['market','상업가']];
 function openOT(){closeSlip();closeExam();
   vnShow(`<div class="vn-hd">Freshers’ Orientation<b>체험 목록</b></div>
   <div class="vn-narr sm">전부 선택이에요. 순서도, 완료도 없어요.</div>
   <div class="ot-grid">${MENU.filter(m=>m.p).map(m=>`<button data-m="${m.id}"><b>${m.ko}</b><small>${PLACE_KO[m.p]}</small></button>`).join('')}</div>
-  <button class="vn-btn reg-big" id="otReg">내 신입생 등록증 <small>결과를 모아 채팅용 페르소나로</small></button>`,'ot');
-  vnBody.querySelector('#otReg').onclick=()=>{closeVN();openReg();};
+  <button class="vn-btn reg-big" id="otReg">내 신입생 등록증 <small>결과를 모아 유저노트로</small></button><button class="vn-btn sub fate-sm" id="otFate">✦ 운명에 맡기기</button>`,'ot');
+  vnBody.querySelector('#otReg').onclick=()=>{closeVN();openReg();};vnBody.querySelector('#otFate').onclick=()=>{closeVN();openRoll();};
   vnBody.querySelectorAll('.ot-grid button').forEach(b=>b.onclick=()=>{closeVN();MENU.find(m=>m.id===b.dataset.m).fn();});}
 /* quick strip on the grounds — features first, place second */
 {const q=document.getElementById('qx');MENU.filter(m=>m.p).forEach(m=>{const b=document.createElement('button');b.innerHTML=`<b>${m.ko}</b><small>${PLACE_KO[m.p]}</small>`;
@@ -2966,23 +2998,63 @@ const RACE_KO={human:'인간',prime:'프라임',pure:'퓨어',alterB:'선천 알
 function profAdoptBlood(b){profSet({race:b.raceKo,grade:b.grade,scent:b.scent},true);}
 const isVamp=r=>r==='프라임'||r==='퓨어',isAlter=r=>r==='선천 알터'||r==='후천 알터',isHuman=r=>r==='인간';
 function redpinOK(){return isHuman(PROF.race)&&(PROF.grade==='A'||PROF.grade==='S');}
-function profWarn(){const w=[];if(PROF.redpin==='레드핀 장학생'&&!redpinOK())w.push('레드핀은 인간 A·S 등급만 신청할 수 있어요. 종족·등급 또는 전형을 확인해 주세요.');
+/* one check for every path into the card: conflicts are fixed or cancelled before they are written or copied */
+function partnersIn(t){return t?Object.keys(VN_NAMES).filter(k=>t.includes(VN_NAMES[k].replace(/ (교수|선생)$/,''))):[];}
+function profIssues(P){P=P||PROF;const q=P.priv||{},I=[];
+  if(P.redpin==='레드핀 장학생'&&((P.race&&!isHuman(P.race))||(P.grade&&P.grade!=='A'&&P.grade!=='S')))
+    I.push({id:'redpin',scope:'pub',msg:'레드핀은 인간 A·S급만 받을 수 있어요.',fix:{redpin:'일반 전형'},fixL:'일반 전형으로'});
+  const f=q.fate||'',m=f.match(/([^\s(,]+?)\s*→\s*나/);
+  if(/나\s*→/.test(f)&&P.race&&!isVamp(P.race))I.push({id:'fateB',scope:'sec',msg:'페이트는 뱀파이어만 느껴요. ‘나→상대’ 페이트와 종족이 맞지 않아요.',fix:{priv:{fate:'',fateVis:''}},fixL:'페이트 기록 지우기'});
+  if(m){const k=partnersIn(m[1])[0];if(k&&!isVamp(SPECIES[k]))I.push({id:'fateA',scope:'sec',msg:`${VN_NAMES[k]}은(는) 뱀파이어가 아니라 페이트를 느끼지 못해요.`,fix:{priv:{fate:'',fateVis:''}},fixL:'페이트 기록 지우기'});}
+  if(q.bond&&isHuman(P.race)&&partnersIn(q.bond).some(k=>isHuman(SPECIES[k])))I.push({id:'bond',scope:'sec',msg:'인간끼리는 블러디드를 맺을 수 없어요.',fix:{priv:{bond:''}},fixL:'블러디드 기록 지우기'});
+  return I;}
+function profMerged(patch){const o=JSON.parse(JSON.stringify(PROF));for(const [k,v] of Object.entries(patch)){if(k==='priv')Object.assign(o.priv,v);else o[k]=v;}return o;}
+function adoptChecked(patch,host,done){const before=new Set(profIssues().map(i=>i.id)),after=profIssues(profMerged(patch)).filter(i=>!before.has(i.id));
+  if(!after.length){profSet(patch,true);done&&done(true);return;}
+  const blocked=after.some(i=>Object.keys(i.fix).some(k=>k!=='priv'&&k in patch));
+  const old=host&&host.querySelector('.adopt-ask');if(old)old.remove();
+  const box=document.createElement('div');box.className='reg-warn confirm adopt-ask';
+  box.innerHTML=`<b>${blocked?'이대로는 적을 수 없어요':'반영하면 맞지 않는 기록이 생겨요'}</b>${after.map(i=>`<div>⚠ ${i.msg}${blocked?'':' → '+i.fixL}</div>`).join('')}
+    <div class="use-row">${blocked?'':'<button class="exam-btn" data-ok>함께 고쳐서 반영</button>'}<button class="exam-btn sub" data-no>${blocked?'확인':'취소'}</button></div>`;
+  (host||examCard).append(box);box.scrollIntoView({block:'nearest'});
+  const ok=box.querySelector('[data-ok]');if(ok)ok.onclick=()=>{const p=JSON.parse(JSON.stringify(patch));after.forEach(i=>{for(const [k,v] of Object.entries(i.fix)){if(k==='priv')p.priv=Object.assign(p.priv||{},v);else p[k]=v;}});profSet(p,true);box.remove();done&&done(true);};
+  box.querySelector('[data-no]').onclick=()=>{box.remove();done&&done(false);};}
+function profWarn(){return profIssues().map(i=>i.msg);}
+function profWarnOld(){const w=[];if(PROF.redpin==='레드핀 장학생'&&!redpinOK())w.push('레드핀은 인간 A·S 등급만 신청할 수 있어요. 종족·등급 또는 전형을 확인해 주세요.');
   if(PROF.priv.fate&&/나→/.test(PROF.priv.fate)&&PROF.race&&!isVamp(PROF.race))w.push('페이트는 뱀파이어만 느낄 수 있어요. ‘내가 누군가를 블러디로’ 설정을 확인해 주세요.');
   if(PROF.priv.bond&&isHuman(PROF.race)&&/제이미|펠릭스|레인|마야/.test(PROF.priv.bond))w.push('인간끼리는 블러디드를 맺을 수 없어요. 결속 설정을 확인해 주세요.');return w;}
-function personaText(withPriv){const P=PROF,L=[];const add=(k,v)=>{if(v)L.push(`${k}: ${v}`);};
-  L.push('[페르소나]');add('이름',P.name.trim());add('종족',P.race?(P.race+(P.race==='후천 알터'&&P.origin?`(원래 ${P.origin})`:'')):'');
-  if(P.grade&&P.gradePublic)add('혈액 등급',P.grade);add('나이',P.age.trim());
-  if(P.scent)add(isVamp(P.race)?'노트':'일반향',P.scent.trim());
-  add('소속',[P.faculty,P.year].filter(Boolean).join(' '));if(P.redpin)add('전형',P.redpin);
-  add('진영',P.faction);if(P.council)add('학생회','활동 관심');add('기프트·에코',P.gift.trim());
-  if(withPriv){const q=P.priv,M=[];if(P.grade&&!P.gradePublic)M.push(`혈액 등급: ${P.grade} (비공개)`);if(q.fate)M.push(`페이트: ${q.fate}${q.fateVis?` · ${q.fateVis}`:''}`);if(q.bond)M.push(`블러디드: ${q.bond}`);if(q.sponsor)M.push(`후원 계약: ${q.sponsor}`);if(q.bg.trim())M.push(`배경: ${q.bg.trim()}`);
-    if(M.length){L.push('[비공개 시작 설정 — 유저 선택]');L.push(...M);}}
-  return L.length>1?L.join('\n'):'[페르소나]\n(아직 정한 항목이 없어요)';}
+/* compact one-line user note for Crack. The card keeps every detail; only the copied text is compressed.
+   NOTE_GOAL values are editing targets, not a confirmed platform limit. */
+const NOTE_GOAL={pub:100,all:200};
+function noteLines(P){P=P||PROF;const q=P.priv||{},T=[],S=[],tr=s=>String(s||'').replace(/\s+/g,' ').trim();
+  if(tr(P.name))T.push(tr(P.name));
+  const age=tr(P.age);if(age)T.push(/^\d+$/.test(age)?age+'세':age);
+  let race=P.race?P.race+(P.race==='후천 알터'&&P.origin?`(원래 ${P.origin})`:''):'';
+  if(P.grade&&P.gradePublic)race=(race?race+' ':'혈액 ')+P.grade+'급';if(race)T.push(race);
+  const sc=tr(P.scent);if(sc)T.push(isVamp(P.race)?`${sc} 노트`:(/향$/.test(sc)?sc:sc+'향'));
+  if(P.faculty||P.year)T.push(P.faculty&&P.year?P.faculty.replace(/학부$/,'')+P.year:(P.faculty||P.year));
+  if(P.redpin)T.push(P.redpin==='레드핀 장학생'?'레드핀':'일반전형');
+  if(P.factions&&P.factions.length)T.push(P.factions.join('·'));else if(P.faction==='무소속')T.push('무소속');
+  if(P.council)T.push('학생회 관심');
+  const g=tr(P.gift);if(g)T.push(/기프트|에코/.test(g)?g:'기프트:'+g);
+  if(P.grade&&!P.gradePublic)S.push(`혈액 ${P.grade}급(비밀)`);
+  const f=tr(q.fate);if(f){let m,s;const v=q.fateVis?'·'+q.fateVis:'';
+    if((m=f.match(/나\s*→\s*([^)\s,]+)/)))s=`나→${m[1]}(페이트${v})`;else if((m=f.match(/([^\s(,]+?)\s*→\s*나/)))s=`${m[1]}→나(페이트${v})`;else s=`페이트:${f}${q.fateVis?`(${q.fateVis})`:''}`;S.push(s);}
+  const b=tr(q.bond);if(b){const who=(b.split(/[—:-]/).pop()||'').trim();S.push(/^희망/.test(b)?`블러디드 희망:${who}`:/결속 상태로 시작|체결/.test(b)?`블러디드 체결:${who}`:`블러디드:${b}`);}
+  if(q.sponsor)S.push({'희망':'후원 희망','이미 계약한 상태로 시작':'후원 계약','희망하지 않음':'후원 미희망'}[q.sponsor]||'후원:'+q.sponsor);
+  const bg=tr(q.bg);if(bg)S.push('배경:'+bg);
+  return {pub:T.join('/'),sec:S.length?'비밀:'+S.join(','):''};}
+function personaText(withPriv){const n=noteLines();return withPriv&&n.sec?(n.pub?n.pub+'\n'+n.sec:n.sec):n.pub;}
 function sel(id,opts,val){return `<select id="${id}">${opts.map(o=>`<option ${o===val?'selected':''} value="${o}">${o||'미정'}</option>`).join('')}</select>`;}
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-function openReg(){closeSlip();closeVN();const P=PROF,w=profWarn();examCard.dataset.view='reg';
+let REG_MODE='pub',REG_FLASH='';
+function openReg(){closeSlip();closeVN();const P=PROF;examCard.dataset.view='reg';
+  const DICE=(g,l)=>`<button class="dice" data-roll="${g}" aria-label="${l} 운명에 맡기기"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="7" cy="7" r="1.4" fill="currentColor"/><circle cx="13" cy="13" r="1.4" fill="currentColor"/><circle cx="10" cy="10" r="1.4" fill="currentColor"/></svg>${l}</button>`;
   examCard.innerHTML=`<button class="exam-x" aria-label="닫기">×</button><div class="exam-hd">Evernight Academy<b>신입생 등록증</b></div>
+  <button class="fate-roll" id="rgRoll">✦ 운명에 맡기기</button>
+  ${REG_FLASH?`<div class="reg-flash">${REG_FLASH}</div>`:''}
   <div class="reg">
+   <div class="dice-row">${DICE('blood','종족·등급·향')}${DICE('fac','학부·학년')}${DICE('faction','진영')}</div>
    <label>이름<input id="rgName" value="${esc(P.name)}" placeholder="직접 입력 또는 미정" maxlength="30"></label>
    <label>종족${sel('rgRace',['','인간','프라임','퓨어','선천 알터','후천 알터'],P.race)}</label>
    ${P.race==='후천 알터'?`<label>원래 종족${sel('rgOrigin',['','인간','프라임','퓨어'],P.origin)}</label>`:''}
@@ -2990,39 +3062,82 @@ function openReg(){closeSlip();closeVN();const P=PROF,w=profWarn();examCard.data
    <label>혈액 등급<span class="row">${sel('rgGrade',['','S','A','B','C','D'],P.grade)}<span class="chk"><input type="checkbox" id="rgGP" ${P.gradePublic?'checked':''}>공개</span></span></label>
    <label>${isVamp(P.race)?'노트':'일반향'}<input id="rgScent" value="${esc(P.scent)}" placeholder="향 한 가지" maxlength="20"></label>
    <label>학부·학년<span class="row">${sel('rgFac',['','예술학부','정치학부','과학학부','기술학부','전술학부'],P.faculty)}${sel('rgYear',['','1학년','2학년','3학년','4학년'],P.year)}</span></label>
-   <div class="reg-fac"><span class="lab">진영 <small>여러 개 선택 가능 · 자동 가입 없음</small></span><div class="fa-chk">${FAC_ALL.map(n=>`<label><input type="checkbox" class="rgF" value="${n}" ${P.factions.includes(n)?'checked':''}>${n}${n==='실리파'?' <small>확정 전</small>':''}</label>`).join('')}<label><input type="checkbox" id="rgNone" ${P.faction==='무소속'?'checked':''}>무소속</label><label><input type="checkbox" id="rgCouncil" ${P.council?'checked':''}>학생회 관심</label></div>${P.facLegacy?'<small class="hint">예전 기록은 ‘복수 소속’이라는 말만 남아 있어요. 속할 진영을 다시 골라 주세요.</small>':''}</div>
+   <div class="reg-fac"><span class="lab">진영 <small>여러 개 선택 가능</small></span><div class="fa-chk">${FAC_ALL.map(n=>`<label><input type="checkbox" class="rgF" value="${n}" ${P.factions.includes(n)?'checked':''}>${n}</label>`).join('')}<label><input type="checkbox" id="rgNone" ${P.faction==='무소속'?'checked':''}>무소속</label><label><input type="checkbox" id="rgCouncil" ${P.council?'checked':''}>학생회 관심</label></div>${P.facLegacy?'<small class="hint">예전 기록은 ‘복수 소속’이라는 말만 남아 있어요. 속할 진영을 다시 골라 주세요.</small>':''}</div>
    <label>전형${sel('rgRed',['','일반 전형','레드핀 장학생'],P.redpin)}<small class="hint">${redpinOK()?'레드핀 신청 가능':'레드핀은 인간 A·S 등급만 신청 가능'}</small></label>
    <label>기프트·에코<input id="rgGift" value="${esc(P.gift)}" placeholder="선택 · 직접 입력" maxlength="40"></label>
    <div class="reg-links"><button data-go="exam">학부 시험</button><button data-go="blood">혈액 감정</button><button data-go="faction">성향 알아보기</button><button data-go="redpin">레드핀 상담</button></div>
-   <details ${P.priv.fate||P.priv.bond||P.priv.bg?'open':''}><summary>개인 설정 메모 <small>비공개 · 플레이 시작 설정</small></summary>
+   <details ${P.priv.fate||P.priv.bond||P.priv.bg?'open':''}><summary>개인 기록 <small>비밀</small></summary>
     <label>페이트<input id="rgFate" value="${esc(P.priv.fate)}" placeholder="예: 리온의 블러디 (리온→나)" maxlength="60"></label>
     <label>페이트 공개${sel('rgFateVis',['','비밀','상대만 앎','공개'],P.priv.fateVis)}</label>
     <label>블러디드<input id="rgBond" value="${esc(P.priv.bond)}" placeholder="예: 희망 — 리온" maxlength="60"></label>
     <label>후원 계약${sel('rgSpon',['','희망하지 않음','희망','이미 계약한 상태로 시작'],P.priv.sponsor)}</label>
     <label>자유 배경<textarea id="rgBg" maxlength="400" placeholder="짧게">${esc(P.priv.bg)}</textarea></label>
    </details>
-   ${w.length?`<div class="reg-warn">${w.map(x=>'⚠ '+x).join('<br>')}</div>`:''}
-   <textarea class="reg-out" id="rgOut" readonly></textarea>
-   <div class="use-row"><button class="exam-btn" id="rgCopy">채팅용 페르소나 복사</button><button class="exam-btn sub" id="rgCopyP">비공개 설정 포함 복사</button></div>
-   <div class="reg-note" id="rgMsg">복사 후 크랙의 페르소나 또는 시작 설정에 붙여넣어 주세요. 미정 항목은 빠집니다.</div>
+   <div class="note-box"><div class="note-h">유저노트</div>
+    <div class="note-tabs" role="radiogroup" aria-label="복사 범위"><button role="radio" data-m="pub">기본</button><button role="radio" data-m="all">개인 기록 포함</button></div>
+    <textarea class="reg-out" id="rgOut" readonly placeholder="아직 적힌 항목이 없어요."></textarea>
+    <div class="note-cnt" id="rgCnt"></div><div id="rgIss"></div>
+    <button class="exam-btn" id="rgCopy">유저노트 복사</button>
+    <div class="reg-note" id="rgMsg">크랙 유저노트에 붙여넣어 주세요. 정하지 않은 항목은 빠집니다.</div></div>
    <div class="use-row">${PROF_PREV?'<button class="exam-btn sub" id="rgUndo">마지막 변경 되돌리기</button>':''}<button class="exam-btn sub" id="rgReset">전부 초기화</button></div>
   </div>`;
-  exBind();examEl.classList.add('on');const $=id=>examCard.querySelector('#'+id),out=$('rgOut');out.value=personaText(false);
+  exBind();examEl.classList.add('on');REG_FLASH='';const $=id=>examCard.querySelector('#'+id),out=$('rgOut');
+  const refresh=()=>{const all=REG_MODE==='all',t=personaText(all),I=profIssues().filter(i=>all||i.scope==='pub'),goal=NOTE_GOAL[REG_MODE],n=noteLines();
+    out.value=t;examCard.querySelectorAll('.note-tabs button').forEach(b=>{const on=b.dataset.m===REG_MODE;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});
+    $('rgCnt').innerHTML=t?`${t.length}자${t.length>goal?` <b>· 권장 ${goal}자를 넘었어요. 길게 쓴 항목을 직접 줄여 주세요.</b>`:` · 권장 ${goal}자 이내`}`+(all&&!n.sec?' · 개인 기록이 비어 있어요':''):'';
+    $('rgIss').innerHTML=I.length?`<div class="reg-warn">${I.map((i,j)=>`<div>⚠ ${i.msg} <button class="fixb" data-i="${j}">${i.fixL}</button></div>`).join('')}<div class="sm">맞지 않는 기록이 있으면 복사할 수 없어요.</div></div>`:'';
+    $('rgIss').querySelectorAll('.fixb').forEach(b=>b.onclick=()=>profSet(I[+b.dataset.i].fix));
+    const c=$('rgCopy');c.textContent=all?'개인 기록 포함 복사':'유저노트 복사';c.disabled=!t||I.length>0;};
+  examCard.querySelectorAll('.note-tabs button').forEach(b=>b.onclick=()=>{REG_MODE=b.dataset.m;refresh();});
+  examCard.querySelectorAll('[data-roll]').forEach(b=>b.onclick=()=>openRoll([b.dataset.roll]));$('rgRoll').onclick=()=>openRoll();
+  const fl=examCard.querySelector('.reg-flash [data-fate]');if(fl)fl.onclick=()=>{closeExam();openFate();};
   const bindV=(id,key,priv,rer)=>{const el=$(id);if(!el)return;el.addEventListener(el.tagName==='SELECT'||el.type==='checkbox'?'change':'input',()=>{const v=el.type==='checkbox'?el.checked:el.value;
-    if(priv){PROF.priv[key]=v;}else PROF[key]=v;profSave();out.value=personaText(false);if(rer)openReg();});};
-  bindV('rgName','name');bindV('rgRace','race',0,1);bindV('rgOrigin','origin');bindV('rgAge','age');bindV('rgGrade','grade',0,1);bindV('rgGP','gradePublic');bindV('rgScent','scent');
+    if(priv){PROF.priv[key]=v;}else PROF[key]=v;profSave();if(rer)openReg();else refresh();});};
+  bindV('rgName','name');bindV('rgOrigin','origin');bindV('rgAge','age');const chk=(id,key)=>{const el=$(id);if(el)el.onchange=()=>{const p={[key]:el.value};if(key==='race'&&el.value!=='후천 알터')p.origin='';adoptChecked(p,$('rgIss'),()=>openReg());};};chk('rgRace','race');chk('rgGrade','grade');chk('rgRed','redpin');bindV('rgGP','gradePublic');bindV('rgScent','scent');
   bindV('rgFac','faculty');bindV('rgYear','year');
   const facSync=none=>{const l=[...examCard.querySelectorAll('.rgF:checked')].map(x=>x.value);if(none&&$('rgNone').checked)examCard.querySelectorAll('.rgF').forEach(x=>x.checked=false);
-    else if(l.length)$('rgNone').checked=false;const L=none&&$('rgNone').checked?[]:l;PROF.factions=L;PROF.faction=$('rgNone').checked?'무소속':L.join(' · ');delete PROF.facLegacy;profSave();out.value=personaText(false);};
-  examCard.querySelectorAll('.rgF').forEach(x=>x.onchange=()=>facSync(false));$('rgNone').onchange=()=>facSync(true);bindV('rgCouncil','council');bindV('rgRed','redpin',0,1);bindV('rgGift','gift');
+    else if(l.length)$('rgNone').checked=false;const L=none&&$('rgNone').checked?[]:l;PROF.factions=L;PROF.faction=$('rgNone').checked?'무소속':L.join(' · ');delete PROF.facLegacy;profSave();refresh();};
+  examCard.querySelectorAll('.rgF').forEach(x=>x.onchange=()=>facSync(false));$('rgNone').onchange=()=>facSync(true);bindV('rgCouncil','council');bindV('rgGift','gift');
   bindV('rgFate','fate',1);bindV('rgFateVis','fateVis',1);bindV('rgBond','bond',1);bindV('rgSpon','sponsor',1);bindV('rgBg','bg',1);
-  const copy=priv=>{const t=personaText(priv);out.value=t;const done=ok=>{$('rgMsg').textContent=ok?'복사했어요 ✓ 크랙 페르소나 또는 시작 설정에 붙여넣어 주세요.':'자동 복사가 막혀 있어요. 위 칸의 글을 길게 눌러 직접 복사해 주세요.';if(!ok){out.focus();out.select();}};
+  refresh();
+  const copy=()=>{const t=out.value;if(!t)return;const done=ok=>{$('rgMsg').textContent=ok?`복사했어요 ✓ ${t.length}자 · 크랙 유저노트에 붙여넣어 주세요.`:'자동 복사가 막혀 있어요. 위 칸의 글을 길게 눌러 직접 복사해 주세요.';if(!ok){out.focus();out.select();}};
     if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>done(true),()=>done(false));else{try{out.select();done(document.execCommand('copy'));}catch(e){done(false);}}};
-  $('rgCopy').onclick=()=>copy(false);$('rgCopyP').onclick=()=>{out.value=personaText(true);$('rgMsg').textContent='비공개 설정이 포함된 미리보기예요. 한 번 더 누르면 복사합니다.';$('rgCopyP').onclick=()=>copy(true);};
+  $('rgCopy').onclick=copy;
   if($('rgUndo'))$('rgUndo').onclick=()=>{PROF=PROF_PREV;PROF_PREV=null;profSave();openReg();};
   $('rgReset').onclick=()=>{if($('rgReset').dataset.sure){PROF_PREV=JSON.parse(JSON.stringify(PROF));PROF=PROF0();profSave();openReg();}else{$('rgReset').dataset.sure=1;$('rgReset').textContent='한 번 더 누르면 초기화';}};
   examCard.querySelectorAll('.reg-links button').forEach(b=>b.onclick=()=>{closeExam();({exam:openExam,blood:openBlood,faction:openFaction,redpin:openRedpin})[b.dataset.go]();});}
 
+
+/* ===== V3.3 · 운명에 맡기기 — random registration, previewed before anything is written ===== */
+const FAC_RAND=['순혈파','개방파','독립파','무소속'];   /* factions confirmed for play + unaffiliated; council is never drawn */
+const FACS5=['예술학부','정치학부','과학학부','기술학부','전술학부'],YEARS=['1학년','2학년','3학년','4학년'];
+const FATE_NONE_RATE=0;   /* share of '아무도 아님' when the garden draws at random — left at 0 until the rarity is decided */
+function rollDraft(groups,fill){const P=PROF,D={},empty=k=>!P[k];
+  if(groups.includes('blood')){const b=rollBlood();if(!fill||empty('race')){D.race=b.R.ko;if(D.race!==P.race)D.origin='';}if(!fill||empty('grade'))D.grade=b.Gd[0];if(!fill||empty('scent'))D.scent=b.n;}
+  if(groups.includes('fac')){if(!fill||empty('faculty'))D.faculty=pick(FACS5);if(!fill||empty('year'))D.year=pick(YEARS);}
+  if(groups.includes('faction')&&(!fill||(!P.faction&&!(P.factions||[]).length))){const f=pick(FAC_RAND);D.faction=f;D.factions=f==='무소속'?[]:[f];}
+  return D;}
+function openRoll(groups,fill){groups=groups||['blood','fac','faction'];
+  const has={blood:PROF.race||PROF.grade||PROF.scent,fac:PROF.faculty||PROF.year,faction:PROF.faction||(PROF.factions||[]).length};
+  if(fill===undefined&&groups.length>1&&groups.some(g=>has[g])){
+    ovShow('Leave it to Fate','운명에 맡기기',`<div class="exam-narr"><b>어디까지 운명에 맡길까요?</b>이름과 관계, 개인 기록은 그대로예요.</div>
+     <div class="rp-c"><button class="exam-op go" id="rlFill">빈칸만 채우기</button><button class="exam-op" id="rlAll">전부 다시 뽑기</button><button class="exam-op" id="rlNo">취소</button></div>`);
+    examCard.querySelector('#rlFill').onclick=()=>openRoll(groups,true);examCard.querySelector('#rlAll').onclick=()=>openRoll(groups,false);examCard.querySelector('#rlNo').onclick=openReg;return;}
+  const D=rollDraft(groups,!!fill),race=D.race!==undefined?D.race:PROF.race,rows=[];
+  const row=(l,k,v)=>{if(D[k]===undefined)return;const old=k==='faction'?(PROF.faction||''):PROF[k];rows.push([l,v||D[k],old&&old!==D[k]?old:'']);};
+  row('종족','race');row('혈액 등급','grade',D.grade&&D.grade+'급');row(isVamp(race)?'노트':'일반향','scent');row('학부','faculty');row('학년','year');row('진영','faction');
+  if(!rows.length){ovShow('Leave it to Fate','운명에 맡기기',`<div class="exam-narr"><b>채울 빈칸이 없어요.</b></div><div class="use-row"><button class="exam-btn" id="rlAll">전부 다시 뽑기</button><button class="exam-btn sub" id="rlNo">돌아가기</button></div>`);
+    examCard.querySelector('#rlAll').onclick=()=>openRoll(groups,false);examCard.querySelector('#rlNo').onclick=openReg;return;}
+  const notes=[];if(race==='후천 알터'&&D.race)notes.push('원래 종족은 등록증에서 직접 골라 주세요.');
+  const g=D.grade||PROF.grade;if(isHuman(race)&&(g==='A'||g==='S'))notes.push('레드핀 신청 자격이 있어요. 신청은 직접 고를 수 있어요.');
+  ovShow('Leave it to Fate','운명에 맡기기',`<div class="roll-card" id="rlCard">${rows.map((r,i)=>`<div class="roll-row" style="--d:${(i*.14).toFixed(2)}s"><b>${r[0]}</b><span>${esc(r[1])}</span>${r[2]?`<small>기존 ${esc(r[2])}을(를) 덮어써요</small>`:''}</div>`).join('')}<div class="roll-seal">✦</div></div>
+   ${notes.map(n=>`<div class="next">${n}</div>`).join('')}
+   <div class="use-row"><button class="exam-btn" id="rlUse">등록증에 반영</button><button class="exam-btn sub" id="rlAgain">다시 뽑기</button><button class="exam-btn sub" id="rlNo">취소</button></div><div id="rlHost"></div>`);
+  setTimeout(sfxStamp,rows.length*140+120);
+  const card=examCard.querySelector('#rlCard');card.onclick=()=>card.classList.add('skip');
+  examCard.querySelector('#rlAgain').onclick=()=>openRoll(groups,!!fill);examCard.querySelector('#rlNo').onclick=openReg;
+  examCard.querySelector('#rlUse').onclick=()=>adoptChecked(D,examCard.querySelector('#rlHost'),ok=>{if(!ok)return;
+    REG_FLASH=`운명이 정한 대로 적었어요. 마음에 안 들면 ‘마지막 변경 되돌리기’. <button data-fate>운명도 만나볼까?</button>`;openReg();});}
 /* ===== V2 · 의료동 · redpin consultation ===== */
 function ovShow(title,sub,html){examCard.dataset.view='';examCard.innerHTML=`<button class="exam-x" aria-label="닫기">×</button><div class="exam-hd">${title}<b>${sub}</b></div>`+html;exBind();examCard.scrollTop=0;examCard.classList.remove('fade');void examCard.offsetWidth;examCard.classList.add('fade');examEl.classList.add('on');}
 function openRedpin(){closeSlip();closeVN();const ok=redpinOK(),unknown=!PROF.race||!PROF.grade;
@@ -3030,7 +3145,7 @@ function openRedpin(){closeSlip();closeVN();const ok=redpinOK(),unknown=!PROF.ra
    <div class="rp-elig ${ok?'ok':''}">${ok?`신청 가능 · ${PROF.race} ${PROF.grade}`:unknown?'종족·등급이 아직 미정이에요':'지금은 자격 미충족 · 일반 전형 가능'}<small>인간 A·S 등급 대상 · 경제적 약자 우선</small></div>
    ${unknown?'<div class="use-row"><button class="exam-btn" id="rpBlood">혈액 감정 받기</button><button class="exam-btn sub" id="rpReg">등록증에서 직접 설정</button></div>':''}
    <div class="rp-k"><div><b>지원</b>학비 · 기숙사 · 생활비</div><div><b>조건</b>정기 채혈 · 학업 · 품행</div></div>
-   <div class="rp-n">직접 흡혈은 언제나 <b>별도 동의</b>예요.<br>여기서 고르는 건 시작 설정이지, 실제 승인이 아니에요.</div>
+   <div class="rp-n">직접 흡혈은 언제나 <b>별도 동의</b>예요.<br>고른 전형은 등록증에 기록돼요.</div>
    <div class="rp-c"><button class="exam-op go" id="rpYes" ${ok?'':'disabled'}>레드핀으로 신청</button><button class="exam-op" id="rpNo">일반 전형으로</button><button class="exam-op" id="rpLater">나중에</button></div>
    <div class="use-row"><button class="exam-btn sub" id="rpDoc">레드핀 · 후원 안내 읽기</button></div>`);
   const $=id=>examCard.querySelector('#'+id);
@@ -3043,17 +3158,18 @@ function rpDone(red){if(red)setTimeout(sfxStamp,250);ovShow('Redpin Scholarship'
    <div class="use-row"><button class="exam-btn" id="rpSp">후원 계약 희망 여부</button><button class="exam-btn sub" id="rpCard">내 등록증</button></div>`);
   examCard.querySelector('#rpCard').onclick=()=>openReg();
   examCard.querySelector('#rpSp').onclick=()=>{ovShow('Patronage','후원 계약',`${exWho({who:'viola',name:'비올라 에델하르트',tag:'정치학부 2학년',ko:'명문가와 따로 맺는 계약이에요. 혜택을 받고, 혈액 우선권을 주죠. 소유도 연애도 아니고, 해지할 수 있어요.',en:''})}
-     <div class="rp-n">특정 인물과 자동으로 맺어지지 않아요. 희망 여부만 비공개 메모에 남아요.</div>
+     <div class="rp-n">계약 상대는 정해지지 않아요. 희망 여부만 개인 기록에 남아요.</div>
      <div class="rp-c"><button class="exam-op" data-s="희망">희망한다</button><button class="exam-op" data-s="희망하지 않음">희망하지 않는다</button><button class="exam-op" data-s="">아직 모르겠다</button></div>
      <div class="use-row"><button class="exam-btn sub" id="rpDoc">후원 계약 자세히 읽기</button></div>`);
     examCard.querySelector('#rpDoc').onclick=()=>openChapter('academy','f-6',backTo(()=>rpDone(red)));
     examCard.querySelectorAll('.rp-c button').forEach(b=>b.onclick=()=>{profSet({priv:{sponsor:b.dataset.s}},true);openReg();});};}
 /* ===== V2 · 중앙본관 · faction leanings ===== */
-const FQ=[{"who": "rosaline", "sit": "환영회. 자리마다 분위기가 다르다.", "ko": "너 어디 앉을래?", "ops": [["P", "전통을 지키는 명문가 자리"], ["O", "인간과 뱀파이어가 섞인 자리"], ["R", "인간 학생들의 자리"], ["I", "마음에 드는 빈자리"], ["", "케이크 바로 옆.", "역시 넌 뭘 좀 안다니까!"]]}, {"who": "viola", "sit": "부유한 가문이 학비를 대 주는 대신, 학생의 피를 정기적으로 받고 싶어 한다.", "ko": "조건은 공개되어 있어요. 당신이라면 어떻게 하시겠어요?", "ops": [["P", "가문의 책임 있는 후원을 믿는다"], ["O", "양쪽이 납득할 조건을 협상한다"], ["R", "대가가 충분한지 계산한다"], ["I", "다른 방법으로 학비를 마련한다"], ["", "피 말고 과제는 안 받나요?", "성적이 아주 좋으시다면 생각해 보죠."]]}, {"who": "felix", "sit": "인간이 만든 신기한 도구가 고장 나, 뱀파이어 학생과 다툼이 벌어졌다.", "ko": "저쪽은 도구 탓, 이쪽은 사용법 탓이라네요. 어떻게 할까요?", "ops": [["P", "원래 있던 뱀파이어 쪽 규칙부터 따른다"], ["O", "양쪽이 함께 새 규칙을 정한다"], ["R", "도구 결함부터 고쳐 기술을 개선한다"], ["I", "당사자끼리 해결하게 둔다"], ["", "수리비부터 청구한다.", "오. 저랑 일하실래요?"]]}, {"who": "cedric", "sit": "친구가 집안에서 정한 결혼 상대를 마음에 들어 하지 않는다.", "ko": "어떤 조언을 해 주는 게 좋을까요?", "ops": [["P", "집안의 뜻과 책임을 생각해 보라고 한다"], ["O", "가족과 대화해 보라고 한다"], ["R", "결혼의 조건을 따져 보라고 한다"], ["I", "자기 마음대로 결정하라고 한다"], ["", "일단 도주용 마차를 알아본다.", "아! 소설에서 본 장면이에요!"]]}, {"who": "ian", "sit": "축제 예산 회의가 벌써 세 시간째다.", "ko": "돈은 한정되어 있고, 원하는 건 많군요. 어디에 쓰시겠어요?", "ops": [["P", "오랫동안 이어진 전통 행사"], ["O", "두 종족이 함께 즐기는 행사"], ["R", "가장 많은 사람에게 이득이 되는 행사"], ["I", "각 모임이 직접 운영하는 행사"], ["", "회의 참석자 야식비.", "만장일치가 나올지도 모르겠군요."]]}, {"who": "eli", "sit": "뱀파이어 명문가가 연구비를 전부 대 준대. 대신 연구 주제와 결과는 그 가문이 관리한다.", "ko": "돈은 충분해. 대신 내 연구가 내 것이 아니게 되겠지. 너라면?", "ops": [["P", "가문의 관리 아래 지원을 받는다"], ["O", "서로 연구를 공유하는 조건으로 바꾼다"], ["R", "이득이 더 크다면 지원을 받는다"], ["I", "거절하고 다른 지원을 찾는다"], ["", "돈만 주고 집에 가시라고 해.", "……그게 됐으면 너한테 묻지도 않았어."]]}],FRES={"P": {"ko": "순혈파", "en": "Purists", "d": "혈통과 명문가, 전통 위에서 뱀파이어의 우위를 지키려는 비공식 세력. 노드 출신이라 해서 모두 순혈주의자는 아니다.", "lure": "품격과 책임, 오래된 질서가 주는 안정", "rub": "개방파·인간 진영과의 마찰, 레드핀을 바라보는 시선", "faces": ["cain", "cedric"]}, "O": {"ko": "개방파", "en": "Openers", "d": "외교·사교·인맥으로 교류와 공존을 꾀한다. 새 질서에서 자리를 얻으려는 실리도 함께다.", "lure": "사교와 협상으로 섬 전체를 움직이는 힘", "rub": "순혈파의 반발, 교류 뒤에 숨은 계산", "faces": ["viola", "rosaline"]}, "R": {"ko": "실리파", "en": "Pragmatists", "d": "인간 실리파. 에덴의 자본과 기술, 에코로 인간의 권익과 영향력을 넓힌다. 구성원의 동기는 저마다 다르다.", "lure": "기술과 자본으로 바꾸는 현실", "rub": "뱀파이어 명문가와의 이해 충돌", "faces": [], "note": "고서 기준 · 고정 인물 없음 · 포함 여부 확정 전"}, "I": {"ko": "독립파", "en": "Independents", "d": "정보와 거래, 비공식 인맥으로 움직이며 종족·가문의 정치에 얽매이지 않으려 한다.", "lure": "누구에게도 묶이지 않는 자유", "rub": "어느 편에도 서지 않는다는 의심", "faces": ["eli", "rion", "felix"]}};let FA=[];
+const FQ=[{"who": "rosaline", "sit": "환영회. 자리마다 분위기가 다르다.", "ko": "너 어디 앉을래?", "ops": [["P", "전통을 지키는 명문가 자리"], ["O", "인간과 뱀파이어가 섞인 자리"], ["R", "인간 학생들의 자리"], ["I", "마음에 드는 빈자리"], ["", "케이크 바로 옆.", "역시 넌 뭘 좀 안다니까!"]]}, {"who": "viola", "sit": "부유한 가문이 학비를 대 주는 대신, 학생의 피를 정기적으로 받고 싶어 한다.", "ko": "조건은 공개되어 있어요. 당신이라면 어떻게 하시겠어요?", "ops": [["P", "가문의 책임 있는 후원을 믿는다"], ["O", "양쪽이 납득할 조건을 협상한다"], ["R", "대가가 충분한지 계산한다"], ["I", "다른 방법으로 학비를 마련한다"], ["", "피 말고 과제는 안 받나요?", "성적이 아주 좋으시다면 생각해 보죠."]]}, {"who": "felix", "sit": "인간이 만든 신기한 도구가 고장 나, 뱀파이어 학생과 다툼이 벌어졌다.", "ko": "저쪽은 도구 탓, 이쪽은 사용법 탓이라네요. 어떻게 할까요?", "ops": [["P", "원래 있던 뱀파이어 쪽 규칙부터 따른다"], ["O", "양쪽이 함께 새 규칙을 정한다"], ["R", "도구 결함부터 고쳐 기술을 개선한다"], ["I", "당사자끼리 해결하게 둔다"], ["", "수리비부터 청구한다.", "오. 저랑 일하실래요?"]]}, {"who": "cedric", "sit": "친구가 집안에서 정한 결혼 상대를 마음에 들어 하지 않는다.", "ko": "어떤 조언을 해 주는 게 좋을까요?", "ops": [["P", "집안의 뜻과 책임을 생각해 보라고 한다"], ["O", "가족과 대화해 보라고 한다"], ["R", "결혼의 조건을 따져 보라고 한다"], ["I", "자기 마음대로 결정하라고 한다"], ["", "일단 도주용 마차를 알아본다.", "아! 소설에서 본 장면이에요!"]]}, {"who": "ian", "sit": "축제 예산 회의가 벌써 세 시간째다.", "ko": "돈은 한정되어 있고, 원하는 건 많군요. 어디에 쓰시겠어요?", "ops": [["P", "오랫동안 이어진 전통 행사"], ["O", "두 종족이 함께 즐기는 행사"], ["R", "가장 많은 사람에게 이득이 되는 행사"], ["I", "각 모임이 직접 운영하는 행사"], ["", "회의 참석자 야식비.", "만장일치가 나올지도 모르겠군요."]]}, {"who": "eli", "sit": "뱀파이어 명문가가 연구비를 전부 대 준대. 대신 연구 주제와 결과는 그 가문이 관리한다.", "ko": "돈은 충분해. 대신 내 연구가 내 것이 아니게 되겠지. 너라면?", "ops": [["P", "가문의 관리 아래 지원을 받는다"], ["O", "서로 연구를 공유하는 조건으로 바꾼다"], ["R", "이득이 더 크다면 지원을 받는다"], ["I", "거절하고 다른 지원을 찾는다"], ["", "돈만 주고 집에 가시라고 해.", "……그게 됐으면 너한테 묻지도 않았어."]]}],FRES={"P": {"ko": "순혈파", "en": "Purists", "d": "혈통과 명문가, 전통 위에서 뱀파이어의 우위를 지키려는 비공식 세력. 노드 출신이라 해서 모두 순혈주의자는 아니다.", "lure": "품격과 책임, 오래된 질서가 주는 안정", "rub": "개방파·인간 진영과의 마찰, 레드핀을 바라보는 시선", "faces": ["cain", "cedric"]}, "O": {"ko": "개방파", "en": "Openers", "d": "외교·사교·인맥으로 교류와 공존을 꾀한다. 새 질서에서 자리를 얻으려는 실리도 함께다.", "lure": "사교와 협상으로 섬 전체를 움직이는 힘", "rub": "순혈파의 반발, 교류 뒤에 숨은 계산", "faces": ["viola", "rosaline"]}, "R": {"ko": "실리파", "en": "Pragmatists", "d": "인간 실리파. 에덴의 자본과 기술, 에코로 인간의 권익과 영향력을 넓힌다. 구성원의 동기는 저마다 다르다.", "lure": "기술과 자본으로 바꾸는 현실", "rub": "뱀파이어 명문가와의 이해 충돌", "faces": [], "note": "이름이 알려진 인물은 없다."}, "I": {"ko": "독립파", "en": "Independents", "d": "정보와 거래, 비공식 인맥으로 움직이며 종족·가문의 정치에 얽매이지 않으려 한다.", "lure": "누구에게도 묶이지 않는 자유", "rub": "어느 편에도 서지 않는다는 의심", "faces": ["eli", "rion", "felix"]}};let FA=[];
 function openFaction(){closeSlip();closeVN();FA=[];
   ovShow('Factions of the Isle','진영 성향 알아보기',`<div class="exam-narr"><b>섬의 세력 중, 당신과 가까운 곳은?</b>결과는 가입이 아니라 추천이에요.</div>
    ${exWho({...VN_FULL.luca?{who:'luca',name:'루카 에델하르트',tag:'정치학부 2학년 · 학생회장'}:{},ko:'학생회만 공식이고, 나머지는 비공식이야. 겹쳐 속해도 돼. …솔직하게.',en:'The Council is official; the other factions are not, and you may belong to more than one. …Answer honestly.'})}
-   <button class="exam-op go" id="faGo">시작하기</button>`);examCard.querySelector('#faGo').onclick=()=>faQ(0);}
+   <button class="exam-op go" id="faGo">시작하기</button><button class="exam-op fate-sm" id="faFate">✦ 운명에 맡기기</button>`);examCard.querySelector('#faGo').onclick=()=>faQ(0);
+  examCard.querySelector('#faFate').onclick=()=>{const k=pick(['P','O','I','']);FA=Array(FQ.length).fill(k);faRes();};}
 function faQ(i){const q=FQ[i],c=VN_FULL[q.who]||[q.who,''],ops=q.ops.filter(o=>o[0]).sort(()=>Math.random()-.5).concat(q.ops.filter(o=>!o[0]));
   ovShow('Factions of the Isle','진영 성향 알아보기',`<div class="exam-prog">${FQ.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><div class="exam-no">${i+1} / ${FQ.length}</div><div class="exam-sit">${q.sit}</div>
    ${exWho({who:q.who,name:c[0],tag:c[1],ko:q.ko,en:''})}${ops.map(o=>`<button class="exam-op" data-k="${o[0]}"${o[2]?` data-r="${esc(o[2])}"`:''}>${o[1]}</button>`).join('')}`);
@@ -3065,12 +3181,12 @@ const FAC_ALL=['순혈파','개방파','독립파','실리파'];
 function faAdopt(list,none){profSet(none?{faction:'무소속',factions:[]}:{faction:list.join(' · '),factions:list.slice()},true);}
 function faRes(){const sc={P:0,O:0,R:0,I:0};FA.forEach(k=>{if(k)sc[k]++;});const ord=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]);
   const top=ord.filter(k=>sc[k]===sc[ord[0]]&&sc[k]>0),second=ord.find(k=>!top.includes(k)&&sc[k]>0);
-  const card=k=>{const r=FRES[k];return `<div class="fa-card"><div class="fa-h"><b>${r.ko}</b>${k==='R'?'<em>설정 확정 전</em>':''}</div>
+  const card=k=>{const r=FRES[k];return `<div class="fa-card"><div class="fa-h"><b>${r.ko}</b></div>
      <div class="kw">${FKW2[k].map(x=>`<span>${x}</span>`).join('')}</div>
      ${r.faces.length?facesHTML(r.faces):`<p class="fa-note">${r.note||''}</p>`}
      <div class="use-row"><button class="exam-btn" data-adopt="${r.ko}">등록증에 반영</button><button class="exam-btn sub" data-read="${k}">진영 안내서에서 보기</button></div></div>`;};
   const mine=PROF.factions||[];
-  const multi=`<details class="fa-multi"><summary>여러 진영에 함께 속하기</summary><div class="fa-chk">${FAC_ALL.map(n=>`<label><input type="checkbox" value="${n}" ${mine.includes(n)||top.some(k=>FRES[k].ko===n)?'checked':''}>${n}${n==='실리파'?' <small>확정 전</small>':''}</label>`).join('')}</div><button class="exam-btn sub" id="faMultiSave">고른 진영으로 반영</button></details>`;
+  const multi=`<details class="fa-multi"><summary>여러 진영에 함께 속하기</summary><div class="fa-chk">${FAC_ALL.map(n=>`<label><input type="checkbox" value="${n}" ${mine.includes(n)||top.some(k=>FRES[k].ko===n)?'checked':''}>${n}</label>`).join('')}</div><button class="exam-btn sub" id="faMultiSave">고른 진영으로 반영</button></details>`;
   ovShow('Factions of the Isle','진영 성향 알아보기',(top.length?`<div class="exam-narr"><b>${top.length>1?'공동 추천':'가장 가까운 성향'}</b></div>${top.map(card).join('')}
      ${second&&top.length===1?`<details class="fa-2"><summary>두 번째로 가까운 성향 · ${FRES[second].ko}</summary>${card(second)}</details>`:''}`
      :`<div class="exam-narr"><b>어느 쪽에도 기울지 않았어요.</b>무소속도 하나의 선택이에요.</div>`)+`
@@ -3088,9 +3204,9 @@ const SPECIES={"luca": "후천 알터", "ian": "프라임", "cain": "퓨어", "c
 const VAMPS=Object.keys(SPECIES).filter(k=>isVamp(SPECIES[k]));
 function gardenHead(t){return `<div class="vn-hd">The Conservatory<b>온실정원 · ${t}</b></div>`;}
 function openFate(){closeSlip();closeExam();const r=PROF.race,canB=!r||isVamp(r);
-  vnShow(`${gardenHead('운명의 정원')}<div class="vn-narr"><b>누군가의 운명이 된다면?</b>미리보기 · 실제 관계를 강제하지 않아요.</div>
+  vnShow(`${gardenHead('운명의 정원')}<div class="vn-narr"><b>누군가의 운명이 된다면?</b>운명이 스치는 순간.</div>
    <div class="g-opts"><button data-d="A">내가 누군가의 블러디<small>뱀파이어 9인 중 한 명이 나를 알아본다면</small></button>
-   <button data-d="B" ${canB?'':'disabled'}>내가 뱀파이어, 누군가를 블러디로<small>${canB?(r?'':'종족 미정 · 임시 체험'):'등록증 종족이 '+r+' — 페이트는 뱀파이어만 느껴요'}</small></button>
+   <button data-d="B" ${canB?'':'disabled'}>내가 뱀파이어, 누군가를 블러디로<small>${canB?(r?'':'종족 미정'):'등록증 종족이 '+r+' — 페이트는 뱀파이어만 느껴요'}</small></button>
    <button data-d="C">관계 없이 장면만<small>저장하지 않아요</small></button></div>
    <div class="vn-acts"><button class="vn-btn sub" id="gDoc">페이트 · 블러디 읽기</button></div>`,'garden');
   vnBody.querySelectorAll('.g-opts button').forEach(b=>b.onclick=()=>{if(!b.disabled)fatePick(b.dataset.d);});
@@ -3101,22 +3217,23 @@ function fatePick(d){const pool=d==='B'?Object.keys(VN_NAMES):VAMPS;
    <div class="use-row"><button class="vn-btn" id="gRand">운명에게 맡기기</button><button class="vn-btn sub" id="gNone">아무도 아님</button></div>
    <div class="vn-acts"><button class="vn-btn sub" id="gBack">처음으로</button></div>`,'garden');
   vnBody.querySelectorAll('.lg-tg button').forEach(b=>b.onclick=()=>fateScene(d,b.dataset.t));
-  vnBody.querySelector('#gRand').onclick=()=>fateScene(d,pool[Math.random()*pool.length|0]);
-  vnBody.querySelector('#gNone').onclick=()=>{vnShow(`${gardenHead('운명의 정원')}<div class="vn-narr"><b>아무도 아님</b>평생 블러디를 만나지 못하는 뱀파이어가 더 많아요. 운명 없이 고른 사랑도, 혼자 걷는 길도 하나의 삶이에요.</div><div class="vn-acts"><button class="vn-btn sub" id="gBack">처음으로</button></div>`,'garden');vnBody.querySelector('#gBack').onclick=openFate;};
+  vnBody.querySelector('#gRand').onclick=()=>{if(Math.random()<FATE_NONE_RATE)return vnBody.querySelector('#gNone').click();fateScene(d,pool[Math.random()*pool.length|0]);};
+  vnBody.querySelector('#gNone').onclick=()=>{vnShow(`${gardenHead('운명의 정원')}<div class="vn-narr"><b>아무도 아님</b>평생 블러디를 만나지 못하는 뱀파이어가 더 많아요. 운명 없이 고른 사랑도, 혼자 걷는 길도 하나의 삶이에요.</div><div class="vn-acts">${PROF.priv.fate?'<button class="vn-btn sub" id="gClear">기록된 페이트 지우기</button>':''}<button class="vn-btn sub" id="gBack">처음으로</button></div>`,'garden');vnBody.querySelector('#gBack').onclick=openFate;
+    const gc=vnBody.querySelector('#gClear');if(gc)gc.onclick=()=>{if(!gc.dataset.sure){gc.dataset.sure=1;gc.textContent=`‘${PROF.priv.fate}’ 지울까요? 한 번 더 누르면 지워요`;return;}profSet({priv:{fate:'',fateVis:''}},true);gc.textContent='지웠어요 ✓';gc.disabled=true;};};
   vnBody.querySelector('#gBack').onclick=openFate;}
 function fateScene(d,t){const f=VN_FULL[t]||[VN_NAMES[t],''],nm=VN_NAMES[t].replace(/ (교수|선생)$/,'');
   const sit=d==='B'?`${nm}의 곁을 스치는 순간, 심장의 통제가 무너진다. 송곳니가 저릿하고, 저 사람이라는 확신이 먼저 온다. ${nm}은 아무것도 느끼지 못한 채 당신을 돌아본다.`:FATE[t][0];
   vnShow(`${gardenHead('운명의 정원')}<div class="vn-stage sm"><div class="vn-pic"><img src="${bust(t)}" alt=""></div></div><div class="vn-narr sm">${sit}</div>
    ${d==='B'?'':`<div class="vn-box"><div class="vn-name">${f[0]}<small>${f[1]||''}</small></div><div class="vn-say"><span></span></div></div>`}
    <div class="vn-foot">블러디가 된 쪽에는 아무 변화도 없어요. 사랑도 동의도 강제되지 않아요.</div>
-   <div class="vn-acts">${d==='C'?'':`<button class="vn-btn" id="gUse">${/블러디/.test(PROF.priv.fate||'')&&PROF.priv.fate.includes(nm)?'비공개 메모에 있음 ✓':'비공개 메모에 저장'}</button>`}<button class="vn-btn sub" id="gOther">다른 인물</button><button class="vn-btn sub" id="gCard">${nm} 인명록</button><button class="vn-btn sub" id="gEnd">처음으로</button></div>`,'garden');
+   <div class="vn-acts">${d==='C'?'':`<button class="vn-btn" id="gUse">${/블러디/.test(PROF.priv.fate||'')&&PROF.priv.fate.includes(nm)?'개인 기록에 있음 ✓':'개인 기록에 저장'}</button>`}<button class="vn-btn sub" id="gOther">다른 인물</button><button class="vn-btn sub" id="gCard">${nm} 인명록</button><button class="vn-btn sub" id="gEnd">처음으로</button></div>`,'garden');
   if(d!=='B')vnType(vnBody.querySelector('.vn-say span'),FATE[t][1]);
   vnBody.querySelector('#gEnd').onclick=openFate;vnBody.querySelector('#gOther').onclick=()=>fatePick(d);
   vnBody.querySelector('#gCard').onclick=()=>openPerson(t,{scene:'acad',fn:()=>fateScene(d,t)});
-  const u=vnBody.querySelector('#gUse');if(u)u.onclick=()=>{profSet({priv:{fate:d==='A'?`${nm}의 블러디 (${nm}→나)`:`나의 블러디: ${nm} (나→${nm})`}},true);u.textContent='비공개 메모에 저장 ✓';u.disabled=true;};}
+  const u=vnBody.querySelector('#gUse');if(u)u.onclick=()=>{profSet({priv:{fate:d==='A'?`${nm}의 블러디 (${nm}→나)`:`나의 블러디: ${nm} (나→${nm})`}},true);u.textContent='개인 기록에 저장 ✓';u.disabled=true;};}
 function openBond(){closeSlip();closeExam();const me=PROF.race;
-  vnShow(`${gardenHead('결속의 정원')}<div class="vn-narr"><b>누구와 삶과 힘을 나눌까?</b>블러디드 효과 비교 · 본편에서는 상호 동의가 조건이에요.</div>
-   <div class="g-me">내 종족 <b>${me||'미정'}</b>${me?'':` · 가정해서 보기 ${['인간','프라임','퓨어','선천 알터','후천 알터'].map(x=>`<button data-as="${x}">${x}</button>`).join('')}`}</div>
+  vnShow(`${gardenHead('결속의 정원')}<div class="vn-narr"><b>누구와 삶과 힘을 나눌까?</b>블러디드 · 서로의 동의로 맺는 결속.</div>
+   <div class="g-me">내 종족 <b>${me||'미정'}</b>${me?'':` · 골라서 보기 ${['인간','프라임','퓨어','선천 알터','후천 알터'].map(x=>`<button data-as="${x}">${x}</button>`).join('')}`}</div>
    <div class="lg-tg">${Object.keys(VN_NAMES).map(t=>`<button data-t="${t}"><i style="background-image:url('${bust(t)}')"></i><span>${VN_NAMES[t]}</span><em>${SPECIES[t]}</em></button>`).join('')}</div>`,'garden');
   vnBody.querySelectorAll('.g-me button').forEach(b=>b.onclick=()=>{BOND_AS=b.dataset.as;vnBody.querySelectorAll('.g-me button').forEach(x=>x.classList.toggle('on',x===b));});
   vnBody.querySelectorAll('.lg-tg button').forEach(b=>b.onclick=()=>bondView(b.dataset.t));}
@@ -3135,8 +3252,8 @@ function bondView(t){const me=PROF.race||BOND_AS||'인간',them=SPECIES[t],nm=VN
     body=`<div class="b-cards">${cards.map(c=>`<div class="b-card"><small>${c[0]}</small><b>${c[1]}</b>${c[2]?`<em>${c[2]}</em>`:''}</div>`).join('')}</div>
      <div class="b-rule">동시에 한 사람 · 쌍방 동의 · 어느 쪽이든 해제 가능${alt(me)||alt(them)?' · 알터의 퓨어 피 의존은 결속으로 해결되지 않음':''}</div>`;}
   vnShow(`${gardenHead('결속의 정원')}<div class="lg-talk"><div class="ph"><img src="${bust(t)}" alt=""></div><div class="vn-box"><div class="vn-name">${f[0]}<small>${them}</small></div><div class="vn-say"><span></span></div></div></div>
-   <div class="b-pair">나(${me}${PROF.race?'':' · 가정'}) × ${nm}(${them})</div>${body}
-   <div class="vn-foot">${nm}의 실제 동의나 마음을 정하지 않아요.</div>
+   <div class="b-pair">나(${me}) × ${nm}(${them})</div>${body}
+   <div class="vn-foot">결속은 서로의 동의로만 맺어져요.</div>
    <div class="vn-acts">${body.includes('b-no')?'':'<button class="vn-btn" id="bWish">결속 희망으로 기록</button><button class="vn-btn sub" id="bStart">합의하에 결속한 채 시작</button>'}<button class="vn-btn sub" id="bDoc">유지 · 휴면 · 해제 규칙</button><button class="vn-btn sub" id="bBack">다른 인물</button></div>`,'garden');
   vnType(vnBody.querySelector('.vn-say span'),BONDLN[t]);
   vnBody.querySelector('#bBack').onclick=openBond;
@@ -3176,7 +3293,7 @@ function buildIndex(){const I=[];const add=o=>{o.tN=normS(o.title);o.alN=(o.al||
     go:()=>{SRCH_BACK=false;closeVN();showScene('acad');setTimeout(()=>showInfo(p[0],p[1],p[2]),120);}});});
   /* factions */
   Object.entries(FAC_KO).forEach(([k,ko])=>{const t=TPL('f-fc-'+k),b=t&&t.querySelector('.fc-belief');
-    add({cat:'진영',id:'f:'+k,title:ko+(k==='prag'?' (확정 전)':''),al:[ko,'진영','세력',k==='council'?'학생회실':''],short:b?b.textContent.trim():'',go:()=>{SRCH_BACK=false;openChapter('factions','f-fc-'+k,shawRet());}});});
+    add({cat:'진영',id:'f:'+k,title:ko,al:[ko,'진영','세력',k==='council'?'학생회실':''],short:b?b.textContent.trim():'',go:()=>{SRCH_BACK=false;openChapter('factions','f-fc-'+k,shawRet());}});});
   /* calendar months */
   BOOKS.calendar.items.filter(x=>/^f-m\d+$/.test(x)).forEach(id=>{const t=TPL(id);if(!t)return;const ci=[...t.querySelectorAll('.ci')].map(c=>c.textContent.trim());
     add({cat:'일정',id:'c:'+id,title:t.dataset.toc||id,al:[(t.dataset.toc||'').split('·')[0].trim(),'학사일정','일정'],body:ci.join(' '),short:(ci[0]||'').slice(0,44),go:()=>{SRCH_BACK=false;openChapter('calendar',id,shawRet());}});});
