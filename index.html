@@ -1066,6 +1066,62 @@ body[data-zone=isle] .ans-h{color:#BDA78F}
 .note-box .note-chk{flex-direction:row;font-size:13px;color:var(--ink2)}
 .note-box .note-chk input{width:18px;height:18px;min-height:0;padding:0}
 .gf-own[hidden]{display:none!important}
+
+/* 장소 화면 · 흰 말풍선 */
+#qx{display:none!important}
+.tk{width:min(100%,440px);display:flex;flex-direction:column;align-items:center}
+.tk-pic{height:min(34svh,280px);aspect-ratio:5/6;border-radius:50% 50% 10px 10px/38% 38% 10px 10px;overflow:hidden;background:#2a1410;border:1px solid rgba(212,80,63,.45);margin-top:8px}
+.tk-pic img{width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block}
+.tk-who{font-family:var(--kh);font-size:16px;color:#f0e5d1;margin:10px 0 6px;text-align:center}.tk-who small{display:block;font-family:var(--ui);font-size:11.5px;color:#a8937a;margin-top:2px}
+.sb{position:relative;align-self:stretch;background:#fbf6ec;color:#30252a;border-radius:16px;padding:13px 16px;font-family:var(--ui);font-size:15.5px;line-height:1.6;margin:8px 0 6px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.sb::before{content:'';position:absolute;top:-9px;left:50%;margin-left:-9px;border:9px solid transparent;border-top:0;border-bottom-color:#fbf6ec}
+.ubs{align-self:stretch;display:flex;flex-direction:column;align-items:flex-end;gap:10px;margin-top:12px}
+.ub{position:relative;max-width:92%;min-height:46px;background:#fff;color:#30252a;border:1px solid #e6d8c6;border-radius:20px 20px 4px 20px;padding:11px 18px;font-family:var(--ui);font-size:15.5px;line-height:1.45;text-align:left;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.28);transition:transform .12s,box-shadow .12s}
+.ub:hover,.ub:focus-visible{transform:translateY(-1px);box-shadow:0 0 0 2px #d4503f,0 3px 0 rgba(0,0,0,.3);outline:none}
+.ub:active{transform:translateY(1px)}
+.tk-q{font-family:var(--kh);font-size:17px;color:#f0e5d1;margin:12px 0 12px;text-align:center}
+.tkc-grid{display:grid;gap:14px 10px;width:100%;grid-template-columns:repeat(2,1fr)}
+.tkc-grid.n1{grid-template-columns:minmax(0,220px);justify-content:center}.tkc-grid.n3{grid-template-columns:repeat(3,1fr)}
+.tkc-grid.doors{grid-template-columns:repeat(3,1fr);gap:12px 8px}
+.tkc{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:#f0e5d1;font-family:var(--ui)}
+.tkc img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 15%;border:1px solid rgba(212,80,63,.45);display:block;transition:transform .15s}
+.tkc b{font-family:var(--kh);font-size:15px;font-weight:400}
+.tkc .ub{max-width:100%;width:100%;border-radius:16px;text-align:center;font-size:14.5px;padding:9px 10px;min-height:44px;pointer-events:none}
+.tkc:hover img,.tkc:focus-visible img{transform:translateY(-2px)}.tkc:hover .ub,.tkc:focus-visible .ub{box-shadow:0 0 0 2px #d4503f,0 3px 0 rgba(0,0,0,.3)}
+.tkc:focus-visible{outline:none}
+.tkc-grid.doors .tkc img{border-radius:50%;aspect-ratio:1}.tkc-grid.doors .ub{font-size:13px;min-height:36px;padding:6px}
+.tk-foot{width:min(100%,440px);margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.tk-subs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.tk-subs button{min-height:36px;padding:6px 12px;background:none;border:0;border-bottom:.5px dashed rgba(212,80,63,.6);color:#cdb9a0;font-family:var(--ui);font-size:13px;cursor:pointer}
+.tk-ctl{display:flex;gap:14px;justify-content:center;margin-top:14px}
+.tk-back,.tk-info{min-height:40px;padding:6px 14px;background:none;border:.5px solid rgba(212,80,63,.45);color:#cdb9a0;font-family:var(--ui);font-size:13.5px;cursor:pointer}
+.tk-info{border-color:transparent;color:#a8937a}
+/* 사교라운지 2인 대화 */
+.sl{width:min(100%,460px);display:flex;flex-direction:column}
+.sl-log{display:flex;flex-direction:column;gap:12px;margin-top:10px;cursor:pointer}
+.sl-row{display:flex;align-items:flex-end;gap:8px}.sl-row.r{flex-direction:row-reverse}
+.sl-row img{width:52px;height:52px;flex:none;border-radius:50%;object-fit:cover;object-position:center 15%;border:1px solid rgba(212,80,63,.5)}
+.sl-b{position:relative;max-width:min(76%,330px);background:#fbf6ec;color:#30252a;border-radius:16px;padding:9px 13px;font-family:var(--ui);font-size:15px;line-height:1.55}
+.sl-b b{display:block;font-family:var(--kh);font-weight:400;font-size:12px;color:#8a2a1c;margin-bottom:1px}
+.sl-row.l .sl-b{border-bottom-left-radius:4px}.sl-row.r .sl-b{border-bottom-right-radius:4px}.sl-row.r .sl-b b{text-align:right}
+.sl-row.in{animation:slIn .28s ease-out}@keyframes slIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sl-next{margin-top:14px;display:flex;flex-direction:column;align-items:stretch}
+.sl-pick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px;width:100%}
+.sl-pick button{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;color:#f0e5d1;font-family:var(--kh);font-size:13px;min-height:44px}
+.sl-pick img{width:100%;max-width:72px;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:center 15%;border:1px solid rgba(212,80,63,.45)}
+.sl-pick button.seen img{opacity:.6}.sl-pick button:focus-visible img,.sl-pick button:hover img{box-shadow:0 0 0 2px #fff}
+.sl-sec{font-family:var(--ui);font-size:12px;letter-spacing:.14em;color:#e0604e;margin:14px 0 8px;text-align:center}
+.tk .sl-pick{margin-top:12px}
+/* 인명록 갤러리 */
+.gal-f{display:flex;gap:6px;justify-content:center;margin:10px 0 12px}
+.gal-f button{min-height:36px;padding:6px 14px;background:none;border:.5px solid rgba(212,80,63,.5);color:#cdb9a0;font-family:var(--ui);font-size:13px;cursor:pointer}
+.gal-f button.on{background:linear-gradient(#8a2a1c,#6e1a10);color:#f6ecd2;border-color:transparent}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px 8px;width:min(100%,460px)}
+.gal button{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;color:#f0e5d1;font-family:var(--ui)}
+.gal i{display:block;width:100%;aspect-ratio:4/5;background:#2a1410 center 18%/cover;border:.5px solid rgba(212,80,63,.45)}
+.gal b{font-family:var(--kh);font-size:13.5px;font-weight:400;text-align:center;line-height:1.25}.gal small{font-size:11px;color:#a8937a;text-align:center;line-height:1.3}
+.ot-sec{width:min(100%,420px);font-family:var(--ui);font-size:12px;letter-spacing:.14em;color:#e0604e;margin:12px 0 0;border-bottom:.5px solid rgba(212,80,63,.3);padding-bottom:4px}
+.ot-grid.g2{margin-top:8px}
+#gnav .gn-find{flex:0 0 auto;min-width:48px;font-size:20px;line-height:1}
 </style>
 </head>
 <body>
@@ -1097,12 +1153,12 @@ body[data-zone=isle] .ans-h{color:#BDA78F}
   <button class="sback" data-to="map">◂ 세계도</button>
   <div class="acad-head"><div class="t0">Neutral Territory · 중립 특별구역</div><h2>에버나이트 아카데미</h2><div class="t1">Evernight Academy</div></div>
   <div class="dio-wrap" id="dioWrap" aria-label="에버나이트 아카데미 미니어처 — 건물을 눌러 들어가기"><svg class="dio-moon" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#f3e8cc" stroke="#2e1e12" stroke-width="1.3"/><g fill="none" stroke="#2e1e12" stroke-width=".7" opacity=".55"><circle cx="38" cy="40" r="7"/><circle cx="60" cy="58" r="10"/><circle cx="62" cy="32" r="4"/><circle cx="35" cy="66" r="4.5"/><path d="M22 52q8 2 12 9M70 24q6 6 6 14"/></g><g stroke="#2e1e12" stroke-width=".5" opacity=".35"><path d="M66 70l8-8M70 74l9-9M58 78l14-14"/></g></svg><canvas id="dioCv"></canvas><div id="dioLabs"></div></div>
-  <div class="dio-hint">건물을 눌러 들어가 보세요 <span>·</span> 끌어서 돌려 보기</div>
+  <div class="dio-hint"><b>어디로 가 볼까?</b> 건물을 눌러 학교를 둘러보세요 <span>·</span> 끌어서 돌리기 · 두 손가락·휠로 확대</div>
   <div class="menu" id="acadMenu"></div>
   <div class="qx" id="qx" aria-label="바로 체험"><span class="qx-h">바로<br>체험</span></div>
 </section>
 <button class="retbtn" id="retBtn">◂ 돌아가기</button>
-<nav class="gnav" id="gnav" aria-label="빠른 이동"><button data-g="acad">교정</button><button data-g="ot">체험</button><button data-g="lib">도서관</button><button data-g="reg">등록증</button><button data-g="find">검색</button></nav>
+<nav class="gnav" id="gnav" aria-label="빠른 이동"><button data-g="acad">교정</button><button data-g="ppl">인물</button><button data-g="lib">도서관</button><button data-g="reg">등록증</button><button data-g="find" class="gn-find" aria-label="검색" title="검색">⌕</button></nav>
 
 <!-- ===== SCENE 3 · THE GRAND LIBRARY ===== -->
 <section class="scene" id="sLib">
@@ -2623,20 +2679,119 @@ const PLACES=[
 
 const PLACE_NOTE={"중앙본관": {"id": "main", "li": ["검은 석조 4층 고딕 건물, 정문 위 양국 문장이 높이까지 똑같이 나란히", "1층 대회랑 — 게시판·행사장·무도회장", "4층 학생회실, 옥상엔 출입 금지 종탑", "정문 앞 돌계단은 약속 장소, 해 지면 가스등"]}, "대도서관": {"id": "library", "li": []}, "사교라운지": {"id": "lounge", "li": ["중앙본관 옆 3층 별관, 흰 대리석 계단", "창가는 명문가 뱀파이어, 벽쪽은 인간 학생", "2층 개인 살롱은 밀담·혼담, 그리고 비올라의 살롱", "라운지에서 들었다면 대개 반쯤 사실"]}, "의료동": {"id": "medical", "li": ["하얀 석조 2층, 햇빛 드는 유리 로비", "1층 채혈실·약제실(진통제·조혈제)", "지하 혈액 보관고, 철문과 카드키", "늘 품절인 딸기우유 자판기"]}, "훈련장": {"id": "training", "li": ["원형 경기장 닮은 석조 건물과 모래 야외장", "기프트는 허가 구역, 에코는 등록품만", "2층 관람석엔 대련 구경꾼과 내기", "담장 너머로 해협이 보인다"]}, "온실정원": {"id": "garden", "li": ["기숙사와 대도서관 사이, 흰 철골 유리 돔", "중앙엔 휴전 기념 올리브 나무", "분수 바닥엔 연인 이름 새긴 조약돌", "밀회·고백의 명소"]}, "기숙사": {"id": "dorm", "li": ["언덕 위 붉은 벽돌 3층 세 동, 안뜰 분수", "전원 1인 1실, 레드핀실·뱀파이어실은 따로 갖춤", "통금 00:00, 사감이 기록", "분수 벤치는 통금 직전 작별 장소"]}, "상업가": {"id": "market", "li": ["교문 근처 카페·식당·상점", "무도회 철엔 양장점 대여 경쟁", "주말엔 항구 시장까지"]}};
 const PLACE_KO={main:'중앙본관',medical:'의료동',dorm:'기숙사',lounge:'사교라운지',training:'훈련장',garden:'온실정원',library:'대도서관',market:'상업가'};
-const PLACE_TAG={main:'학부 · 동아리',medical:'혈액 · 레드핀',dorm:'노크',lounge:'소문',training:'대련',garden:'블러디드 · 결속',library:'고서 · 인명록',market:'쇼의 정보상'};
+const PLACE_TAG={main:'루카 · 이안',medical:'실라스',dorm:'방문 노크',lounge:'비올라 · 로잘린',training:'딘 · 헬레나 · 아드리안',garden:'리온',library:'세드릭 · 고서',market:'펠릭스 · 제이미'};
 /* fallback list when 3D isn't available */
 {const menu=document.getElementById('acadMenu');
  PLACES.forEach(p=>{const b=document.createElement('button');
-  if(p[3]==='lib'){b.className='lib';b.innerHTML=`${p[0]}<small>${p[1]}</small><em>아카이브 열람 — 이 섬의 모든 기록</em>`;b.onclick=()=>showScene('lib');}
+  if(p[3]==='lib'){b.className='lib';b.innerHTML=`${p[0]}<small>${p[1]}</small><em>아카이브 열람 — 이 섬의 모든 기록</em>`;b.onclick=()=>showInfo(p[0],p[1],p[2]);}
   else{b.innerHTML=`${p[0]}<small>${PLACE_TAG[(PLACE_NOTE[p[0]]||{}).id]||p[1]}</small>`;b.onclick=()=>showInfo(p[0],p[1],p[2]);}
   menu.append(b);});}
-function showInfo(k,e,d){sfxChime();document.getElementById('slipK').textContent=k;document.getElementById('slipE').textContent=e;
-  const sd=document.getElementById('slipD'),n=PLACE_NOTE[k];sd.textContent=d;
-  if(n){
-    (PLACE_CTA[n.id]||[]).slice().reverse().forEach((c,i,arr)=>{const xb=document.createElement('button');xb.className='cta'+(i<arr.length-1?' sub':'');xb.innerHTML=`${c[0]}<small>${c[1]}</small>`;xb.onclick=ev=>{ev.stopPropagation();closeSlip();c[2]();};sd.prepend(xb);});
-    const mb=document.createElement('button');mb.className='more';mb.textContent='장소 자세히 · 도서관 교정 안내 →';mb.onclick=ev=>{ev.stopPropagation();openPlace(n.id);};sd.append(document.createElement('br'),mb);}
-  document.getElementById('slipW').textContent='Evernight Academy';
-  lb.classList.remove('on');slip.classList.add('on');veil.classList.add('on');}
+
+/* ---------- 장소 화면: 얼굴 + 흰 말풍선 선택지 하나로 ---------- */
+const MEET={"luca": {"sit": "학생회실 앞 복도. 서류철을 옆구리에 낀 학생회장이 걸음을 멈춘다.", "ko": "용건이 있으면 짧게. …아니면 점심은 먹었어? 본관 뒤에 괜찮은 비스트로가 있는데.", "en": "If it's business, keep it brief. …Or have you eaten? There's a decent bistro behind the Main Hall."}, "ian": {"sit": "대회랑 게시판 앞. 부회장이 공지문의 오타에 연필로 동그라미를 치고 있다.", "ko": "아, 신입생이시군요. 학교 얘기라면 얼마든지요. 공식 버전과 재미있는 버전, 어느 쪽으로 해 드릴까요?", "en": "Ah, a fresher. Happy to tell you about the school. The official version, or the interesting one?"}, "viola": {"sit": "창가 소파. 은발의 여자가 찻잔을 내려놓고, 맞은편 빈자리를 부채 끝으로 가리킨다.", "ko": "앉으세요. 여긴 누구나 오는 대살롱이니까요. 제 살롱은 위층이고, 그쪽은 초대장이 필요하답니다.", "en": "Do sit. This is the Grand Salon — everyone comes here. My salon is upstairs, and that one requires an invitation."}, "cedric": {"sit": "열람실 구석. 쌓아 둔 책 탑 너머에서 금테 안경이 반짝 고개를 든다.", "ko": "책을 찾으세요? 마침 잘 오셨습니다! 입문서로는 이 섬의 연대기를, 심심하시다면 제 괴담 목록을… 아, 괴담은 수요일부터였죠.", "en": "Looking for a book? Splendid timing! The isle's chronicle for beginners, or, if you're bored, my list of ghost — ah. Ghost stories wait until Wednesday."}, "rion": {"sit": "온실 벤치. 카메라를 든 리온이 장미 덩굴 너머에서 손을 흔든다.", "ko": "어, 마침 빛 좋을 때 왔네. 같이 한 바퀴 돌래? 사진은… 찍어도 된다고 하면 찍고.", "en": "Oh, you've come right when the light's good. Walk round with me? Photos — only if you say I may."}, "jamie": {"sit": "교문 옆 학생 식당 앞. 장바구니를 든 2학년 레드핀이 메뉴판을 손가락으로 짚는다.", "ko": "오늘은 B정식. 양 많고 싸. 고기는 화요일이 제일 실하고… 아, 신입이지? 식권은 열 장 묶음으로 사면 한 장 더 줘.", "en": "Set menu B today. Big portions, cheap. Tuesdays have the best meat — oh, you're new? Buy meal tickets in tens and you get one free."}, "cain": {"sit": "예술동 화실. 버건디 머리의 남자가 남의 캔버스 앞에서 팔짱을 끼고 있다.", "ko": "구경은 공짜야. 감상평은 안 받아. 네 안목이 내 작품을 평가할 수준은 아닐 테니까.", "en": "Looking is free. I don't take critiques, though — I doubt your eye is up to judging my work."}, "maya": {"sit": "화실 창가. 라벤더 단발의 교수가 물감 묻은 손으로 커피를 마신다.", "ko": "어, 구경 왔어? 마음에 드는 그림 있으면 말해 봐. 왜 좋은지까지 말하면… 학점은 아니고, 커피 한 잔.", "en": "Oh, come for a look? Tell me which one you like. Tell me why, and you get — not credit — a coffee."}, "eli": {"sit": "과학동 실험실. 흑백 머리의 남자가 비커 눈금을 눈높이에서 확인하고 있다.", "ko": "들어올 거면 문 닫아. 반쯤 열린 문은 열린 것도 닫힌 것도 아니야. …연구 얘기? 정확히 뭐가 궁금한데.", "en": "If you're coming in, shut the door. Half-open is neither open nor shut. …My research? What, precisely, do you want to know?"}, "rain": {"sit": "기술동 작업실. 회청빛 머리의 남자가 분해된 에코 부품 사이에 드러누워 있다.", "ko": "음. 이거? 고장 난 에코. …아니, 고장 난 게 아니라 재밌어진 거야. 구경할래?", "en": "Mm. This? A broken Echo. …No — not broken. Interesting. Want a look?"}, "adrian": {"sit": "훈련장 구석. 네이비 코트의 교수가 단검 날을 천으로 닦고 있다.", "ko": "조언? 하나만 하지. 이길 생각보다 다치지 않을 생각부터 해. …그래도 붙어 보고 싶으면 말하고.", "en": "Advice? Just one. Think about not getting hurt before you think about winning. …If you still want a go, say so."}};
+const SALON={"luca": [["viola", "같은 이름을 쓰는 우리 회장님이요? 무엇이든 손에 넣으려는 분이죠."], ["rosaline", "무서워 보이지? 실제로도 무서워. 근데 행사 예산은 제일 깔끔하게 짜 줘."], ["viola", "그래서 저는 그 손이 닿지 않는 거리에서 예산만 받아요."], ["rosaline", "언니, 그거 그냥 제일 이득 보는 자리잖아."]], "ian": [["rosaline", "이안 선배는 웃으면서 사람 놀리는 데 천재야."], ["viola", "즐거운 대화 상대죠. 서로 아무것도 공짜로 주지 않으니까요."], ["rosaline", "둘이 얘기하는 거 옆에서 들으면 꼭 체스 두는 소리 같아."], ["viola", "어머, 체스는 조용한 게임인데요."], ["rosaline", "그러니까! 조용한데 무섭다고."]], "cain": [["rosaline", "카인? 입은 진짜 험해. 근데 내 드레스 고를 때 한마디 하면 그게 정답이야."], ["viola", "취향이 까다롭죠. 저와 맞는 유일한 부분이에요."], ["rosaline", "칭찬이 '그나마 덜 촌스럽네'야. 그게 칭찬인 줄 아는 데 한 달 걸렸어."]], "cedric": [["viola", "세드릭 군은 이 섬에서 가장 순수한 분이에요. 흥정이 통하지 않는 유일한 상대랄까요."], ["rosaline", "천사야, 진짜로. 욕을 해도 칭찬으로 알아들어."], ["viola", "대신 괴담 이야기가 시작되면—"], ["rosaline", "세 시간. 시계 보고 쟀어."]], "viola": [["rosaline", "비올라 언니는… 그냥 여왕이지. 언니가 온다고 하면 파티 참석률이 두 배가 돼."], ["viola", "과장이에요. 1.8배 정도죠."], ["rosaline", "직접 셌어?!"], ["viola", "공짜로 드릴 수 있는 건 미소뿐이에요. 숫자는 유료랍니다."]], "rosaline": [["rosaline", "나? 이번 주 금요일 파티 주최자! 너도 오는 걸로 이미 적어 놨어."], ["viola", "로잘린 양의 파티는 이 섬에서 정보가 제일 많이 오가는 곳이에요."], ["rosaline", "정보? 난 그냥 다 같이 놀자는 건데?"], ["viola", "그래서 다들 마음 놓고 말하는 거랍니다."]], "eli": [["viola", "성실하고 똑똑한 학생이지요. 다만 조금 융통성이 없달까요."], ["rosaline", "조금? 걔한테 대충 다섯 시쯤 보자고 했다가 '대충'의 허용 범위부터 정했다니까?"], ["viola", "제 향수가 너무 진하다고 말해 준 분도 엘리 군이었어요. 솔직한 분은 귀하죠."], ["rosaline", "그래도 파티 오면 끝까지 남아서 컵 정리해 줘. 투덜대면서."]], "rion": [["rosaline", "리온? 입학 전부터 연애 얘기만 나오면 밤새 떠들던 친구야."], ["viola", "기다릴 줄 아는 분이에요. 어떤 거래에서든 재능이죠."], ["rosaline", "거래 말고 연애라니까, 언니. 아, 그리고 파티마다 카메라 들고 와."], ["viola", "그럼 오늘은 표정 관리를 해야겠네요."]], "felix": [["rosaline", "펠릭스한테 표 팔지 마. 아니, 사지도 마."], ["viola", "펠릭스 군과의 흥정은 즐거워요. 둘 다 이기는 법을 아니까요."], ["rosaline", "근데 왜 끝나면 항상 내가 손해 본 기분이야?"], ["viola", "그건 로잘린 양이 그 자리에 있었기 때문이죠."]], "rain": [["rosaline", "레인은 파티 와서 스피커 고치다가 끝나."], ["viola", "제 눈 대신 귀걸이 잠금쇠를 보는 분이에요. 꽤 신선한 경험이었죠."], ["rosaline", "덕분에 음악은 한 번도 안 끊겼어. 고마운데, 춤은 안 춰."]], "jamie": [["rosaline", "제이미 선배 요리 먹어 봤어? 기숙사 야식계의 전설이야."], ["viola", "살롱 초대를 그렇게 담백하게 거절한 분은 처음이었어요."], ["rosaline", "그날도 야식 만들어야 한다고 했대."], ["viola", "그래서 다음엔 초대장에 메뉴를 적어 보낼 생각이에요."]], "dean": [["rosaline", "딘 선배 인기 엄청나. 편지가 문 앞에 산처럼 쌓여."], ["viola", "미소를 지어 봤자 소용없는 분이죠. 승부 말고는 관심이 없으니까요."], ["rosaline", "그 편지 더미 위에 운동화 던져 놓고 훈련 가는 거 봤어."], ["viola", "그래서 오히려 흥미롭답니다."]], "helena": [["viola", "볼프 교수님은 노드의 전설이세요. 저희 같은 명문가도 그분 앞에선 고개를 숙이죠."], ["rosaline", "수업 듣기만 해도 등이 쫙 펴져. 그 말투 완전 멋있지 않아?"], ["viola", "다만 대련 수업 다음 날엔 계단 내려가는 법을 다시 배우게 돼요."]], "maya": [["rosaline", "마야 교수님 최고야! 털털한데 과제 마감은 칼 같아."], ["viola", "마감 연장을 부탁했다가 미소만 돌려받았답니다."], ["rosaline", "언니가 흥정에서 진 거야? 처음 들어."], ["viola", "진 게 아니라… 무승부로 해 두죠."]], "adrian": [["rosaline", "리드 교수님은 무뚝뚝한데 요리를 잘하신대. 교수진 송년회 음식을 다 하셨다더라."], ["viola", "에덴의 참전 용사세요. 그분 앞에서 노드의 노래는 부르지 않는 게 예의죠."], ["rosaline", "대신 커피 얘기는 해도 돼. 그거 하면 말이 길어지셔."]], "silas": [["rosaline", "실라스 선생님은 수다쟁이야. 채혈하러 가면 피보다 이야기를 더 많이 뽑혀서 와."], ["viola", "그래도 비밀은 잘 지키는 분이에요. 그래서인지 이 라운지엔 거의 오시지 않죠."], ["rosaline", "오셔도 문제야. 다들 건강검진 받는 기분이 된대."]]};
+const AWAY=[["ian","중앙본관 · 대회랑"],["cedric","대도서관 · 열람실"],["rion","온실정원 · 벤치"]];
+const fullOf=k=>VN_FULL[k]||STAFF_FULL[k]||[VN_NAMES[k]||k,''];
+const first=k=>(VN_NAMES[k]||k).split(' ')[0];
+const sparTo=k=>{openSpar();sparStart(k);};
+const shelfGo=()=>{closeVN();closeSlip();showScene('lib');};
+const clubGo=id=>()=>openChapter('factions',id,here());
+const PLACE_UI={
+ main:{q:'무엇이 궁금해?',cards:[['luca','저한테 맞는 학부가 궁금해요.',()=>openExam()],['ian','동아리를 추천받고 싶어요.',()=>openFaction()]],subs:[['art','화실'],['lab','실험실 · 작업실']]},
+ medical:{solo:'silas',say:'어라, 신입생이네? 무슨 일로 왔어? 어디 부러진 건 아니지?',acts:[['내 혈액이 궁금해요.',()=>openBlood()],['장학금 상담받고 싶어요.',()=>openRedpin()]]},
+ library:{solo:'cedric',say:'책을 찾으세요? 마침 잘 오셨습니다! 괴담은… 수요일부터 빌려 드리고요.',acts:[['책 좀 찾아보고 싶어요.',shelfGo],['요즘 섬에 도는 얘기 있어요?',()=>openHearsay('cedric')]]},
+ garden:{solo:'rion',say:'어, 마침 빛 좋을 때 왔네. 같이 한 바퀴 돌래? 궁금한 거 있으면 물어보고.',acts:[['블러디드가 뭔지 궁금해.',()=>openBond()],['요즘 도는 얘기 있어?',()=>openHearsay('rion')]]},
+ training:{q:'누구랑 붙어 볼래?',cards:[['dean','한판 붙자!',()=>sparTo('dean')],['helena','한 수 배우고 싶습니다.',()=>sparTo('helena')],['adrian','조언 좀 해 주세요.',()=>meet('adrian','training')]]},
+ dorm:{q:'어느 방의 문을 두드려 볼까?',doors:1},
+ market:{q:'뭐 찾는 거 있어?',cards:[['felix','궁금한 게 있어.',()=>openShaw()],['jamie','오늘 메뉴가 뭐야?',()=>meet('jamie','market')]]}};
+const SUBS={art:{k:'예술동 화실',e:'The Studio',q:'작품 구경하고 갈래?',up:'main',cards:[['cain','작품 구경해도 돼?',()=>meet('cain','art')],['maya','이 그림 얘기 들려주세요.',()=>meet('maya','art')]]},
+ lab:{k:'실험실 · 작업실',e:'The Laboratories',q:'뭘 만들고 있는지 볼래?',up:'main',cards:[['eli','무슨 연구 해?',()=>meet('eli','lab')],['rain','그거 에코야?',()=>meet('rain','lab')]]}};
+const MEET_ACT={adrian:[['대련 부탁드립니다.',()=>sparTo('adrian')]],jamie:[['장학금 상담은 어디서 받아?',()=>openRedpin()]],
+ maya:[['미술영상부는 어떤 곳이에요?',clubGo('f-fc-art')]],eli:[['에코공학회는 어떤 곳이야?',clubGo('f-fc-echo')]],rain:[['에코공학회는 어떤 곳이야?',clubGo('f-fc-echo')]],cain:[]};
+let SLIP_AT=null;
+const ub=(t,i,attr='a')=>`<button class="ub" data-${attr}="${i}">${t}</button>`;
+function talkFoot(o){return `<div class="tk-foot">${o.subs?`<div class="tk-subs">${o.subs.map(([id,l])=>`<button data-sub="${id}">${l} ›</button>`).join('')}</div>`:''}
+  <div class="tk-ctl"><button class="tk-back" id="tkBack">← 돌아가기</button>${o.info?`<button class="tk-info" id="tkInfo" aria-label="장소 안내">ⓘ 장소 안내</button>`:''}</div></div>`;}
+function bindFoot(o){vnBody.querySelector('#tkBack').onclick=()=>{closeVN();if(o.back)o.back();};
+  const inf=vnBody.querySelector('#tkInfo');if(inf)inf.onclick=()=>{closeVN();openPlace(o.info);};
+  vnBody.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>placeTalk({sub:b.dataset.sub}));}
+function soloView(hdE,hdK,k,say,acts,foot,narr){
+  vnShow(`<div class="vn-hd">${hdE}<b>${hdK}</b></div><div class="tk">
+    <div class="tk-pic"><img src="${bust(k)}" alt=""></div>${narr?`<div class="vn-narr sm">${narr}</div>`:''}
+    <div class="tk-who">${fullOf(k)[0]}<small>${fullOf(k)[1]}</small></div><div class="sb"><span></span></div>
+    <div class="ubs">${acts.map((a,i)=>ub(a[0],i)).join('')}</div></div>${talkFoot(foot)}`,'place');
+  vnType(vnBody.querySelector('.sb span'),say);
+  vnBody.querySelectorAll('.ubs [data-a]').forEach(b=>b.onclick=()=>{closeVN();acts[+b.dataset.a][1]();});bindFoot(foot);}
+function cardsView(hdE,hdK,U,foot){
+  const cards=U.doors?DOORS.map(([k])=>[k,'노크해 볼까?',()=>knockAt(k)]):U.cards;
+  vnShow(`<div class="vn-hd">${hdE}<b>${hdK}</b></div><div class="tk"><div class="tk-q">${U.q}</div>
+    <div class="tkc-grid ${U.doors?'doors':'n'+cards.length}">${cards.map(([k,t],i)=>`<button class="tkc" data-c="${i}"><img src="${bust(k)}" alt=""><b>${first(k)}</b><span class="ub">${t}</span></button>`).join('')}</div></div>${talkFoot(foot)}`,'place');
+  vnBody.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{closeVN();cards[+b.dataset.c][2]();});bindFoot(foot);}
+function placeTalk(at){closeSlip();closeExam();SLIP_AT=at;
+  if(at.sub){const U=SUBS[at.sub];const p=PLACES.find(x=>(PLACE_NOTE[x[0]]||{}).id===U.up);cardsView(U.e,U.k,U,{back:()=>placeTalk({k:p[0]})});return;}
+  const p=PLACES.find(x=>x[0]===at.k),n=PLACE_NOTE[at.k],U=PLACE_UI[n.id],foot={info:n.id,subs:U.subs};
+  if(U.solo)soloView(p[1],p[0],U.solo,U.say,U.acts,foot);else cardsView(p[1],p[0],U,foot);}
+function placeBack(){if(SLIP_AT)placeTalk(SLIP_AT);}
+function meet(k,at){const m=MEET[k];const back=at==='art'||at==='lab'?{sub:at}:{k:(PLACES.find(x=>(PLACE_NOTE[x[0]]||{}).id===at)||PLACES[0])[0]};
+  const pl=PLACES.find(x=>(PLACE_NOTE[x[0]]||{}).id===at);soloView(SUBS[at]?SUBS[at].e:(pl?pl[1]:''),SUBS[at]?SUBS[at].k:(pl?pl[0]:''),k,m.ko,MEET_ACT[k]||[],{back:()=>placeTalk(back)},m.sit);}
+function knockAt(k){openDorm();setTimeout(()=>{const d=vnBody.querySelector(`.door[data-k="${k}"]`);if(d)knock(d);},60);}
+
+/* ---------- 사교라운지: 비올라(좌)·로잘린(우) 2인 만담 ---------- */
+const SL={greeted:false,timers:[],seen:{}};
+const SL_HELLO=[['viola','어머, 신입생이군요. 차라도 한 잔 하시겠어요?'],['rosaline','언니, 차는 나중에! 궁금한 사람부터 있겠지.'],['viola','후후. 누구의 이야기를 들려드릴까요?']];
+const SL_STU=['luca','ian','cain','cedric','viola','rosaline','eli','rion','felix','rain','jamie','dean'],SL_STAFF=['helena','maya','adrian','silas'];
+function slClear(){SL.timers.forEach(clearTimeout);SL.timers=[];}
+function slRow(who,txt){return `<div class="sl-row ${who==='viola'?'l':'r'}"><img src="${bust(who)}" alt="${first(who)}"><div class="sl-b"><b>${first(who)}</b>${txt}</div></div>`;}
+function slPlay(lines,after){const log=vnBody.querySelector('.sl-log');log.innerHTML='';let i=0;slClear();
+  const step=()=>{if(!log.isConnected)return;if(i>=lines.length){after&&after();return;}log.insertAdjacentHTML('beforeend',slRow(lines[i][0],lines[i][1]));i++;
+    const n=log.lastElementChild;n.classList.add('in');n.scrollIntoView({block:'nearest',behavior:'smooth'});SL.timers.push(setTimeout(step,i===1?250:950));};
+  log.onclick=()=>{if(i>=lines.length)return;slClear();while(i<lines.length){log.insertAdjacentHTML('beforeend',slRow(lines[i][0],lines[i][1]));i++;}after&&after();};
+  step();}
+function salonShell(){vnShow(`<div class="vn-hd">The Grand Salon<b>사교라운지 · 대살롱</b></div><div class="sl"><div class="sl-log" title="누르면 바로 보기"></div><div class="sl-next"></div></div>
+  <div class="tk-ctl"><button class="tk-back" id="slBack">← 돌아가기</button></div>`,'salon');
+  vnBody.querySelector('#slBack').onclick=()=>{slClear();closeVN();if(SRCH_BACK){SRCH_BACK=false;backToSearch();}};}
+function slPicker(){const nx=vnBody.querySelector('.sl-next');
+  const face=k=>`<button data-t="${k}" class="${SL.seen[k]?'seen':''}"><img src="${bust(k)}" alt=""><b>${first(k)}</b></button>`;
+  nx.innerHTML=`<div class="tk-q">누구의 이야기가 궁금해?</div><div class="sl-pick">${SL_STU.map(face).join('')}</div><div class="sl-sec">교직원</div><div class="sl-pick">${SL_STAFF.map(face).join('')}</div>`;
+  nx.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>slTalk(b.dataset.t));}
+function slTalk(tg){SL.seen[tg]=1;const nx=vnBody.querySelector('.sl-next');nx.innerHTML='';
+  slPlay(SALON[tg],()=>{nx.innerHTML=`<div class="ubs">${ub('다른 사람 얘기도 듣고 싶어.',0)}${ub('이제 돌아갈게.',1)}</div>`;
+    nx.querySelector('[data-a="0"]').onclick=()=>{vnBody.querySelector('.sl-log').innerHTML='';slPicker();vnBody.scrollTop=0;};
+    nx.querySelector('[data-a="1"]').onclick=()=>{slClear();closeVN();if(SRCH_BACK){SRCH_BACK=false;backToSearch();}};});}
+function openSalon(tg){closeSlip();closeExam();sfxBell();salonShell();
+  if(tg&&SALON[tg]){SL.greeted=true;slTalk(tg);return;}
+  if(!SL.greeted){SL.greeted=true;slPlay(SL_HELLO,slPicker);}else slPicker();}
+/* 외부 화자(이안·세드릭·리온) — 한 사람만 말하는 소문 경로 */
+function openHearsay(sp,tg){closeSlip();closeExam();const at=Object.fromEntries(AWAY)[sp]||'';
+  const pick=()=>{const all=SL_STU.concat(SL_STAFF);soloView('Hearsay',at,sp,'누구 얘기가 궁금해?',[],{back:()=>placeBack()});
+    vnBody.querySelector('.ubs').outerHTML=`<div class="sl-pick">${all.map(k=>`<button data-t="${k}"><img src="${bust(k)}" alt=""><b>${first(k)}</b></button>`).join('')}</div>`;
+    vnBody.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>openHearsay(sp,b.dataset.t));};
+  if(!tg)return pick();
+  const line=(GOSSIP[sp]||{})[tg]||'글쎄, 그 사람 얘기는 잘 모르겠는데.';
+  soloView('Hearsay',at,sp,line,[['다른 사람 얘기도 듣고 싶어.',()=>openHearsay(sp)],['이제 돌아갈게.',()=>placeBack()]],{back:()=>placeBack()},`${first(tg)} 얘기를 꺼내자`);}
+function openLounge(o){if(o===true)return openSalon();if(o&&o.sp&&AWAY.some(([k])=>k===o.sp))return openHearsay(o.sp,o.tg);openSalon(o&&o.tg);}
+
+/* ---------- 인명록 갤러리 ---------- */
+const GAL_STAFF=['helena','maya','adrian','silas'];
+function openGallery(flt){closeSlip();closeExam();flt=flt||'all';const stu=SL_STU;
+  const list=flt==='stu'?stu:flt==='staff'?GAL_STAFF:stu.concat(GAL_STAFF);
+  vnShow(`<div class="vn-hd">Who's Who<b>학교에 누가 있을까?</b></div>
+    <div class="gal-f">${[['all',`전체 ${stu.length+GAL_STAFF.length}`],['stu',`학생 ${stu.length}`],['staff',`교직원 ${GAL_STAFF.length}`]].map(([k,l])=>`<button class="${k===flt?'on':''}" data-g="${k}">${l}</button>`).join('')}</div>
+    <div class="gal">${list.map(k=>`<button data-k="${k}"><i style="background-image:url('${bust(k)}')"></i><b>${VN_NAMES[k]}</b><small>${fullOf(k)[1]}</small></button>`).join('')}</div>
+    <div class="tk-ctl"><button class="tk-back" id="galBook">《인명록》 펼치기</button></div>`,'gallery');
+  vnBody.querySelectorAll('.gal-f button').forEach(b=>b.onclick=()=>openGallery(b.dataset.g));
+  vnBody.querySelectorAll('.gal button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;closeVN();openPerson(k,backTo(()=>openGallery(flt)));});
+  vnBody.querySelector('#galBook').onclick=()=>{closeVN();openPerson(null,here());};}
+/* ---------- 3D가 없을 때의 장소 목록 ---------- */
+function openPlaces(){closeSlip();closeExam();
+  vnShow(`<div class="vn-hd">The Grounds<b>어디로 가 볼까?</b></div>
+    <div class="ot-grid">${PLACES.map((p,i)=>`<button data-p="${i}"><b>${p[0]}</b><small>${PLACE_TAG[(PLACE_NOTE[p[0]]||{}).id]||p[1]}</small></button>`).join('')}</div>`,'places');
+  vnBody.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=PLACES[+b.dataset.p];closeVN();showInfo(p[0],p[1],p[2]);});}
+function showInfo(k,e,d){sfxChime();const n=PLACE_NOTE[k];
+  if(n&&n.id==='lounge'){openSalon();return;}
+  if(n&&PLACE_UI[n.id]){placeTalk({k});return;}
+  document.getElementById('slipK').textContent=k;document.getElementById('slipE').textContent=e;document.getElementById('slipD').textContent=d;
+  document.getElementById('slipW').textContent='Evernight Academy';lb.classList.remove('on');slip.classList.add('on');veil.classList.add('on');}
 
 function openPlace(id){closeSlip();buildBook('academy');showScene(null);
   setTimeout(()=>{const i=pages.findIndex(pg=>pg.querySelector(`[data-place="${id}"]`));if(i>0)goTo(i);},500);}
@@ -2755,7 +2910,7 @@ function bdResult(R,Gd,N){LAST_BD=[R,Gd,N];setTimeout(sfxStamp,120);const g=Gd[0
 const VN_NAMES={"luca": "루카", "ian": "이안", "cain": "카인", "cedric": "세드릭", "viola": "비올라", "rosaline": "로잘린", "eli": "엘리", "rion": "리온", "felix": "펠릭스", "rain": "레인", "jamie": "제이미", "dean": "딘", "helena": "헬레나 교수", "maya": "마야 교수", "adrian": "아드리안 교수", "silas": "실라스 선생"},VN_FULL={"luca": ["루카 에델하르트", "정치학부 2학년 · 학생회장"], "ian": ["이안 베르너", "정치학부 2학년 · 부회장"], "cain": ["카인 발레리우스", "예술학부 2학년"], "cedric": ["세드릭 애버딘", "정치학부 4학년"], "viola": ["비올라 에델하르트", "정치학부 2학년"], "rosaline": ["로잘린 벨", "예술학부 1학년"], "eli": ["엘리 로웬", "과학학부 1학년"], "rion": ["리온 애쉬", "예술학부 1학년"], "felix": ["펠릭스 쇼", "기술학부 3학년"], "rain": ["레인 휘트모어", "기술학부 1학년"], "jamie": ["제이미 클라크", "과학학부 2학년"], "dean": ["딘 헤일", "전술학부 3학년"]};
 const KNOCK2={"luca": [{"t": "open", "sit": "문이 손바닥 하나만큼 열린다. 적안이 당신을 한 번 훑는다.", "ko": "세 번째 계단에서 한 번 멈칫했지. 발소리로 알았어. 용건은 짧게.", "en": "You hesitated on the third stair. I heard it. Keep it brief."}, {"t": "open", "sit": "문이 열린다. 코트를 걸치던 중이었는지, 한쪽 소매만 끼운 채다.", "ko": "마침 식사하러 나가려던 참이야. 좋은 식당을 알아. 용건은 가면서 듣지.", "en": "I was just heading out to dine. I know a good place. You can tell me on the way."}, {"t": "voice", "sit": "안에서 펜 긁는 소리가 멈춘다. 문은 열리지 않는다.", "ko": "서류 정리 중이야. 급한 용건이 아니면 내일 학생회실로 와.", "en": "I'm going through papers. Unless it's urgent, come to the council room tomorrow."}, {"t": "silent", "sit": "노크 소리가 복도에 울렸다 사라진다. 문틈으로 불빛이 새어 나오지 않는다. 아무 대답도 없다."}], "ian": [{"t": "open", "sit": "문이 열리고, 긴 손가락이 찻잔을 내민다. 식은 차가 그의 손끝에서 다시 김을 피운다.", "ko": "마침 차가 식어 가던 참이라. …농담입니다. 방금 제가 데웠죠. 한 잔 하시겠어요?", "en": "My tea was going cold. …Joking — I just warmed it. Care for a cup?"}, {"t": "voice", "sit": "문에 「부재중」이라 적힌 카드가 걸려 있다. 그런데 안에서 콧노래가 들린다.", "ko": "계십니다만, 문을 열고 싶지는 않군요. …제법 끈기 있으시네요.", "en": "I'm in. I simply don't care to open the door. …You are persistent, I'll grant you."}, {"t": "note", "sit": "문고리에 반듯한 필체의 카드 한 장이 걸려 있다.", "ko": "학생회 일로 외출 중. 급한 분은 회장님께. 급하지 않은 분은 다음에 차라도 한잔 하시죠.", "en": "Out on council business. If urgent, see the President. If not — tea, another time."}], "cain": [{"t": "open", "sit": "문이 벌컥 열린다. 셔츠 단추를 반쯤 푼 채, 그가 당신을 위아래로 훑는다.", "ko": "노크 소리부터 촌스러워. 다음엔 리듬 좀 넣어.", "en": "Even your knock is tasteless. Put some rhythm in it next time."}, {"t": "voice", "sit": "안에서 무언가 깨지는 소리, 이어 짜증 섞인 욕설.", "ko": "지금 들어오면 너도 저 꽃병 꼴 난다. …농담이야. 꽃병이 더 예뻤어.", "en": "Come in now and you'll end up like that vase. …Joking. The vase was prettier."}, {"t": "silent", "sit": "안에서 캔버스를 긁는 듯한 소리가 들린다. 노크에는 대답이 없다."}], "cedric": [{"t": "open", "sit": "촛불 하나와 산더미 같은 통속소설. 금테 안경 너머로 눈이 반짝인다.", "ko": "마침 잘 오셨어요! 대도서관 뒤편 계단 괴담, 오늘 밤 같이 확인하러 가요!", "en": "Splendid timing! Have you heard about the back stair in the library? Let's go and see tonight!"}, {"t": "open", "sit": "문이 열리고, 그가 두 손을 모은 채 환하게 웃는다.", "ko": "이렇게 반듯한 노크라니! 정중하신 분은 처음이에요. 진심으로 감사합니다.", "en": "Three knocks! I've never met anyone so courteous. Thank you — truly."}, {"t": "note", "sit": "문에 꽃무늬 편지지가 붙어 있다.", "ko": "대도서관 서고에 있습니다. 뒤편 계단의 발소리를 확인하러 갑니다! — C. A.", "en": "In the library stacks — off to investigate the footsteps on the back stair! — C. A."}], "viola": [{"t": "open", "sit": "문이 반쯤 열린다. 그녀가 문틀에 기대 미소 짓는다.", "ko": "방문은 환영이에요. 그럼 용건부터 들어 볼까요? 제 시간은 공짜가 아니라서요.", "en": "Visitors are welcome. Shall we start with your business? My time isn't free, you see."}, {"t": "voice", "sit": "안에서 잔 부딪히는 소리와 낮은 웃음소리. 문은 열리지 않는다.", "ko": "미안해요, 지금은 선약이 있어서요. 다음엔 미리 말씀해 주세요. 시간을 비워 둘게요.", "en": "Forgive me — I have company. Do send word next time; I'll make the time."}, {"t": "note", "sit": "문에 은빛 카드가 꽂혀 있다.", "ko": "사교 일정으로 외출 중. 면담은 라운지 창가 자리로 예약해 주세요.", "en": "Out on social engagements. For an audience, kindly book the window seat in the Lounge."}], "rosaline": [{"t": "open", "sit": "노크가 끝나기도 전에 문이 열린다. 방 안이 드레스와 리본 천지다.", "ko": "왔다! 이거랑 이거 중에 뭐가 나아? 아, 금요일 파티 너도 오는 거다?", "en": "You came! Perfect. This one or this one? Oh — and you're coming on Friday, obviously."}, {"t": "voice", "sit": "문 너머로 서너 명의 웃음소리가 쏟아진다.", "ko": "누구야? 지금 무도회 파트너 투표하는 중이라 정신없어! 이따 라운지에서 보자!", "en": "Who is it? We're voting on ball partners and it's chaos! See you in the lounge later!"}, {"t": "note", "sit": "문에 리본 달린 초대장이 붙어 있다.", "ko": "금요일 밤 9시, 기숙사 라운지 파티! 드레스코드: 반짝이는 것 하나. 안 오면 데리러 감 ♡ — 로잘린", "en": "Friday, 9 p.m., party in the lounge! Dress code: one sparkly thing. Don't come and I'll fetch you ♡ — Rosaline"}], "eli": [{"t": "open", "sit": "문이 손가락 두 마디만큼 열린다. 흰 십자 동공이 당신의 신발을 내려다본다.", "ko": "신발 털고. 손 씻고. …왜 그렇게 봐. 들어오라고는 안 했어.", "en": "Wipe your feet. Wash your hands. …What? I didn't say come in."}, {"t": "voice", "sit": "안에서 유리 기구가 부딪히는 소리.", "ko": "실험 중이야. 지금 문 열면 삼 주 치 데이터가 날아가. 돌아가.", "en": "Experiment running. Open this door and three weeks of data go with it. Go away."}, {"t": "silent", "sit": "아무 대답이 없다. 문 앞 매트만 먼지 한 톨 없이 반듯하다."}], "rion": [{"t": "open", "sit": "문이 열리자마자 찰칵, 플래시가 터진다.", "ko": "와, 방금 표정 진짜 좋았어! 이건 액자에 넣을래. …왜, 싫어? 안 된다고는 하지 마.", "en": "Oh, that face was perfect! I'm framing it. …What, no? Don't tell me no."}, {"t": "note", "sit": "문에 동그란 글씨의 쪽지 한 장이 붙어 있다.", "ko": "바다 사진 찍으러 감. 기다려 줘 ♡ …진짜로.", "en": "Gone to photograph the sea. Wait for me ♡ …I mean it."}, {"t": "voice", "sit": "안에서 사진을 넘기던 소리가 멈춘다.", "ko": "아, 잠깐만! 지금 사진 고르는 중이라… 나중에 다시 와 줄래? 꼭이다?", "en": "Ah, hang on! I'm choosing photos… come back later? Promise?"}], "felix": [{"t": "open", "sit": "침대 위에 상업가 전단과 장부가 흩어져 있다.", "ko": "마침 잘 왔어요. 무도회 가면 대여, 동업할래요? 칠 대 삼. 물론 제가 칠.", "en": "Ah, perfect timing. I'm renting out masks for the ball — fancy going partners? Seventy-thirty. My seventy, naturally."}, {"t": "voice", "sit": "안에서 동전 세는 소리가 뚝 멈춘다.", "ko": "빚 받으러 온 거면 없는 사람이고요, 밥 사러 온 거면 지금 나갑니다.", "en": "If you're collecting a debt, I'm not in. If you're buying dinner, I'm on my way."}, {"t": "note", "sit": "문에 휘갈겨 쓴 메모가 붙어 있다.", "ko": "상업가 카페 알바 중 (~22시). 급한 거래는 카운터로. 외상 사절.", "en": "Working the café on the high street till ten. Urgent business at the counter. No credit."}], "rain": [{"t": "open", "sit": "한참 뒤에야 문이 열린다. 반쯤 감긴 눈이 당신이 아니라 문고리를 본다.", "ko": "음. 문고리 헐거워. …너 왜 왔는지는 안 궁금해. 문고리가 더 궁금해.", "en": "Mm. Your handle's loose. …I'm not curious why you came. The handle's more interesting."}, {"t": "note", "sit": "대답 대신 문 아래로 쪽지 한 장이 밀려 나온다.", "ko": "지금 바쁨. 폭발 안 함. 아마도.", "en": "Busy. Won't explode. Probably."}, {"t": "silent", "sit": "노크를 해도 대답이 없다. 안에 누가 있는지, 아무도 없는지조차 알 수 없다. 문고리만 조금 덜컹거린다."}], "jamie": [{"t": "open", "sit": "문이 열리자 고소한 냄새가 복도로 퍼진다. 그가 냄비를 든 채 보조개를 보이며 웃는다.", "ko": "배고프지? 마침 넉넉하게 했어. 대신 그릇은 네가 씻는 거다?", "en": "Hungry? I've made plenty. You're washing up, mind."}, {"t": "voice", "sit": "문에 「채혈 후 휴식 중」 팻말이 걸려 있다. 안에서 졸린 목소리.", "ko": "오늘 채혈 날이라 좀 누워 있어. …초콜릿 있으면 문 앞에 두고 가. 은혜는 갚을게.", "en": "Blood day — I'm lying down. …Leave any chocolate by the door. I'll pay you back."}, {"t": "note", "sit": "문에 연필로 쓴 메모가 붙어 있다.", "ko": "장 보러 감. 오늘 저녁은 스튜. — 제이미", "en": "Gone shopping. Stew tonight. — Jamie"}], "dean": [{"t": "open", "sit": "문이 벌컥 열린다. 운동복 차림의 그가 수건으로 땀을 닦으며 씩 웃는다.", "ko": "오, 마침 잘 왔다! 달리기 갈 건데 같이 뛰자. 못 따라오면 두고 간다, 진짜로.", "en": "Oh, perfect timing! Off for a run — come on. Can't keep up, I'm leaving you behind, I swear."}, {"t": "open", "sit": "문 앞에 편지와 선물 상자가 수북하다. 문이 열리고, 그가 그것들을 성큼 넘어 나온다.", "ko": "아, 그거? 내 거 맞는데 몰라, 너 다 가져. 초콜릿은 빼고. 그건 내 거야.", "en": "Oh, those? Mine, technically. Whatever — take them. Not the chocolate, though. That's mine."}, {"t": "note", "sit": "문에 짧은 쪽지가 붙어 있다. 그게 전부다.", "ko": "훈련장 감. 같이 할 사람 환영!", "en": "At the training ground. Company welcome!"}]};
 const DOORS=[["luca", "동관 401"], ["ian", "동관 402"], ["viola", "동관 403"], ["cain", "동관 405"], ["cedric", "서관 301"], ["rosaline", "서관 302"], ["rion", "서관 306"], ["dean", "서관 308"], ["eli", "북관 201"], ["felix", "북관 204"], ["rain", "북관 207"], ["jamie", "북관 108"]],KNOCK={"luca": [{"sit": "노크하자마자 문이 열린다. 올 줄 알았다는 듯, 그는 이미 문 앞에 서 있다.", "ko": "세 번째 계단에서 한 번 멈칫했지. 발소리로 알았어. 용건은 짧게.", "en": "You hesitated on the third stair. I heard it. Keep it brief."}, {"sit": "안에서 펜 긁는 소리가 멈춘다. 문은 열리지 않는다.", "ko": "지금은 바빠. …들어오지 마. “돌아가.”", "en": "I'm busy. …Don't come in. 'Go back.'", "shut": 1, "btn": "…발이 저절로 뒤로 물러난다"}], "ian": [{"sit": "문이 천천히 열리고, 긴 손가락이 찻잔을 내민다. 식어 있던 찻잔이 그의 손끝에서 다시 김을 피워 올린다.", "ko": "마침 차가 식어 가던 참이라. …농담입니다. 방금 제가 데웠죠. 들어오시겠어요?", "en": "My tea was going cold. …Joking — I just warmed it. Do come in."}, {"sit": "문에 「부재중」이라 적힌 쪽지가 붙어 있다. 그런데 안에서 콧노래가 들린다.", "ko": "없습니다. …방금 대답한 건 메아리예요.", "en": "Not in. …That was an echo you heard.", "shut": 1}], "cain": [{"sit": "문이 벌컥 열린다. 셔츠 단추를 반쯤 푼 채, 그가 당신을 위아래로 훑는다.", "ko": "노크 소리부터 촌스러워. 다음엔 리듬 좀 넣어.", "en": "Even your knock is tasteless. Put some rhythm in it next time."}, {"sit": "안에서 무언가 깨지는 소리, 이어 짜증 섞인 욕설.", "ko": "지금 들어오면 너도 저 꽃병 꼴 난다. …농담이야. 꽃병이 더 예뻤어.", "en": "Come in now and you'll end up like that vase. …Joking. The vase was prettier.", "shut": 1}], "cedric": [{"sit": "문이 열리자 촛불 하나와 산더미 같은 통속소설이 보인다. 금테 안경 너머로 그가 눈을 반짝인다.", "ko": "마침 잘 오셨어요! 대도서관 뒤편 계단 괴담 들어 보셨나요? 오늘 밤 같이 확인하러 가요!", "en": "Splendid timing! Have you heard about the back stair in the library? Let's go and see tonight!"}, {"sit": "문이 열리고, 그가 두 손을 모은 채 환하게 웃는다.", "ko": "노크를 세 번이나! 이렇게 정중하신 분은 처음이에요. 진심으로 감사합니다.", "en": "Three knocks! I've never met anyone so courteous. Thank you — truly."}], "viola": [{"sit": "문이 반쯤 열린다. 그녀가 문틀에 기대 미소 짓는다.", "ko": "방문은 환영이에요. 다만 이 방의 입장료는… 비밀 하나랍니다.", "en": "Visitors are welcome. The price of admission, though, is one secret."}, {"sit": "자수정빛 눈과 마주친 순간, 왜 노크했는지 잠깐 잊어버린다.", "ko": "어머, 무슨 일로 오셨는지 잊으셨어요? 괜찮아요. 생각나면 다시 오세요.", "en": "Oh dear, have you forgotten why you came? Never mind. Come back when you remember.", "btn": "…내가 왜 왔더라"}], "rosaline": [{"sit": "노크가 끝나기도 전에 문이 열린다. 방 안이 드레스와 리본으로 폭발해 있다.", "ko": "왔다! 마침 잘됐어. 이거랑 이거 중에 뭐가 나아? 아, 그리고 금요일 파티 너도 오는 거다?", "en": "You came! Perfect. This one or this one? Oh — and you're coming on Friday, obviously."}, {"sit": "문 너머로 서너 명의 웃음소리가 쏟아진다.", "ko": "누구야? 아무나 들어와! 지금 무도회 파트너 투표하는 중이거든. 너도 후보야.", "en": "Who is it? Come in, whoever! We're voting on ball partners — you're on the list.", "shut": 1}], "eli": [{"sit": "문이 손가락 두 마디만큼 열린다. 흰 십자 동공이 당신의 신발을 내려다본다.", "ko": "신발 털고. 손 씻고. …왜 그렇게 봐. 들어오라고는 안 했어.", "en": "Wipe your feet. Wash your hands. …What? I didn't say come in."}, {"sit": "한숨과 함께 문이 열린다. 책상 위의 펜들이 길이 순으로 정렬돼 있다.", "ko": "과제 모르는 거 있지? 표정 보면 알아. …앉아. 이번 한 번만이야.", "en": "You're stuck on the assignment. It's written all over you. …Sit. Just this once."}], "rion": [{"sit": "문이 열리자마자 찰칵, 플래시가 터진다.", "ko": "와, 방금 표정 진짜 좋았어! 이건 액자에 넣을래. …왜, 싫어? 안 된다고는 하지 마.", "en": "Oh, that face was perfect! I'm framing it. …What, no? Don't tell me no."}, {"sit": "문에 쪽지 한 장이 붙어 있다. 동그란 글씨.", "ko": "바다 사진 찍으러 감. 기다려 줘 ♡ …진짜로.", "en": "Gone to photograph the sea. Wait for me ♡ …I mean it.", "shut": 1, "note": 1}], "felix": [{"sit": "문이 열린다. 침대 위에 상업가 가게 전단과 장부가 흩어져 있다.", "ko": "아, 마침 잘 왔어요. 무도회 가면 대여 사업 하는데, 동업할래요? 수익은 칠 대 삼. 물론 제가 칠.", "en": "Ah, perfect timing. I'm renting out masks for the ball — fancy going partners? Seventy-thirty. My seventy, naturally."}, {"sit": "안에서 동전 세는 소리가 뚝 멈춘다.", "ko": "빚 받으러 온 거면 없는 사람이고요, 밥 사러 온 거면 지금 나갑니다.", "en": "If you're collecting a debt, I'm not in. If you're buying dinner, I'm on my way.", "shut": 1}], "rain": [{"sit": "한참 뒤에야 문이 열린다. 반쯤 감긴 눈이 당신이 아니라 문고리를 본다.", "ko": "음. 문고리 헐거워. …너 왜 왔는지는 안 궁금해. 문고리가 더 궁금해.", "en": "Mm. Your handle's loose. …I'm not curious why you came. The handle's more interesting."}, {"sit": "문 너머에서 금속 부딪히는 소리와 웅웅거리는 진동. 대답 대신 문 아래로 쪽지 한 장이 밀려 나온다.", "ko": "지금 바쁨. 폭발 안 함. 아마도.", "en": "Busy. Won't explode. Probably.", "shut": 1, "note": 1}], "jamie": [{"sit": "문이 열리자 고소한 냄새가 복도로 퍼진다. 그가 냄비를 든 채 보조개를 보이며 웃는다.", "ko": "배고프지? 마침 넉넉하게 했어. 대신 그릇은 네가 씻는 거다?", "en": "Hungry? I've made plenty. You're washing up, mind."}, {"sit": "문에 「레드핀실 · 채혈 후 휴식 중」 팻말이 걸려 있다. 안에서 졸린 목소리.", "ko": "오늘 채혈 날이라 좀 누워 있어. …초콜릿 있으면 문 앞에 두고 가. 은혜는 갚을게.", "en": "Blood day — I'm lying down. …Leave any chocolate by the door. I'll pay you back.", "shut": 1}], "dean": [{"sit": "문이 벌컥 열린다. 운동복 차림의 그가 수건으로 땀을 닦으며 씩 웃는다.", "ko": "오, 마침 잘 왔다! 달리기 갈 건데 같이 뛰자. 못 따라오면 두고 간다, 진짜로.", "en": "Oh, perfect timing! Off for a run — come on. Can't keep up, I'm leaving you behind, I swear."}, {"sit": "문 앞에 편지와 선물 상자가 수북하다. 문이 열리고, 그가 그것들을 성큼 넘어 나온다.", "ko": "아, 그거? 내 거 맞는데 몰라, 너 다 가져. 초콜릿은 빼고. 그건 내 거야.", "en": "Oh, those? Mine, technically. Whatever — take them. Not the chocolate, though. That's mine."}]};
-const LOUNGE=[["viola", "창가 소파"], ["ian", "카드 테이블"], ["rion", "피아노 옆"], ["cedric", "벽난로 앞"], ["rosaline", "입구 근처"]],GREET={"rosaline": "누구 얘기 듣고 싶어? 나 이 라운지 소식은 다 알아. 진짜로 다!", "rion": "누구 궁금해? 내 사진첩에 다 있어. 하나씩 보여 줄게.", "ian": "누구에 대해 여쭤보시겠어요? 공정하게 말씀드리죠. …재미있게도요.", "cedric": "아, 반가워요! 누구 이야기든 좋은 점부터 말씀드릴게요. 다들 정말 멋진 분들이거든요!", "viola": "어머, 정보를 원하세요? 좋아요. 하나에 하나. 대가는… 나중에 받을게요."},GOSSIP={"rosaline": {"luca": "회장님? 무서워 보이지? 실제로도 무서워. 근데 행사 예산은 제일 깔끔하게 짜 줘서 미워할 수가 없어.", "ian": "이안 선배는 웃으면서 사람 놀리는 데 천재야. 근데 그 웃음 뒤에 뭐가 있는지는 아무도 몰라. 궁금하지 않아?", "cain": "카인? 입은 진짜 험한데, 내 드레스 고를 때 한마디 하면 그게 정답이야. 짜증 나게.", "cedric": "세드릭 선배는 천사야. 진짜로. 욕을 해도 칭찬으로 알아들어. 대신 괴담 얘기 시작하면 세 시간이야.", "viola": "비올라 선배는… 그냥 여왕이지. 선배가 파티 온다고 하면 참석률이 두 배가 돼.", "rosaline": "나? 이번 주 금요일 파티 주최자! 너도 오는 걸로 이미 적어 놨어.", "eli": "엘리는 파티 초대하면 \"거기 위생 상태는?\"부터 물어. 그래도 결국 와서 컵 정리해 줘.", "rion": "리온? 입학 전부터 연애 얘기만 나오면 밤새 떠들던 친구야. 파티마다 카메라 들고 오니까, 너도 모르는 새에 찍혀 있을 거야.", "felix": "펠릭스한테 표 팔지 마. 아니, 사지도 마. 그 사람이랑 거래하면 항상 내가 손해 본 기분이야.", "rain": "레인은 파티 와서 스피커 고치다가 끝나. 근데 그 덕에 음악이 안 끊겨서 다들 고마워해.", "jamie": "제이미 요리 먹어 봤어? 기숙사 야식계의 전설이야. 레드핀이라 바쁠 텐데 언제 그렇게 해?", "dean": "딘 선배 인기 엄청나. 근데 본인은 몰라. 아니, 관심이 없어. 편지가 문 앞에 산처럼 쌓여도!", "helena": "볼프 교수님 수업은 듣기만 해도 등이 펴져. 그 귀족 같은 말투, 완전 멋있지 않아?", "maya": "마야 교수님 최고야! 털털한데 과제 마감은 칼 같아. 이백 살 선배들도 교수님 앞에선 꼼짝 못 해.", "adrian": "리드 교수님은 무뚝뚝한데 요리를 잘하신대. 교수진 송년회 음식을 다 교수님이 하셨다더라!", "silas": "실라스 선생님은 수다쟁이야. 채혈하러 가면 피보다 이야기를 더 많이 뽑혀서 와."}, "rion": {"luca": "회장님 사진은 한 장도 없어. 찍으려고 하면 꼭 렌즈를 보더라. …알고 있다는 듯이.", "ian": "이안 선배는 찍힐 때마다 포즈를 바꿔 줘. 협조적인데, 사진마다 표정이 다 달라서 진짜 얼굴을 모르겠어.", "cain": "카인 선배는 찍으면 화내. 근데 잘 나온 건 몰래 가져가더라.", "cedric": "세드릭 선배는 늘 웃고 있어서 사진이 다 똑같아. 그게 좋아. 안심돼.", "viola": "비올라 선배는 렌즈를 똑바로 봐. 그 사진 보고 있으면… 어, 내가 뭐 하려고 했더라?", "rosaline": "로잘린은 입학 전부터 내 연애 상담 상대야. 피사체로도 최고고. 근데 보정 요청이 매번 와.", "rion": "나? 기다리는 거 잘해. 사진도, 사람도. …그러니까 너도 금방 안 사라질 거지?", "eli": "엘리는 사진 찍으면 구도부터 지적해. 근데 그게 맞는 말이라 더 분해.", "felix": "펠릭스는 내 사진을 팔자고 해. 무도회 사진첩 한 권에 얼마 받을지 벌써 계산하더라.", "rain": "레인은 내 카메라 렌즈를 분해했다가 더 좋게 고쳐 줬어. 허락은 안 받았지만.", "jamie": "제이미는 웃는 사진이 제일 잘 나와. 보조개 때문인가. 본인은 부끄럽다고 지우래.", "dean": "딘 선배 대련 사진은 찍기만 하면 다 팔려. 근데 선배는 자기 사진엔 관심 없어. 이긴 기록만 봐.", "helena": "볼프 교수님 훈련 사진 찍다가 들켰는데, \"다시. 이번엔 제대로 찍어.\"라고 하셨어. 멋있어.", "maya": "마야 교수님은 내 사진 수업 교수님이기도 해. 칭찬은 짧고, 지적은 길어.", "adrian": "리드 교수님은 카메라를 보면 피하셔. 근데 요리하는 뒷모습은 찍게 해 주셨어.", "silas": "실라스 선생님은 찍히는 걸 좋아해. 의료동 게시판 사진, 전부 선생님이 포즈 잡은 거야."}, "ian": {"luca": "회장님은 무엇이든 제 손에 두려고 하시죠. 저요? 저는 그 손바닥 위에서 꽤 편하게 지내고 있습니다.", "ian": "저요? 너무 심각한 얼굴을 보면 못 참는 성격이라서요. 지금 당신처럼요.", "cain": "카인은 무례하지만 거짓말은 안 합니다. 이 라운지에서 그건 꽤 드문 미덕이죠.", "cedric": "세드릭 선배께 빈정거려 보세요. 진심으로 고맙다고 하실 겁니다. 저는 세 번 시도하고 포기했어요.", "viola": "비올라 양과 흥정하지 마세요. 이긴 것 같을 때가 진 겁니다.", "rosaline": "로잘린 양 파티에 안 간다고 하면, 이미 간다고 소문이 나 있을 겁니다. 저도 그렇게 세 번 갔죠.", "eli": "엘리 군은 투덜대면서 다 도와줍니다. 그래서 다들 일부러 엘리 군 앞에서 곤란한 척을 하죠.", "rion": "리온 군의 카메라를 조심하세요. 저는 피하지 않습니다만, 피하는 분들이 꼭 찍히더군요.", "felix": "펠릭스 군과는 이야기가 잘 통합니다. 서로 무엇을 원하는지 숨기지 않거든요.", "rain": "레인 군에게 고장 난 물건을 건네면 친해질 수 있습니다. 사람보다 물건을 먼저 보거든요.", "jamie": "제이미 군은 이 섬에서 가장 현실적인 사람입니다. 그래서인지 다들 그 앞에선 솔직해지더군요.", "dean": "딘 군은 생각과 입 사이에 문이 없는 분입니다. 덕분에 대화가 아주 효율적이죠.", "helena": "볼프 교수님 앞에서는 저도 농담을 아낍니다. …한 번 했다가 훈련장 열 바퀴를 돌았거든요.", "maya": "로웰 교수님은 나이로 봐주시는 법이 없습니다. 이백 살이든 스무 살이든 과제는 내일까지죠.", "adrian": "리드 교수님은 전쟁을 기억하는 분입니다. 그분 수업에서는 저도 장갑을 고쳐 끼게 되죠.", "silas": "모건 선생님은 의료동의 수다쟁이입니다. 다만 응급실에서는 전혀 다른 분이 되시죠."}, "cedric": {"luca": "루카 회장은 정말 책임감 있는 사람이에요! 괴담 동아리를 만들겠다니까 단번에 거절하더군요. 단호해서 멋져요.", "ian": "이안 군은 늘 저를 칭찬해 줘요! 가끔 칭찬인지 헷갈리는 말도 하지만, 분명 칭찬일 거예요.", "cain": "카인 군이 저보고 \"구제불능 낙천가\"라고 했어요. 그렇게 정확하게 봐 주다니, 정말 고마운 친구예요!", "cedric": "저요? 대도서관 뒤편 계단의 발소리를 직접 확인하는 게 올해 목표예요! 같이 가실래요?", "viola": "비올라 양은 받은 호의를 반드시 갚는 분이에요. 저한테는 아직 갚을 게 없다고 하시던데, 영광이죠!", "rosaline": "로잘린 양 파티는 늘 즐거워요! 다만 제가 괴담을 시작하면 음악 소리가 커지더군요. 신기하죠?", "eli": "엘리 군이 제 책상을 보고 비명을 질렀어요. 그날 이후로 제 책이 전부 가나다순이 되었죠. 친절한 친구예요!", "rion": "리온 군이 제 사진을 찍어 줬는데, 다 똑같이 웃고 있대요. 한결같다는 칭찬이겠죠?", "felix": "펠릭스 군에게서 희귀 괴담집을 샀어요! 정가보다 세 배 비쌌지만, 그만큼 귀한 책이라는 뜻일 거예요.", "rain": "레인 군은 제가 이야기하는 동안 시계를 분해했어요. 집중력이 대단해요!", "jamie": "제이미 군의 스튜는 정말 최고예요. 맛있다고 열한 번 말했더니, 열두 번째부터는 그릇을 뺏더군요.", "dean": "딘 군은 말씀이 좀 거칠지만 공정한 분이에요! 대련에서 저를 단번에 눕히고는 웃으면서 손을 내밀어 줬죠!", "helena": "볼프 교수님은 노드의 영웅이세요! 제 인사를 받아 주신 적은 없지만, 분명 바쁘셔서일 거예요.", "maya": "로웰 교수님께 제 통속소설 감상문을 드렸더니 \"장르는 좋은데 마감은 지켜\"라고 하셨어요. 격려죠!", "adrian": "리드 교수님은 요리를 정말 잘하세요. 송년회 때 제가 세 접시 먹었더니, 다음엔 도우라고 하시더군요!", "silas": "모건 선생님은 저를 볼 때마다 반가워하세요! \"또 왔어?\"라고 하시는데, 그게 환영 인사겠죠?"}, "viola": {"luca": "같은 이름을 쓰는 우리 회장님이요? 무엇이든 손에 넣으려는 사람이죠. 그래서 저는 그 손이 닿지 않는 거리를 좋아해요.", "ian": "이안 군은 즐거운 대화 상대예요. 서로 아무것도 공짜로 주지 않으니까요.", "cain": "카인은 취향이 까다로워요. 저와 맞는 유일한 부분이죠.", "cedric": "세드릭 군은 이 섬에서 가장 순수한 분이에요. 흥정이 통하지 않는 유일한 상대랄까요.", "viola": "저요? 공짜로 드릴 수 있는 건 미소뿐이에요. 방금 하나 드렸으니, 이제 당신 차례예요.", "rosaline": "로잘린 양의 파티는 이 섬에서 정보가 제일 많이 오가는 곳이에요. 본인은 모르는 것 같지만요.", "eli": "엘리 군은 제 향수가 너무 진하다고 했어요. 솔직한 분은 귀하죠. 기억해 둘게요.", "rion": "리온 군은 기다릴 줄 아는 사람이에요. 그건 재능이죠. 어떤 거래에서든요.", "felix": "펠릭스 군과의 흥정은 즐거워요. 둘 다 이기는 법을 아니까요. …물론 마지막엔 제가 이기지만요.", "rain": "레인 군에게는 제 현혹이 잘 안 먹혀요. 제 눈 대신 귀걸이 잠금쇠를 보거든요.", "jamie": "제이미 군은 거절을 참 담백하게 하더군요. 살롱 초대를 그렇게 거절당한 건 처음이었어요.", "dean": "딘 군에게 미소를 지어 봤자 소용없어요. 승부 말고는 관심이 없으니까요. 그래서 오히려 흥미롭죠.", "helena": "볼프 교수님은 노드의 전설이죠. 저희 같은 명문가도 그분 앞에선 고개를 숙여요.", "maya": "로웰 교수님은 흥정이 안 통하는 분이에요. 마감 연장을 부탁했다가 미소만 돌려받았답니다.", "adrian": "리드 교수님은 에덴의 참전 용사세요. 그분 앞에서 노드의 노래는 부르지 않는 게 예의죠.", "silas": "모건 선생님은 비밀을 잘 지키는 분이에요. 그래서인지 이 라운지엔 거의 오시지 않죠."}};
+const LOUNGE=[["viola", "창가 소파"], ["rosaline", "입구 근처"]],GREET={"rosaline": "누구 얘기 듣고 싶어? 나 이 라운지 소식은 다 알아. 진짜로 다!", "rion": "누구 궁금해? 내 사진첩에 다 있어. 하나씩 보여 줄게.", "ian": "누구에 대해 여쭤보시겠어요? 공정하게 말씀드리죠. …재미있게도요.", "cedric": "아, 반가워요! 누구 이야기든 좋은 점부터 말씀드릴게요. 다들 정말 멋진 분들이거든요!", "viola": "어머, 정보를 원하세요? 좋아요. 하나에 하나. 대가는… 나중에 받을게요."},GOSSIP={"rosaline": {"luca": "회장님? 무서워 보이지? 실제로도 무서워. 근데 행사 예산은 제일 깔끔하게 짜 줘서 미워할 수가 없어.", "ian": "이안 선배는 웃으면서 사람 놀리는 데 천재야. 근데 그 웃음 뒤에 뭐가 있는지는 아무도 몰라. 궁금하지 않아?", "cain": "카인? 입은 진짜 험한데, 내 드레스 고를 때 한마디 하면 그게 정답이야. 짜증 나게.", "cedric": "세드릭 선배는 천사야. 진짜로. 욕을 해도 칭찬으로 알아들어. 대신 괴담 얘기 시작하면 세 시간이야.", "viola": "비올라 선배는… 그냥 여왕이지. 선배가 파티 온다고 하면 참석률이 두 배가 돼.", "rosaline": "나? 이번 주 금요일 파티 주최자! 너도 오는 걸로 이미 적어 놨어.", "eli": "엘리는 파티 초대하면 \"거기 위생 상태는?\"부터 물어. 그래도 결국 와서 컵 정리해 줘.", "rion": "리온? 입학 전부터 연애 얘기만 나오면 밤새 떠들던 친구야. 파티마다 카메라 들고 오니까, 너도 모르는 새에 찍혀 있을 거야.", "felix": "펠릭스한테 표 팔지 마. 아니, 사지도 마. 그 사람이랑 거래하면 항상 내가 손해 본 기분이야.", "rain": "레인은 파티 와서 스피커 고치다가 끝나. 근데 그 덕에 음악이 안 끊겨서 다들 고마워해.", "jamie": "제이미 요리 먹어 봤어? 기숙사 야식계의 전설이야. 레드핀이라 바쁠 텐데 언제 그렇게 해?", "dean": "딘 선배 인기 엄청나. 근데 본인은 몰라. 아니, 관심이 없어. 편지가 문 앞에 산처럼 쌓여도!", "helena": "볼프 교수님 수업은 듣기만 해도 등이 펴져. 그 귀족 같은 말투, 완전 멋있지 않아?", "maya": "마야 교수님 최고야! 털털한데 과제 마감은 칼 같아. 이백 살 선배들도 교수님 앞에선 꼼짝 못 해.", "adrian": "리드 교수님은 무뚝뚝한데 요리를 잘하신대. 교수진 송년회 음식을 다 교수님이 하셨다더라!", "silas": "실라스 선생님은 수다쟁이야. 채혈하러 가면 피보다 이야기를 더 많이 뽑혀서 와."}, "rion": {"luca": "회장님 사진은 한 장도 없어. 찍으려고 하면 꼭 렌즈를 보더라. …알고 있다는 듯이.", "ian": "이안 선배는 찍힐 때마다 포즈를 바꿔 줘. 협조적인데, 사진마다 표정이 다 달라서 진짜 얼굴을 모르겠어.", "cain": "카인 선배는 찍으면 화내. 근데 잘 나온 건 몰래 가져가더라.", "cedric": "세드릭 선배는 늘 웃고 있어서 사진이 다 똑같아. 그게 좋아. 안심돼.", "viola": "비올라 선배는 렌즈를 똑바로 봐. 그 사진 보고 있으면… 어, 내가 뭐 하려고 했더라?", "rosaline": "로잘린은 입학 전부터 내 연애 상담 상대야. 피사체로도 최고고. 근데 보정 요청이 매번 와.", "rion": "나? 기다리는 거 잘해. 사진도, 사람도. …그러니까 너도 금방 안 사라질 거지?", "eli": "엘리는 사진 찍으면 구도부터 지적해. 근데 그게 맞는 말이라 더 분해.", "felix": "펠릭스는 내 사진을 팔자고 해. 무도회 사진첩 한 권에 얼마 받을지 벌써 계산하더라.", "rain": "레인은 내 카메라 렌즈를 분해했다가 더 좋게 고쳐 줬어. 허락은 안 받았지만.", "jamie": "제이미는 웃는 사진이 제일 잘 나와. 보조개 때문인가. 본인은 부끄럽다고 지우래.", "dean": "딘 선배 대련 사진은 찍기만 하면 다 팔려. 근데 선배는 자기 사진엔 관심 없어. 이긴 기록만 봐.", "helena": "볼프 교수님 훈련 사진 찍다가 들켰는데, \"다시. 이번엔 제대로 찍어.\"라고 하셨어. 멋있어.", "maya": "마야 교수님은 내 사진 수업 교수님이기도 해. 칭찬은 짧고, 지적은 길어.", "adrian": "리드 교수님은 카메라를 보면 피하셔. 근데 요리하는 뒷모습은 찍게 해 주셨어.", "silas": "실라스 선생님은 찍히는 걸 좋아해. 의료동 게시판 사진, 전부 선생님이 포즈 잡은 거야."}, "ian": {"luca": "회장님은 무엇이든 제 손에 두려고 하시죠. 저요? 저는 그 손바닥 위에서 꽤 편하게 지내고 있습니다.", "ian": "저요? 너무 심각한 얼굴을 보면 못 참는 성격이라서요. 지금 당신처럼요.", "cain": "카인은 무례하지만 거짓말은 안 합니다. 이 학교에서 그건 꽤 드문 미덕이죠.", "cedric": "세드릭 선배께 빈정거려 보세요. 진심으로 고맙다고 하실 겁니다. 저는 세 번 시도하고 포기했어요.", "viola": "비올라 양과 흥정하지 마세요. 이긴 것 같을 때가 진 겁니다.", "rosaline": "로잘린 양 파티에 안 간다고 하면, 이미 간다고 소문이 나 있을 겁니다. 저도 그렇게 세 번 갔죠.", "eli": "엘리 군은 투덜대면서 다 도와줍니다. 그래서 다들 일부러 엘리 군 앞에서 곤란한 척을 하죠.", "rion": "리온 군의 카메라를 조심하세요. 저는 피하지 않습니다만, 피하는 분들이 꼭 찍히더군요.", "felix": "펠릭스 군과는 이야기가 잘 통합니다. 서로 무엇을 원하는지 숨기지 않거든요.", "rain": "레인 군에게 고장 난 물건을 건네면 친해질 수 있습니다. 사람보다 물건을 먼저 보거든요.", "jamie": "제이미 군은 이 섬에서 가장 현실적인 사람입니다. 그래서인지 다들 그 앞에선 솔직해지더군요.", "dean": "딘 군은 생각과 입 사이에 문이 없는 분입니다. 덕분에 대화가 아주 효율적이죠.", "helena": "볼프 교수님 앞에서는 저도 농담을 아낍니다. …한 번 했다가 훈련장 열 바퀴를 돌았거든요.", "maya": "로웰 교수님은 나이로 봐주시는 법이 없습니다. 이백 살이든 스무 살이든 과제는 내일까지죠.", "adrian": "리드 교수님은 전쟁을 기억하는 분입니다. 그분 수업에서는 저도 장갑을 고쳐 끼게 되죠.", "silas": "모건 선생님은 의료동의 수다쟁이입니다. 다만 응급실에서는 전혀 다른 분이 되시죠."}, "cedric": {"luca": "루카 회장은 정말 책임감 있는 사람이에요! 괴담 동아리를 만들겠다니까 단번에 거절하더군요. 단호해서 멋져요.", "ian": "이안 군은 늘 저를 칭찬해 줘요! 가끔 칭찬인지 헷갈리는 말도 하지만, 분명 칭찬일 거예요.", "cain": "카인 군이 저보고 \"구제불능 낙천가\"라고 했어요. 그렇게 정확하게 봐 주다니, 정말 고마운 친구예요!", "cedric": "저요? 대도서관 뒤편 계단의 발소리를 직접 확인하는 게 올해 목표예요! 같이 가실래요?", "viola": "비올라 양은 받은 호의를 반드시 갚는 분이에요. 저한테는 아직 갚을 게 없다고 하시던데, 영광이죠!", "rosaline": "로잘린 양 파티는 늘 즐거워요! 다만 제가 괴담을 시작하면 음악 소리가 커지더군요. 신기하죠?", "eli": "엘리 군이 제 책상을 보고 비명을 질렀어요. 그날 이후로 제 책이 전부 가나다순이 되었죠. 친절한 친구예요!", "rion": "리온 군이 제 사진을 찍어 줬는데, 다 똑같이 웃고 있대요. 한결같다는 칭찬이겠죠?", "felix": "펠릭스 군에게서 희귀 괴담집을 샀어요! 정가보다 세 배 비쌌지만, 그만큼 귀한 책이라는 뜻일 거예요.", "rain": "레인 군은 제가 이야기하는 동안 시계를 분해했어요. 집중력이 대단해요!", "jamie": "제이미 군의 스튜는 정말 최고예요. 맛있다고 열한 번 말했더니, 열두 번째부터는 그릇을 뺏더군요.", "dean": "딘 군은 말씀이 좀 거칠지만 공정한 분이에요! 대련에서 저를 단번에 눕히고는 웃으면서 손을 내밀어 줬죠!", "helena": "볼프 교수님은 노드의 영웅이세요! 제 인사를 받아 주신 적은 없지만, 분명 바쁘셔서일 거예요.", "maya": "로웰 교수님께 제 통속소설 감상문을 드렸더니 \"장르는 좋은데 마감은 지켜\"라고 하셨어요. 격려죠!", "adrian": "리드 교수님은 요리를 정말 잘하세요. 송년회 때 제가 세 접시 먹었더니, 다음엔 도우라고 하시더군요!", "silas": "모건 선생님은 저를 볼 때마다 반가워하세요! \"또 왔어?\"라고 하시는데, 그게 환영 인사겠죠?"}, "viola": {"luca": "같은 이름을 쓰는 우리 회장님이요? 무엇이든 손에 넣으려는 사람이죠. 그래서 저는 그 손이 닿지 않는 거리를 좋아해요.", "ian": "이안 군은 즐거운 대화 상대예요. 서로 아무것도 공짜로 주지 않으니까요.", "cain": "카인은 취향이 까다로워요. 저와 맞는 유일한 부분이죠.", "cedric": "세드릭 군은 이 섬에서 가장 순수한 분이에요. 흥정이 통하지 않는 유일한 상대랄까요.", "viola": "저요? 공짜로 드릴 수 있는 건 미소뿐이에요. 방금 하나 드렸으니, 이제 당신 차례예요.", "rosaline": "로잘린 양의 파티는 이 섬에서 정보가 제일 많이 오가는 곳이에요. 본인은 모르는 것 같지만요.", "eli": "엘리 군은 제 향수가 너무 진하다고 했어요. 솔직한 분은 귀하죠. 기억해 둘게요.", "rion": "리온 군은 기다릴 줄 아는 사람이에요. 그건 재능이죠. 어떤 거래에서든요.", "felix": "펠릭스 군과의 흥정은 즐거워요. 둘 다 이기는 법을 아니까요. …물론 마지막엔 제가 이기지만요.", "rain": "레인 군에게는 제 현혹이 잘 안 먹혀요. 제 눈 대신 귀걸이 잠금쇠를 보거든요.", "jamie": "제이미 군은 거절을 참 담백하게 하더군요. 살롱 초대를 그렇게 거절당한 건 처음이었어요.", "dean": "딘 군에게 미소를 지어 봤자 소용없어요. 승부 말고는 관심이 없으니까요. 그래서 오히려 흥미롭죠.", "helena": "볼프 교수님은 노드의 전설이죠. 저희 같은 명문가도 그분 앞에선 고개를 숙여요.", "maya": "로웰 교수님은 흥정이 안 통하는 분이에요. 마감 연장을 부탁했다가 미소만 돌려받았답니다.", "adrian": "리드 교수님은 에덴의 참전 용사세요. 그분 앞에서 노드의 노래는 부르지 않는 게 예의죠.", "silas": "모건 선생님은 비밀을 잘 지키는 분이에요. 그래서인지 이 라운지엔 거의 오시지 않죠."}};
 const vnEl=document.getElementById('vn'),vnBody=document.getElementById('vnBody');
 vnEl.addEventListener('click',e=>e.stopPropagation());vnEl.querySelector('.vn-x').onclick=()=>{const m=vnEl.dataset.mode;closeVN();if(m==='shaw')SRCH_BACK=false;else backToSearch();};
 let vnTyping=0;
@@ -2804,27 +2959,29 @@ function visitShow(r){const V=VISIT,k=V.k,f=VN_FULL[k],T=r.t;V.prev=r;if(!r.agai
 /* --- lounge --- */
 const LG={sp:'rosaline',tg:null,seen:{},scroll:0};
 const STAFF=['helena','maya','adrian','silas'];
-function openLounge(o){closeSlip();closeExam();if(o!==true){sfxBell();LG.tg=(o&&o.tg)||null;LG.scroll=0;}loungeView(o===true);}
+const SPK=()=>LOUNGE.concat(AWAY);   /* 옛 화자 선택형 라운지(loungeView)는 더 이상 진입 경로 없음 — openLounge는 위의 2인 만담으로 */
 function gossip(sp,tg){return (GOSSIP[sp]&&GOSSIP[sp][tg])||'…그 사람 얘기는 나도 잘 몰라.';}
 function loungeView(keepScroll){const sc=keepScroll?LG.scroll:0,tg=LG.tg;
-  if(!LOUNGE.some(([k])=>k===LG.sp))LG.sp=LOUNGE[0][0];
+  if(!SPK().some(([k])=>k===LG.sp))LG.sp=LOUNGE[0][0];
+  const awaySp=AWAY.some(([k])=>k===LG.sp),HD=awaySp?`<div class="vn-hd">Hearsay<b>${Object.fromEntries(AWAY)[LG.sp]}</b></div>`:`<div class="vn-hd">The Grand Salon<b>사교라운지 · 대살롱</b></div>`;
   const keep=()=>{LG.scroll=vnBody.scrollTop;};
   if(!tg){
     const face=t=>`<button class="${Object.keys(LG.seen).some(s=>s.endsWith('>'+t))?'seen':''}" data-t="${t}"><i style="background-image:url('${bust(t)}')"></i><span>${VN_NAMES[t]}</span></button>`;
     const stu=Object.keys(VN_NAMES).filter(t=>!STAFF.includes(t));
-    vnShow(`<div class="vn-hd">The Grand Salon<b>사교라운지 · 대살롱</b></div>
-      <div class="lg-title">누구의 소문이 궁금하세요?</div>
+    vnShow(`${HD}
+      <div class="lg-title">${awaySp?VN_NAMES[LG.sp].split(' ')[0]+'에게 누구 얘기를 들어 볼까?':'누구의 소문이 궁금하세요?'}</div>
       <div class="lg-grp">학생</div><div class="lg-tg">${stu.map(face).join('')}</div>
       <div class="lg-grp">교직원</div><div class="lg-tg">${STAFF.map(face).join('')}</div>
       <div class="vn-foot">소문은 말하는 사람의 주관이에요.</div>`,'lounge2');
     requestAnimationFrame(()=>{vnBody.scrollTop=sc;});
     vnBody.querySelectorAll('.lg-tg button').forEach(b=>b.onclick=()=>{keep();LG.pick=LG.scroll;LG.tg=b.dataset.t;LG.scroll=0;loungeView(true);});
     return;}
-  const sp=LG.sp,f=VN_FULL[sp],spots=Object.fromEntries(LOUNGE),self=sp===tg,key=sp+'>'+tg,text=gossip(sp,tg);
-  vnShow(`<div class="vn-hd">The Grand Salon<b>사교라운지 · 대살롱</b></div>
+  const sp=LG.sp,f=VN_FULL[sp],spots=Object.fromEntries(SPK()),self=sp===tg,key=sp+'>'+tg,text=gossip(sp,tg);
+  vnShow(`${HD}
     <div class="lg-bar"><button id="lgOther">← 다른 인물</button><i style="background-image:url('${bust(tg)}')"></i><div><b>${VN_NAMES[tg]}</b>에 대한 소문</div></div>
     <div class="lg-q">누구에게 물어볼까요?</div>
     <div class="lg-sp">${LOUNGE.map(([k])=>`<button class="${k===sp?'on':''} ${LG.seen[k+'>'+tg]?'seen':''}" data-sp="${k}"><i style="background-image:url('${bust(k)}')"></i><span>${VN_NAMES[k]}</span>${k===tg?'<em>본인에게 직접</em>':''}</button>`).join('')}</div>
+    <details class="lg-spd" ${awaySp?'open':''}><summary>다른 곳에 있는 사람에게 물어보기</summary><div class="lg-sp">${AWAY.map(([k,w])=>`<button class="${k===sp?'on':''} ${LG.seen[k+'>'+tg]?'seen':''}" data-sp="${k}"><i style="background-image:url('${bust(k)}')"></i><span>${VN_NAMES[k]}</span><em>${k===tg?'본인에게 직접':w.split(' · ')[0]}</em></button>`).join('')}</div></details>
     <div class="lg-talk"><div class="ph"><img src="${bust(sp)}" alt=""></div><div class="vn-box"><div class="vn-name">${f[0]}<small>${self?'본인에게 직접 묻기':'말하는 사람 · '+spots[sp]}</small></div><div class="vn-say"><span></span></div></div></div>
     <div class="lg-links"><button id="lgCard">${VN_NAMES[tg].replace(/ (교수|선생)$/,'')} 인명록 보기</button></div>
     <div class="vn-foot">${self?'본인의 주장이지, 남의 소문은 아니에요.':'소문은 말하는 사람의 주관이에요.'}</div>`,'lounge2');
@@ -3007,28 +3164,31 @@ const MENU=[
  {id:'bond',ko:'블러디드 비교',d:'결속 효과 카드',p:'garden',fn:()=>openBond(),kw:['블러디드','블러디','결속']},
  {id:'spar',ko:'대련',d:'강자와 겨뤄 보기',p:'training',fn:()=>openSpar(),kw:['대련','훈련','전투','결투']},
  {id:'shelf',ko:'고서 열람',d:'여섯 권의 고서',p:'library',fn:()=>{closeSlip();showScene('lib');},kw:['고서','책','도서관','서가']},
- {id:'cast',ko:'인명록',d:'16인의 공개 기록',p:'library',fn:()=>openPerson(null,here()),kw:['인명록','캐릭터','인물','명부']},
+ {id:'cast',ko:'인명록',d:'16인의 공개 기록',p:'library',fn:()=>openGallery(),kw:['인명록','캐릭터','인물','명부']},
  {id:'cal',ko:'학사일정',d:'한 해의 행사',p:'library',fn:()=>openChapter('calendar','f-calpref',here()),kw:['학사일정','일정','달력','행사','방학']},
  {id:'factbook',ko:'동아리 안내서',d:'《섬의 동아리들》',p:'library',fn:()=>openChapter('factions','f-fc0',here()),kw:['동아리','클럽','안내서']},
  {id:'shaw',ko:'쇼에게 물어보기',d:'인물 · 장소 · 용어 검색',p:'market',fn:()=>openShaw(),kw:['검색','쇼','펠릭스','정보상']},
  {id:'reg',ko:'내 등록증',d:'결과를 모아 유저노트로',p:null,fn:()=>openReg(),kw:['등록증','페르소나','프로필']}];
 const PLACE_CTA={};Object.keys(PLACE_KO).forEach(p=>PLACE_CTA[p]=MENU.filter(m=>m.p===p).map(m=>[m.ko,m.d,m.fn]));
 const OT_ORDER=[['main','중앙본관'],['medical','의료동'],['dorm','기숙사'],['lounge','사교라운지'],['training','훈련장'],['library','대도서관'],['garden','온실정원'],['market','상업가']];
+const OT_GROUPS=[['입학 준비',[['blood','내 혈액 등급 알아보기'],['exam','나한테 맞는 학부는?'],['faction','어떤 동아리가 맞을까?'],['redpin','장학금(레드핀) 상담']]],
+ ['캠퍼스 체험',[['dorm','방문 두드려 보기'],['lounge','애들 얘기 들어 보기'],['bond','피로 맺는 결속 알아보기'],['spar','한판 겨뤄 보기']]],
+ ['도서관 · 기록',[['cast','학교에 누가 있을까?'],['cal','학교에서 열리는 일'],['factbook','동아리 안내서'],['shelf','고서 펼쳐 보기']]]];
 function openOT(){closeSlip();closeExam();
   vnShow(`<div class="vn-hd">Freshers’ Orientation<b>체험 목록</b></div>
   <div class="vn-narr sm">전부 선택이에요. 순서도, 완료도 없어요.</div>
-  <div class="ot-grid">${MENU.filter(m=>m.p).map(m=>`<button data-m="${m.id}"><b>${m.ko}</b><small>${PLACE_KO[m.p]}</small></button>`).join('')}</div>
+  ${OT_GROUPS.map(([h,l])=>`<div class="ot-sec">${h}</div><div class="ot-grid g2">${l.map(([id,ko])=>{const m=MENU.find(x=>x.id===id);return `<button data-m="${id}"><b>${ko}</b><small>${m.ko} · ${PLACE_KO[m.p]}</small></button>`;}).join('')}</div>`).join('')}
+  <button class="vn-btn sub" id="otShaw">쇼에게 물어보기 <small>인물 · 장소 · 용어 검색</small></button>
   <button class="vn-btn reg-big" id="otReg">내 신입생 등록증 <small>결과를 모아 유저노트로</small></button><button class="vn-btn sub fate-sm" id="otFate">✦ 운명에 맡기기</button>`,'ot');
-  vnBody.querySelector('#otReg').onclick=()=>{closeVN();openReg();};vnBody.querySelector('#otFate').onclick=()=>{closeVN();openRoll();};
+  vnBody.querySelector('#otReg').onclick=()=>{closeVN();openReg();};vnBody.querySelector('#otFate').onclick=()=>{closeVN();openRoll();};vnBody.querySelector('#otShaw').onclick=()=>{closeVN();openShaw();};
   vnBody.querySelectorAll('.ot-grid button').forEach(b=>b.onclick=()=>{closeVN();MENU.find(m=>m.id===b.dataset.m).fn();});}
 /* quick strip on the grounds — features first, place second */
-{const q=document.getElementById('qx');MENU.filter(m=>m.p).forEach(m=>{const b=document.createElement('button');b.innerHTML=`<b>${m.ko}</b><small>${PLACE_KO[m.p]}</small>`;
-  b.onclick=e=>{e.stopPropagation();m.fn();};q.append(b);});}
+/* quick strip removed: 교정은 건물 클릭만, 공통 메뉴는 하단 4개 + 검색 */
 /* global nav — 교정 / 체험 / 도서관 / 등록증 / 검색 */
 function closeAll(){SRCH_BACK=false;closeSlip();closeVN();closeExam();}
 document.querySelectorAll('#gnav button').forEach(b=>b.onclick=e=>{e.stopPropagation();const g=b.dataset.g;
   if(g==='acad'){closeAll();showScene('acad');}else if(g==='lib'){closeAll();showScene('lib');}
-  else if(g==='ot')openOT();else if(g==='reg')openReg();else if(g==='find')openShaw();});
+  else if(g==='ppl')openGallery();else if(g==='reg')openReg();else if(g==='find')openShaw();});
 
 /* ===== V2 · freshers' registration card (persona) ===== */
 const PROF_KEY='evn-profile-v1';
@@ -3245,7 +3405,7 @@ function openGiftPick(ctx,cards,sel){cards=cards||giftThree(ctx.faculty);
   $('gfOwn').onclick=()=>{$('gfOwnBox').hidden=false;$('gfN').focus();};$('gfLater').onclick=()=>ctx.back();
   $('gfOwnUse').onclick=()=>{const n=$('gfN').value.trim();if(!n){$('gfN').focus();return;}ctx.done({giftName:n,giftEffect:$('gfE').value.trim()});};}
 /* ===== V3.3 · 운명에 맡기기 — random registration, previewed before anything is written ===== */
-const FAC_RAND=['미술영상부','살롱','괴담고서연구회','검술대항전부','에코공학회','동아리 없음'];   /* clubs + no club; council is never drawn */
+const FAC_RAND=['미술영상부','살롱(초대 대기)','괴담고서연구회','검술대항전부','에코공학회','동아리 없음'];   /* clubs + no club; council is never drawn */
 const FACS5=['예술학부','정치학부','과학학부','기술학부','전술학부'],YEARS=['1학년','2학년','3학년','4학년'];
 function rollDraft(groups,fill){const P=PROF,D={},empty=k=>!P[k];
   if(groups.includes('blood')){const b=rollBlood();if(!fill||empty('race')){D.race=b.R.ko;if(D.race!==P.race)D.origin='';}if(!fill||empty('grade'))D.grade=b.Gd[0];}
@@ -3311,7 +3471,7 @@ function faQ(i){const q=FQ[i],c=VN_FULL[q.who]||[q.who,''],ops=q.ops.filter(o=>o
 const FKW2={A:['그림','사진','전시'],S:['사교','초대','거래'],G:['괴담','고서','밤 탐방'],D:['대련','승부','대항전'],E:['에코','수리','실험']};
 const FSEC={A:'f-fc-art',S:'f-fc-salon',G:'f-fc-ghost',D:'f-fc-duel',E:'f-fc-echo',N:'f-fc-none',C:'f-fc-council'};
 const FAC_ALL=['미술영상부','살롱','괴담고서연구회','검술대항전부','에코공학회'];
-function faAdopt(list,none){profSet(none?{faction:'동아리 없음',factions:[]}:{faction:list.join(' · '),factions:list.slice()},true);}
+function faAdopt(list,none){list=(list||[]).map(x=>x==='살롱'?'살롱(초대 대기)':x);profSet(none?{faction:'동아리 없음',factions:[]}:{faction:list.join(' · '),factions:list.slice()},true);}
 function faRes(){const sc={A:0,S:0,G:0,D:0,E:0};FA.forEach(k=>{if(k)sc[k]++;});const ord=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]);
   const top=ord.filter(k=>sc[k]===sc[ord[0]]&&sc[k]>0),second=ord.find(k=>!top.includes(k)&&sc[k]>0);
   const card=k=>{const r=FRES[k];return `<div class="fa-card"><div class="fa-h"><b>${r.ko}</b></div>
@@ -3319,7 +3479,7 @@ function faRes(){const sc={A:0,S:0,G:0,D:0,E:0};FA.forEach(k=>{if(k)sc[k]++;});c
      ${r.faces.length?facesHTML(r.faces):`<p class="fa-note">${r.note||''}</p>`}
      <div class="use-row"><button class="exam-btn" data-adopt="${r.ko}">등록증에 반영</button><button class="exam-btn sub" data-read="${k}">동아리 안내서에서 보기</button></div></div>`;};
   const mine=PROF.factions||[];
-  const multi=`<details class="fa-multi"><summary>여러 동아리에 함께 들기</summary><div class="fa-chk">${FAC_ALL.map(n=>`<label><input type="checkbox" value="${n}" ${mine.includes(n)||top.some(k=>FRES[k].ko===n)?'checked':''}>${n}</label>`).join('')}</div><button class="exam-btn sub" id="faMultiSave">고른 동아리로 반영</button></details>`;
+  const multi=`<details class="fa-multi"><summary>여러 동아리에 함께 들기</summary><div class="fa-chk">${FAC_ALL.map(n=>`<label><input type="checkbox" value="${n}" ${mine.some(x=>x.replace('(초대 대기)','')===n)||top.some(k=>FRES[k].ko===n)?'checked':''}>${n}</label>`).join('')}</div><button class="exam-btn sub" id="faMultiSave">고른 동아리로 반영</button></details>`;
   ovShow('Clubs of the Isle','동아리 추천',(top.length?`<div class="exam-narr"><b>${top.length>1?'공동 추천':'가장 가까운 성향'}</b></div>${top.map(card).join('')}
      ${second&&top.length===1?`<details class="fa-2"><summary>두 번째로 가까운 성향 · ${FRES[second].ko}</summary>${card(second)}</details>`:''}`
      :`<div class="exam-narr"><b>어느 쪽에도 기울지 않았어요.</b>동아리 없이 지내는 것도 하나의 선택이에요.</div>`)+`
@@ -3523,7 +3683,7 @@ const scene3=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(26,1,10,4000);
 scene3.add(new THREE.HemisphereLight(0xfff6e2,0x8a7456,1.35));
 const sun=new THREE.DirectionalLight(0xfff2dc,1.9);sun.position.set(-210,330,170);sun.castShadow=true;
-Object.assign(sun.shadow.camera,{left:-260,right:260,top:260,bottom:-260,near:50,far:900});sun.shadow.mapSize.set(1536,1536);sun.shadow.bias=-.0006;sun.shadow.normalBias=.4;
+Object.assign(sun.shadow.camera,{left:-300,right:300,top:300,bottom:-300,near:50,far:1000});sun.shadow.mapSize.set(1536,1536);sun.shadow.bias=-.0006;sun.shadow.normalBias=.4;
 scene3.add(sun);
 
 /* ---------- inked textures drawn on canvas ---------- */
@@ -3608,34 +3768,64 @@ function commit(b,tag,pal){const group=new THREE.Group();group.userData.mats=[];
     const e=new THREE.LineSegments(new THREE.EdgesGeometry(g,24),EDGE);e.raycast=()=>{};group.add(e);});
   scene3.add(group);return group;}
 
-/* ---------- base: plinth, water, rocky island ---------- */
-const ISH=24;
-{const pl=new THREE.Mesh(new THREE.BoxGeometry(392,14,392),new THREE.MeshLambertMaterial({color:0x0e0b0b}));pl.position.set(0,-7.05,0);pl.receiveShadow=true;scene3.add(pl);
- {const pe=new THREE.LineSegments(new THREE.EdgesGeometry(pl.geometry),EDGE);pe.position.copy(pl.position);scene3.add(pe);}
- T.water.repeat.set(392/20,392/10);
- const wa=new THREE.Mesh(new THREE.PlaneGeometry(392,392),new THREE.MeshLambertMaterial({color:0x2a1415,map:T.water}));wa.rotation.x=-Math.PI/2;wa.receiveShadow=true;scene3.add(wa);
- const isl=[];for(let i=0;i<34;i++){const t=i/34*Math.PI*2,c=Math.cos(t),s=Math.sin(t),k=1+.035*Math.sin(3*t+1.1)+.025*Math.sin(7*t+.4)+.015*Math.sin(13*t);
-   isl.push([162+148*k*Math.sign(c)*Math.pow(Math.abs(c),.42),160+144*k*Math.sign(s)*Math.pow(Math.abs(s),.42)]);}
- /* island top drawn as one sheet: hatch, paths, garden, fountain */
- const top=tex(1024,1024,(g,w)=>{const S=w/392,P=(x,y)=>[(x+36)*S,(y+36)*S];g.fillStyle='#000';g.fillRect(0,0,w,w);g.strokeStyle='#d8a874';
-   g.save();g.beginPath();isl.forEach((p,i)=>{const q=P(p[0],p[1]);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]);});g.closePath();g.clip();
-   g.globalAlpha=.16;g.lineWidth=1.1;for(let i=-w;i<w*2;i+=11){g.beginPath();g.moveTo(i,0);g.lineTo(i-w*.8,w);g.stroke();}g.restore();
-   g.globalAlpha=.55;g.lineWidth=2.2;g.setLineDash([6,6]);g.beginPath();
-   [[44,251,150,251],[150,251,150,200],[166,200,166,230],[166,230,210,230],[150,230,100,230],[240,180,240,150]].forEach(([a,b,c,d])=>{const p=P(a,b),q=P(c,d);g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);});g.stroke();g.setLineDash([]);
-   g.globalAlpha=.8;g.lineWidth=2;const f=P(166,222);g.beginPath();g.arc(f[0],f[1],10*S,0,7);g.stroke();g.beginPath();g.arc(f[0],f[1],4*S,0,7);g.stroke();
-   g.globalAlpha=.45;g.lineWidth=1.5;[[130,205],[182,205]].forEach(([x,y])=>{const p=P(x,y);g.strokeRect(p[0],p[1],20*S,12*S);});},false);
+/* ---------- base: wide island · forest ring · open sea ---------- */
+const ISH=24,EXT=640;                         /* EXT: plan extent covered by the island sheet */
+const ISL_R0=262,BAY_A=Math.atan2(91,-136),BAY_R=178;   /* harbour cove where the gate bridge runs out */
+const angD=(a,b)=>{let d=a-b;while(d>Math.PI)d-=Math.PI*2;while(d<-Math.PI)d+=Math.PI*2;return d;};
+const islR=t=>ISL_R0*(1+.03*Math.sin(3*t+1.1)+.022*Math.sin(7*t+.4)+.012*Math.sin(13*t)+.008*Math.sin(23*t+2))-(ISL_R0-BAY_R)*Math.exp(-Math.pow(angD(t,BAY_A)/.3,2));
+const inCampus=(dx,dy)=>Math.pow(Math.abs(dx)/152,2.38)+Math.pow(Math.abs(dy)/148,2.38)<1;
+const LH_A=Math.atan2(106,122),LH_R=islR(LH_A)-14,LHX=162+LH_R*Math.cos(LH_A),LHY=160+LH_R*Math.sin(LH_A);
+const MOUNDS=[[.35,212,46,11],[1.35,222,40,9],[2.05,214,50,13],[3.55,218,52,12],[4.4,214,44,10],[5.3,220,48,12]].map(([a,r,R,H])=>({x:Math.cos(a)*r,y:Math.sin(a)*r,R,H}));
+const moundH=(dx,dy)=>MOUNDS.reduce((m,o)=>{const d=Math.hypot(dx-o.x,dy-o.y)/o.R;return d<1?Math.max(m,o.H*Math.sqrt(1-d*d)):m;},0);
+{ /* the sea: wide, fading into the page so the horizon dissolves */
+ const fade=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');const rg=g.createRadialGradient(128,128,0,128,128,128);
+   rg.addColorStop(0,'#fff');rg.addColorStop(.3,'#fff');rg.addColorStop(.72,'#000');rg.addColorStop(1,'#000');g.fillStyle=rg;g.fillRect(0,0,256,256);return new THREE.CanvasTexture(c);})();
+ const SEA=2400;T.water.repeat.set(SEA/20,SEA/10);
+ const wa=new THREE.Mesh(new THREE.PlaneGeometry(SEA,SEA),new THREE.MeshLambertMaterial({color:0x2a1415,map:T.water,alphaMap:fade,transparent:true,depthWrite:false}));
+ wa.rotation.x=-Math.PI/2;wa.receiveShadow=true;wa.renderOrder=-1;scene3.add(wa);}
+const isl=[];for(let i=0;i<120;i++){const t=i/120*Math.PI*2,r=islR(t);isl.push([162+r*Math.cos(t),160+r*Math.sin(t)]);}
+{/* island top drawn as one sheet: campus hatch, forest crosshatch, beach stipple, paths, fountain */
+ const top=tex(2048,2048,(g,w)=>{const S=w/EXT,P=(x,y)=>[(x-162+EXT/2)*S,(y-160+EXT/2)*S];g.fillStyle='#000';g.fillRect(0,0,w,w);g.strokeStyle='#d8a874';
+   const islPath=()=>{g.beginPath();isl.forEach((p,i)=>{const q=P(p[0],p[1]);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]);});g.closePath();};
+   const campPath=()=>{for(let i=0;i<=96;i++){const t=i/96*Math.PI*2,c=Math.cos(t),s=Math.sin(t),q=P(162+152*Math.sign(c)*Math.pow(Math.abs(c),.42),160+148*Math.sign(s)*Math.pow(Math.abs(s),.42));i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]);}g.closePath();};
+   g.save();islPath();g.clip();
+   g.globalAlpha=.16;g.lineWidth=1.6;for(let i=-w;i<w*2;i+=15){g.beginPath();g.moveTo(i,0);g.lineTo(i-w*.8,w);g.stroke();}
+   g.save();g.beginPath();isl.forEach((p,i)=>{const q=P(p[0],p[1]);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]);});g.closePath();campPath();g.clip('evenodd');
+   g.globalAlpha=.13;g.lineWidth=1.4;for(let i=-w;i<w*2;i+=10){g.beginPath();g.moveTo(i,0);g.lineTo(i+w*.8,w);g.stroke();}g.restore();
+   g.globalAlpha=.4;g.lineWidth=16*S;g.setLineDash([2,7]);islPath();g.stroke();g.setLineDash([]);g.restore();
+   g.globalAlpha=.55;g.lineWidth=3;g.setLineDash([8,8]);g.beginPath();
+   [[44,251,150,251],[150,251,150,200],[166,200,166,230],[166,230,210,230],[150,230,100,230],[240,180,240,150],[240,150,300,110],[300,110,362,70],[72,60,20,10],[20,10,-30,-30]].forEach(([a,b,c,d])=>{const p=P(a,b),q=P(c,d);g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);});g.stroke();g.setLineDash([]);
+   g.globalAlpha=.8;g.lineWidth=2.6;const f=P(166,222);g.beginPath();g.arc(f[0],f[1],10*S,0,7);g.stroke();g.beginPath();g.arc(f[0],f[1],4*S,0,7);g.stroke();
+   g.globalAlpha=.45;g.lineWidth=2;[[130,205],[182,205]].forEach(([x,y])=>{const p=P(x,y);g.strokeRect(p[0],p[1],20*S,12*S);});},false);
  const sh=new THREE.Shape(isl.map(p=>new THREE.Vector2(p[0]-162,-(p[1]-160))));
  const eg=new THREE.ExtrudeGeometry(sh,{depth:ISH,bevelEnabled:false,curveSegments:1});eg.rotateX(-Math.PI/2);
- /* caps: map plan coords onto the sheet; sides: rock */
  const uv=eg.getAttribute('uv'),pos=eg.getAttribute('position');
- eg.groups.forEach(gr=>{for(let i=gr.start;i<gr.start+gr.count;i++){if(gr.materialIndex===0){uv.setXY(i,(pos.getX(i)+198)/392,1-(pos.getZ(i)+196)/392);}
-   else{const ang=Math.atan2(pos.getZ(i),pos.getX(i));uv.setXY(i,ang*150/22,pos.getY(i)/16);}}});
+ eg.groups.forEach(gr=>{for(let i=gr.start;i<gr.start+gr.count;i++){if(gr.materialIndex===0){uv.setXY(i,(pos.getX(i)+EXT/2)/EXT,1-(pos.getZ(i)+EXT/2)/EXT);}
+   else{const ang=Math.atan2(pos.getZ(i),pos.getX(i));uv.setXY(i,ang*230/22,pos.getY(i)/16);}}});
  const im=new THREE.Mesh(eg,[new THREE.MeshLambertMaterial({color:0x1c1818,emissive:0xffffff,emissiveMap:top,emissiveIntensity:.55}),new THREE.MeshLambertMaterial({color:0x1a1616,map:T.rock})]);
  im.receiveShadow=true;im.castShadow=true;scene3.add(im);
  const ie=new THREE.LineSegments(new THREE.EdgesGeometry(eg,25),EDGE);scene3.add(ie);
- /* ripples round the shore */
- [1.07,1.14].forEach((s,j)=>{const pts=isl.map(p=>V((p[0]-162)*s,.25,(p[1]-160)*s));pts.push(pts[0]);
-   scene3.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xd8c4a8,transparent:true,opacity:.3-j*.1})));});}
+ [1.04,1.09,1.15].forEach((s,j)=>{const pts=isl.map(p=>V((p[0]-162)*s,.25,(p[1]-160)*s));pts.push(pts[0]);
+   scene3.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xd8c4a8,transparent:true,opacity:.3-j*.08})));});
+ /* gentle wooded hills */
+ const hillM=new THREE.MeshLambertMaterial({color:0x1e1a17});
+ MOUNDS.forEach(o=>{const m=new THREE.Mesh(new THREE.SphereGeometry(1,28,8,0,Math.PI*2,0,Math.PI/2),hillM);m.scale.set(o.R,o.H,o.R);m.position.set(o.x,ISH-.2,o.y);m.receiveShadow=true;scene3.add(m);});
+ /* the forest: inked tree marks as point sprites (one draw call per kind) — never clickable */
+ const treeTex=(kind)=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.lineWidth=5;g.strokeStyle='#9e7f5e';g.fillStyle='#141010';g.lineJoin='round';
+   if(kind){g.beginPath();g.arc(64,56,34,0,7);g.fill();g.stroke();g.lineWidth=3;g.beginPath();g.moveTo(44,50);g.quadraticCurveTo(56,40,70,46);g.moveTo(52,70);g.quadraticCurveTo(66,62,80,68);g.stroke();g.lineWidth=6;g.beginPath();g.moveTo(64,90);g.lineTo(64,124);g.stroke();}
+   else{g.beginPath();g.moveTo(64,6);g.lineTo(96,104);g.lineTo(32,104);g.closePath();g.fill();g.stroke();g.lineWidth=3;g.beginPath();for(let y=36;y<100;y+=16){g.moveTo(48+(100-y)*.12,y+8);g.lineTo(64,y);g.lineTo(80-(100-y)*.12,y+8);}g.stroke();g.lineWidth=6;g.beginPath();g.moveTo(64,104);g.lineTo(64,124);g.stroke();}
+   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;};
+ const TT=[treeTex(0),treeTex(1)];
+ const spots=[];let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+ for(let tries=0;tries<12000&&spots.length<1300;tries++){const t=rnd()*Math.PI*2,r=Math.sqrt(rnd())*ISL_R0*1.06,dx=r*Math.cos(t),dy=r*Math.sin(t);
+   if(r>islR(t)-8)continue;if(inCampus(dx,dy))continue;
+   const px=dx+162,py=dy+160;if(px<52&&py>226&&py<272)continue;               /* gate and bridge stay clear */
+   if(Math.hypot(px-LHX,py-LHY)<20)continue;
+   if(spots.some(s=>Math.hypot(s[0]-dx,s[1]-dy)<8.2))continue;spots.push([dx,dy]);}
+ const SZ=[13,16,20];
+ TT.forEach((tx,kind)=>SZ.forEach((sz,si)=>{const pts=[];spots.forEach(([dx,dy],i)=>{if((i%5<(kind?1:4)?0:1)!==kind)return;if(i%3!==si)return;pts.push(dx,ISH+moundH(dx,dy)+sz*.46,dy);});
+   if(!pts.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
+   const m=new THREE.Points(g,new THREE.PointsMaterial({map:tx,size:sz*(kind?.9:1)/Math.tan(cam.fov*Math.PI/360),sizeAttenuation:true,transparent:true,alphaTest:.35,depthWrite:true}));m.raycast=()=>{};scene3.add(m);}));}
 
 /* ---------- sprites: cypresses & pinnacles, inked ---------- */
 function sprTex(w,h,draw){const t=tex(w,h,(g)=>{g.clearRect(0,0,w,h);draw(g);},false);return t;}
@@ -3708,33 +3898,38 @@ bld(7,98,250,40,b=>{[[60,248,18,14,14,0],[82,244,14,18,17,1],[100,250,18,14,13,0
 /* gatehouse, bridge, lighthouse hill, cypresses (not clickable) */
 {const b=newBucket();box(b,26,238,18,26,24,{win:'win',cren:1});drum(b,27,239,4.5,30,0,8,{cren:1,cap:1});drum(b,27,263,4.5,30,0,8,{cren:1,cap:1});
  box(b,-36,244,76,14,ISH-1,{win:'arc',tc:'pave',z:-ISH});box(b,-36,244,76,1.6,3.2,{z:-1});box(b,-36,256.4,76,1.6,3.2,{z:-1});
- drum(b,284,266,6,46,0,10,{win:'wall'});drum(b,284,266,4.6,6,46,10,{win:'glass'});spire(b,284,266,5.6,9,52,10);commit(b,null,{wall:0xfaf6ea});
+ drum(b,LHX,LHY,6,46,0,10,{win:'wall'});drum(b,LHX,LHY,4.6,6,46,10,{win:'glass'});spire(b,LHX,LHY,5.6,9,52,10);commit(b,null,{wall:0xfaf6ea});
  [[-34,244],[-34,258],[6,244],[6,258]].forEach(([x,y])=>pin(x,y,2));
  [[20,96],[106,84],[112,96],[180,92],[200,86],[232,86],[300,160],[200,176],[214,184],[132,190],[196,232],[208,240],[228,272],[262,282],[300,240],[112,222],[176,24],[100,22],[44,288],[226,214],[250,200],[270,226]]
    .forEach(([x,y],i)=>cyp(x,y,i%3?1:1.25));}
 
+{const b=newBucket();box(b,-30,231,16,6,2.6,{z:-ISH+.2});box(b,-26,233,2,2,9,{z:-ISH+2.8});box(b,-12,266,13,5,2.2,{z:-ISH+.2});box(b,-8,268,1.6,1.6,7,{z:-ISH+2.4});commit(b,null,{wall:0x8c6550});}
 /* ---------- camera, interaction, on-demand rendering ---------- */
-let rx=50,rz=-62,dirty=true,raf=0,anim=0;const TGT=V(-4,46,10);
+let rx=50,rz=-62,dirty=true,raf=0,anim=0,ZM=1;const TGT=V(-4,40,10),FIT=284;
 function size(){const r=wrap.getBoundingClientRect();if(!r.width||!r.height)return;renderer.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix();req();}
 function place(){const el=(90-rx)*Math.PI/180,ph=rz*Math.PI/180,vf=cam.fov*Math.PI/360,hf=Math.atan(Math.tan(vf)*cam.aspect);
-  const R=Math.max(212/Math.tan(hf),185/Math.tan(vf));
+  const R=Math.max(FIT/Math.tan(hf),FIT*.86/Math.tan(vf))*ZM;
   cam.position.set(TGT.x+R*Math.cos(el)*Math.sin(ph),TGT.y+R*Math.sin(el),TGT.z+R*Math.cos(el)*Math.cos(ph));cam.lookAt(TGT);}
 const tmp=new THREE.Vector3();
 function draw(){raf=0;if(scene!=='acad')return;place();renderer.render(scene3,cam);
   const w=cv.clientWidth,h=cv.clientHeight;LABS.forEach(l=>{tmp.copy(l.p).project(cam);l.el.style.transform=`translate(${(tmp.x*.5+.5)*w}px,${(-tmp.y*.5+.5)*h}px) translate(-50%,-100%)`;});}
 function req(){if(!raf)raf=requestAnimationFrame(draw);}
 let dd=null;const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
-wrap.addEventListener('pointerdown',e=>{wrap.setPointerCapture(e.pointerId);dd={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,m:0};cancelAnimationFrame(anim);});
-wrap.addEventListener('pointermove',e=>{if(!dd)return;const dx=e.clientX-dd.x,dy=e.clientY-dd.y;dd.x=e.clientX;dd.y=e.clientY;dd.m+=Math.abs(dx)+Math.abs(dy);
+const PT=new Map();let pinch=0;
+wrap.addEventListener('wheel',e=>{e.preventDefault();ZM=Math.max(.5,Math.min(1.18,ZM*Math.exp(e.deltaY*.0012)));req();},{passive:false});
+wrap.addEventListener('pointerdown',e=>{wrap.setPointerCapture(e.pointerId);PT.set(e.pointerId,[e.clientX,e.clientY]);if(PT.size===2){const [a,b]=[...PT.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);if(dd)dd.m=99;return;}dd={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,m:0};cancelAnimationFrame(anim);});
+wrap.addEventListener('pointermove',e=>{if(PT.has(e.pointerId))PT.set(e.pointerId,[e.clientX,e.clientY]);
+  if(PT.size===2&&pinch){const [a,b]=[...PT.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);ZM=Math.max(.5,Math.min(1.18,ZM*pinch/d));pinch=d;req();return;}
+  if(!dd)return;const dx=e.clientX-dd.x,dy=e.clientY-dd.y;dd.x=e.clientX;dd.y=e.clientY;dd.m+=Math.abs(dx)+Math.abs(dy);
   if(dd.m<6)return;rz-=dx*.45;rx=Math.max(30,Math.min(70,rx-dy*.25));req();});
-wrap.addEventListener('pointerup',e=>{const d=dd;dd=null;if(!d||d.m>=6)return;
+wrap.addEventListener('pointerup',e=>{PT.delete(e.pointerId);if(PT.size<2)pinch=0;if(PT.size){dd=null;return;}const d=dd;dd=null;if(!d||d.m>=6)return;
   const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
   const hit=ray.intersectObjects(PICK,false)[0];if(hit)pick(hit.object.userData.tag);});
-wrap.addEventListener('pointercancel',()=>{dd=null;});
+wrap.addEventListener('pointercancel',e=>{PT.delete(e.pointerId);pinch=0;dd=null;});
 const RED=new THREE.Color(0x8a1e14);
 function mark(i){BLD.forEach((g,k)=>{g.userData.mats.forEach(m=>m.color.copy(k===i?RED:(m.userData.base||m.color)));LABS[k].el.classList.toggle('sel',k===i);});req();}
 function pick(i){mark(i);const p=PLACES[i];
-  if(p[3]==='lib')setTimeout(()=>{mark(-1);showScene('lib');},420);else setTimeout(()=>showInfo(p[0],p[1],p[2]),180);}
+  setTimeout(()=>showInfo(p[0],p[1],p[2]),180);}
 function intro(){size();const a=rz-42,b=rz,t0=performance.now();cancelAnimationFrame(anim);
   (function st(){const k=Math.min(1,(performance.now()-t0)/1500),e=1-Math.pow(1-k,3);rz=a+(b-a)*e;req();if(k<1)anim=requestAnimationFrame(st);})();}
 addEventListener('resize',()=>{if(scene==='acad')size();});
