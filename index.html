@@ -2944,7 +2944,7 @@ function flipTo(nx,dur){if(!pages[nx]||!pages[cur]||nx===cur)return;const g=book
   updateUI();
 }
 function goTo(t){if(isBusy()||t===cur||!pages[t])return;lockTurn();const g=bookGen;try{closeSlip();}catch(e){}
-  const start=cur,d=Math.abs(t-start),V=Math.min(d,16);
+  const start=cur,d=Math.abs(t-start),LITE=matchMedia('(pointer:coarse)').matches,V=Math.min(d,LITE?3:16);
   const ease=x=>x*x*(3-2*x);               // smoothstep: small steps at both ends, big in the middle
   const stops=[];for(let j=1;j<=V;j++){let s=start+Math.round((t-start)*ease(j/V));if(stops.length){const last=stops[stops.length-1];if(t>start?s<=last:s>=last)s=last+(t>start?1:-1);}stops.push(s);}
   stops[stops.length-1]=t;
@@ -2954,7 +2954,7 @@ function goTo(t){if(isBusy()||t===cur||!pages[t])return;lockTurn();const g=bookG
     if(g!==bookGen)return;
     if(j>=stops.length){turnT.push(setTimeout(()=>{if(g===bookGen)busy=false;},520));return;}
     const w=Math.sin(Math.PI*(j+.5)/stops.length);          // 0 at the ends → 1 in the middle
-    const dur=d<=2?900:Math.round(560-300*w), gap=d<=2?120:Math.round(170-115*w);
+    let dur=d<=2?900:Math.round(560-300*w), gap=d<=2?120:Math.round(170-115*w);if(LITE){dur=d<=2?700:420;gap=dur+40;}
     try{flipTo(stops[j],dur);}catch(e){console.warn(e);j=stops.length;}j++;turnT.push(setTimeout(tick,gap));
   };tick();}
 document.getElementById('next').onclick=()=>go(1);
@@ -3274,8 +3274,9 @@ function tkRow(l){const who=l[0],txt=l[1],en=l[2];
   const side=((TALK[TK.id]||{}).side||{})[who]||'l';
   return `<div class="sl-row ${side}" data-w="${who}"><img src="${bust(who)}" alt=""><div class="sl-b"><b>${first(who)}</b>${say}</div></div>`;}
 const U=t=>['u',t];
+let tkFol=0;function tkFollow(){if(tkFol)return;tkFol=1;requestAnimationFrame(()=>requestAnimationFrame(()=>{tkFol=0;if(vnBody)vnBody.scrollTo({top:vnBody.scrollHeight,behavior:'smooth'});}));}
 function tkPush(html){const log=tkLog();if(!log)return;log.insertAdjacentHTML('beforeend',html);const n=log.lastElementChild;n.classList.add('in');
-  requestAnimationFrame(()=>n.scrollIntoView({block:'nearest',behavior:'smooth'}));}
+  tkFollow();}
 function tkPlay(lines,after){const g=TK.gen,log=tkLog(),op=tkOpts();lines=lines||[];let i=0;tkClear();TK.adv=null;op.innerHTML='';
   /* 화면을 누를 때마다 한 줄씩. 첫 줄만 저절로 나온다 */
   const rm=()=>{const m=log.querySelector(':scope>.tl-more');if(m)m.remove();};
@@ -3290,7 +3291,7 @@ function tkShell(id){const S=TALK[id];TK.inShell=1;
   vnShow(`<div class="vn-hd">${S.hd[0]}<b>${S.hd[1]}</b></div>
    <div class="tl"><div class="tl-log" title="누르면 바로 보기"></div><div class="tl-opts"></div></div>
    ${S.info?`<div class="tk-ctl"><button class="tk-info" id="tlInfo">ⓘ 장소 안내</button></div>`:''}`,id==='lounge'?'salon':'place');
-  TK.inShell=0;setCrumb(tkPath(id));
+  TK.inShell=0;setCrumb(tkPath(id));{const tl=vnBody.querySelector('.tl');if(tl&&window.MutationObserver)new MutationObserver(tkFollow).observe(tl,{childList:true,subtree:true});}
   const inf=vnBody.querySelector('#tlInfo');if(inf)inf.onclick=()=>{tkSave();tkClear();closeVN();openPlace(S.info);};}
 function tkPath(id){const S=TALK[id]||{},nm=S.hd?S.hd[1].split(' · ').pop():'';
   if(S.up==='main')return [C0(),{t:'중앙본관',fn:()=>{TK.gen++;tkClear();openHall();}},{t:nm.replace(/^\d층 /,'')}];
